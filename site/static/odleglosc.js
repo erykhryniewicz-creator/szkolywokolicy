@@ -81,6 +81,16 @@
     return (Math.round(d * 10) / 10).toFixed(1).replace(".", ",") + " km";
   }
 
+  // odległość od punktu do prostokąta [min szer., min dł., max szer., max dł.] (0 w środku); jak w mapaprzedszkoli.pl
+  function doProstokata(lat, lon, b) {
+    var la = Math.min(Math.max(lat, b[0]), b[2]), lo = Math.min(Math.max(lon, b[1]), b[3]);
+    return odleglosc(lat, lon, la, lo);
+  }
+  // kody województw, których szkoły mogą być w promieniu r km (zapas 1 km)
+  function wojewodztwa(lat, lon, r, zasieg) {
+    return Object.keys(zasieg || {}).filter(function (w) { return doProstokata(lat, lon, zasieg[w]) <= r + 1; }).sort();
+  }
+
   return { odleglosc: odleglosc, doPuwg92: doPuwg92, doWgs84: doWgs84, wPolsce: wPolsce, przesun: przesun,
-    punktyOkregu: punktyOkregu, km: km, R_ZIEMI: R_ZIEMI };
+    punktyOkregu: punktyOkregu, km: km, doProstokata: doProstokata, wojewodztwa: wojewodztwa, R_ZIEMI: R_ZIEMI };
 });

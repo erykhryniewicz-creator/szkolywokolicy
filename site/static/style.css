@@ -511,3 +511,25 @@ body.z-paskiem .gora{bottom:76px}
 .dalej-l li{margin:0 0 .5em}
 .art .prose .tt td{white-space:nowrap}
 @media (max-width:520px){.art .prose .tt{font-size:.86rem}.art .prose .tt th,.art .prose .tt td{padding-left:4px;padding-right:4px}}
+
+/* mapy ze stron (mapa.js, kontener .omap z danymi w data-pkt; współrzędne z data/geo.json) */
+.omap{position:relative;height:400px;border:1px solid var(--linia);border-radius:12px;overflow:hidden;background:var(--tlo)}
+.omap-p{height:340px}
+@media (max-width:600px){.omap{height:340px}.omap-p{height:300px}}
+.om-ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:var(--tusz-2)}
+.om-ph p{margin:0}
+.om-ten{width:30px;height:30px;margin:-15px 0 0 -15px;background:var(--pasek);border-color:#fff;z-index:3;box-shadow:0 0 0 2px var(--pasek),0 2px 6px rgba(0,0,0,.4)}
+.om-sec h2{margin-bottom:.4em}
+.om-leg .om-l-ten::before{background:var(--pasek)}
+.om-l-pub::before{background:var(--tusz-2)}.om-l-npub::before{background:var(--s4)}
+.om-dymek .om-d-nr{font-size:.8rem;font-weight:700;color:var(--atrament)}
+/* najbliższe szkoły na stronie szkoły */
+.nb-l{list-style:none;margin:0;padding:0;border-top:2px solid var(--tusz)}
+.nb-k{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--linia)}
+.nb-d{margin:0;font:700 1.05rem/1.2 var(--liczby);font-variant-numeric:tabular-nums}
+.nb-b{min-width:0}
+.nb-b .rk-n{margin:0;font-size:1.02rem}
+.nb-b .rk-a{margin:2px 0 4px}
+.nb-o{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.nb-por{font-weight:600;font-size:.92rem}
+@media (min-width:760px){.nb-k{grid-template-columns:5.5em minmax(0,1fr) auto}.nb-o{grid-column:3;flex-direction:column;align-items:flex-end}}

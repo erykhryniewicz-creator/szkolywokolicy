@@ -1,9 +1,11 @@
 """Strony z danych: szkoła, gmina, dzielnica, województwo, kraj, rankingi, wyniki egzaminu; tokeny stron stałych."""
 import html
 import json
+import math
 from collections import defaultdict
 
 import dane as D
+import mapka as MK
 import ocena as O
 import rejestr as R
 from pathlib import Path as _Path
@@ -54,6 +56,13 @@ def proc(x, dok=1):
 
 def liczba(n):
     return R.liczba(n)
+
+
+def km_txt(x):
+    """Odległość jak w odleglosc.js: poniżej 1 km w metrach (co 10 m), dalej z jedną cyfrą po przecinku."""
+    if x < 1:
+        return f"{max(10, round(x * 100) * 10)} m"
+    return f"{x:.1f} km".replace(".", ",")
 
 
 def odm(n, a, b, c):
@@ -177,6 +186,8 @@ class Model:
             self.gmin_w_pow[t[:4]] += 1
         self.n_ocen = sum(1 for s in d.szkoly if s["oc"]["t"] is not None)
         self._rk = {}
+        self._sia = None
+        self.geo = None   # build.py: informacja o data/geo.json (stan, źródło), gdy współrzędne są
         sl_g = {gm.g[t]["slug"] for t in self.by_g}
         for w, s in self.woj_slug.items():
             if s in sl_g:
@@ -218,6 +229,88 @@ class Model:
         if ul:
             return f"{ul}, {(s.get('kod') + ' ') if s.get('kod') else ''}{m}"
         return f"{m} {s.get('nr') or ''}".strip() + (f", {s['kod']}" if s.get("kod") else "")
+
+    # ------------------------------------------------------------- współrzędne szkół (data/geo.json)
+    def _siatka(self):
+        if self._sia is None:
+            self._sia = defaultdict(list)
+            for s in self.d.szkoly:
+                if s.get("lat") is not None:
+                    self._sia[(int(s["lat"] / 0.05), int(s["lon"] / 0.05))].append(s)
+        return self._sia
+
+    def blisko(self, s, k=5):
+        """k najbliższych szkół [(szkoła, km)] – siatka rozszerzana, aż k-ty jest pewny (jak w mapaprzedszkoli.pl)."""
+        if s.get("lat") is None:
+            return []
+        sia = self._siatka()
+        ci, cj = int(s["lat"] / 0.05), int(s["lon"] / 0.05)
+        pewne = 0.05 * 111.32 * math.cos(math.radians(s["lat"]))   # km pewnie przeszukane na każdą komórkę promienia
+        found = []
+        for rad in (1, 2, 4, 8, 16):
+            found = []
+            for i in range(ci - rad, ci + rad + 1):
+                for j in range(cj - rad, cj + rad + 1):
+                    found += [(x, MK.odleglosc_km(s, x)) for x in sia.get((i, j), []) if x["rspo"] != s["rspo"]]
+            found.sort(key=lambda xd: (xd[1], xd[0]["rspo"]))
+            if len(found) >= k and found[k - 1][1] <= rad * pewne:
+                break
+        return found[:k]
+
+    def mapa_listy(self, szkoly, nazwa):
+        """Mapa z ulicami na stronie gminy albo dzielnicy (szkoły ze współrzędnymi z data/geo.json)."""
+        pts = [MK.punkt(s, self.sciezka[s["rspo"]]) for s in szkoly if s.get("lat") is not None]
+        if not pts:
+            return ""
+        bez = len(szkoly) - len(pts)
+        uw = f" Bez położenia na mapie: {szk(bez)} (usługa adresowa GUGiK nie znalazła adresu)." if bez else ""
+        return ('<section class="sec om-sec" aria-labelledby="om-h"><h2 id="om-h">Na mapie</h2>'
+                + MK.mapa_osm(pts, f"Mapa: szkoły podstawowe – {nazwa}")
+                + f'<p class="note">Położenie według adresu z rejestru RSPO (usługa adresowa GUGiK).{uw}</p></section>')
+
+    def mapa_okolicy(self, s, bl):
+        """Strona szkoły: ta szkoła i inne w promieniu 2 km (gdy mniej niż 3 – 5 km), najwyżej 25 najbliższych."""
+        if s.get("lat") is None:
+            return ""
+        rad = 2 if sum(1 for _, x in bl if x <= 2) >= 3 else 5
+        okolica = [(x, km) for x, km in bl if km <= rad]
+        pts = [MK.punkt(s, self.sciezka[s["rspo"]], ten=True)] + [MK.punkt(x, self.sciezka[x["rspo"]], km=km) for x, km in okolica]
+        if okolica:
+            ile = f"{len(okolica)} najbliższych szkół" if len(okolica) >= 25 else szk(len(okolica))
+            h, nota = f"Inne szkoły w promieniu {rad} km", f"{ile.capitalize()} w promieniu {rad} km."
+        else:
+            pts += [MK.punkt(x, self.sciezka[x["rspo"]], km=km) for x, km in bl[:5]]
+            h, nota = "Najbliższe szkoły na mapie", f"W promieniu {rad} km nie ma innej szkoły podstawowej z rejestru."
+        return ('<section class="sec om-sec" aria-labelledby="om-h"><h2 id="om-h">' + esc(h) + "</h2>"
+                + MK.mapa_osm(pts, f"Mapa: {s['nazwa']} i inne szkoły w promieniu {rad} km", klasa="omap-p",
+                              krag=(round(s["lat"], 5), round(s["lon"], 5), rad) if okolica else None)
+                + f'<p class="note">{nota} Położenie według adresu z rejestru RSPO (usługa adresowa GUGiK).</p></section>')
+
+    def najblizsze_html(self, s, bl):
+        """„Najbliższe szkoły”: 5 najbliższych z odległością, oceną i przyciskiem porównania z tą szkołą."""
+        if not bl:
+            return ""
+        li = []
+        for x, km in bl[:5]:
+            oc = x["oc"]["t"]
+            li.append(f'<li class="nb-k"><p class="nb-d"><b>{km_txt(km)}</b></p><div class="nb-b">'
+                      f'<h3 class="rk-n"><a href="{self.sciezka[x["rspo"]]}">{esc(x["nazwa"])}</a></h3>'
+                      f'<p class="rk-a">{esc(self.adres(x))}</p><p class="rk-t">{self.flagi(x)}</p></div>'
+                      f'<div class="nb-o">{ocena_znak(oc) if oc is not None else "<span class=bd>bez oceny</span>"}'
+                      f'<a class="nb-por" href="/porownaj/?id={s["rspo"]},{x["rspo"]}">Porównaj z tą szkołą</a></div></li>')
+        return ('<section class="sec" aria-labelledby="nb-h"><h2 id="nb-h">Najbliższe szkoły</h2>'
+                '<ol class="nb-l">' + "".join(li) + '</ol><p class="note">Odległość w linii prostej, według adresów z rejestru RSPO.</p></section>')
+
+    def zasieg_wojewodztw(self):
+        """Prostokąt [min szer., min dł., max szer., max dł.] szkół ze współrzędnymi w każdym województwie (zaokrąglony
+        na zewnątrz). /szukaj-najblizej/ wczytuje plik województwa, gdy prostokąt leży w promieniu."""
+        out = {}
+        for w, l in self.by_woj.items():
+            pts = [s for s in l if s.get("lat") is not None]
+            if pts:
+                out[w] = [math.floor(min(s["lat"] for s in pts) * 1000) / 1000, math.floor(min(s["lon"] for s in pts) * 1000) / 1000,
+                          math.ceil(max(s["lat"] for s in pts) * 1000) / 1000, math.ceil(max(s["lon"] for s in pts) * 1000) / 1000]
+        return out
 
     def jedn_w(self, k, rok, p):
         v = ((self.jedn.get(k) or {}).get(rok) or {}).get(p)
@@ -449,6 +542,11 @@ class Model:
             q = esc(f"{s.get('ul') or ''} {s.get('nr') or ''}, {s['m']}".strip(", "))
             ak.append(f'<a class="btn btn-j" href="https://www.openstreetmap.org/search?query={q}" rel="nofollow noopener">{ic("mapa")}Mapa</a>')
         h.append('<p class="akcje">' + "".join(ak) + "</p>")
+        # najbliższe szkoły i mapa okolicy (gdy są współrzędne z data/geo.json)
+        bl = self.blisko(s, 25)
+        h.append(self.najblizsze_html(s, bl))
+        mapa_ok = self.mapa_okolicy(s, bl)
+        h.append(mapa_ok)
         # inne szkoły
         grupa = self.dz_g[t7][s["dz"]] if s.get("dz") and s["dz"] in self.dz_g.get(t7, {}) else self.by_g[t7]
         miejsce_g = s.get("dz") and s["dz"] in self.dz_g.get(t7, {})
@@ -488,7 +586,7 @@ class Model:
         if s.get("lat") is not None:
             ld["geo"] = {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lon"]}
         return {"path": self.sciezka[s["rspo"]], "title": tytul_s, "description": opis_s, "crumbs": crumbs, "kind": "szkola",
-                "content": "\n".join(h), "jsonld": [ld], "scripts": ["porownaj.js"], "dzial": ""}
+                "content": "\n".join(h), "jsonld": [ld], "scripts": ["porownaj.js"] + (["mapa.js"] if mapa_ok else []), "dzial": ""}
 
     def wyliczenie(self, s):
         oc = s["oc"]
@@ -594,6 +692,8 @@ class Model:
                  + self.tabela_tla(self.tla_jednostki(t7), self.rok,
                                    f"Średnie wyniki egzaminu {self.rok}") + self.lista_rankingu(szkoly, self.m_g[t7]) + "</section>")
         h.append(self.lista_bez_oceny(szkoly))
+        mapa_g = self.mapa_listy(szkoly, forma)
+        h.append(mapa_g)
         h.append(self.faq_gminy(szkoly, "– " + forma if not miasto else f"w mieście {g['name']}"))
         h.append(self.zobacz_tez(t7, forma))
         sas = [t for t in self.by_g if t[:4] == t7[:4] and t != t7]
@@ -616,7 +716,7 @@ class Model:
                  f"{szk(len(szkoly))}, wyniki z polskiego, matematyki i angielskiego, staniny." , best if len(best) < 70 else "")
         return {"path": self.g_url(t7), "title": tytul(*kand), "description": o, "kind": "gmina", "faq": True,
                 "crumbs": [["Szkoły podstawowe", "/szkoly/"], [f"woj. {self.woj_nazwa(w)}", self.woj_url(w)], [name, self.g_url(t7)]],
-                "content": "\n".join(h), "scripts": ["porownaj.js"], "dzial": ""}
+                "content": "\n".join(h), "scripts": ["porownaj.js"] + (["mapa.js"] if mapa_g else []), "dzial": ""}
 
     def zobacz_tez(self, t7, forma):
         """„Zobacz też”: ta sama gmina w naszych pozostałych serwisach, tylko gdy tamta strona istnieje."""
@@ -645,6 +745,8 @@ class Model:
                  + self.tabela_tla(self.tla_jednostki(t7, dz), self.rok, f"Średnie wyniki egzaminu {self.rok}")
                  + self.lista_rankingu(szkoly, self.m_dz[(t7, dz)], kontekst_dz=True) + "</section>")
         h.append(self.lista_bez_oceny(szkoly, kontekst_dz=True))
+        mapa_d = self.mapa_listy(szkoly, f"{dz} ({miasto})")
+        h.append(mapa_d)
         h.append(self.faq_gminy(szkoly, f"w dzielnicy {dz}"))
         h.append("</div>")
         rok = self.rok
@@ -655,7 +757,7 @@ class Model:
         return {"path": self.dz_url(t7, dz), "title": tytul(*kand), "description": o, "kind": "dzielnica", "faq": True,
                 "crumbs": [["Szkoły podstawowe", "/szkoly/"], [f"woj. {self.woj_nazwa(w)}", self.woj_url(w)],
                            [miasto, self.g_url(t7)], [dz, self.dz_url(t7, dz)]],
-                "content": "\n".join(h), "scripts": ["porownaj.js"], "dzial": ""}
+                "content": "\n".join(h), "scripts": ["porownaj.js"] + (["mapa.js"] if mapa_d else []), "dzial": ""}
 
     # ------------------------------------------------------------- województwo, kraj, rankingi
     def strona_woj(self, w):

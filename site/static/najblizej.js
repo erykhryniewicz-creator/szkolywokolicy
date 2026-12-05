@@ -168,6 +168,31 @@
     return out;
   }
 
+  // Tryb ze współrzędnymi (data/geo.json, kolumny 15–16 plików województw; wzór: mapaprzedszkoli.pl): szkoły w promieniu
+  // liczone od razu. Szkoły bez współrzędnych bierzemy tylko z gminy adresu i z jednostek (gmina albo gmina|dzielnica),
+  // w których jest coś w promieniu R + 2 km – je sprawdzamy w GUGiK jak dotąd. dane: [{g, r}] plików; -> [{r, g, d (km albo null)}].
+  function kandydaciWsp(dane, lat, lon, R, t7Adresu, odl) {
+    var out = [], blisko = {};
+    if (t7Adresu) blisko[t7Adresu] = 1;
+    dane.forEach(function (d) {
+      d.r.forEach(function (r) {
+        if (r[15] == null || r[16] == null) return;
+        var g = d.g[r[4]], x = odl(lat, lon, r[15], r[16]);
+        if (x <= R + 2) { blisko[g[0] + "|" + (r[8] || "")] = 1; blisko[g[0]] = blisko[g[0]] || 2; }
+        if (x <= R + 1e-9) out.push({ r: r, g: g, d: x });
+      });
+    });
+    dane.forEach(function (d) {
+      d.r.forEach(function (r) {
+        if (r[15] != null && r[16] != null) return;
+        var g = d.g[r[4]], k = g[0] + "|" + (r[8] || "");
+        // gmina adresu cała; inne gminy i dzielnice tylko te, w których coś jest blisko
+        if (blisko[k] || blisko[g[0]] === 1) out.push({ r: r, g: g, d: null });
+      });
+    });
+    return out;
+  }
+
   function odmiana(n, a, b, c) {
     var m10 = n % 10, m100 = n % 100;
     if (n === 1) return a;
@@ -177,7 +202,7 @@
   var API = { PROMIENIE: PROMIENIE, ROWNOLEGLE: ROWNOLEGLE, MAKS_ADRESOW: MAKS_ADRESOW, SASIEDZI: SASIEDZI,
     top5: top5, sortuj: sortuj, filtruj: filtruj, wPromieniu: wPromieniu, prefiks: prefiks, zawez: zawez,
     jednostkaZTeryt: jednostkaZTeryt, jednostkiZSond: jednostkiZSond, dodajPary: dodajPary, kluczJedn: kluczJedn,
-    odmiana: odmiana, start: start };
+    kandydaciWsp: kandydaciWsp, odmiana: odmiana, start: start };
 
   // ================================================================ strona
   function start() {
@@ -185,8 +210,10 @@
     if (!root || !self.SW_GEO || !self.SW_ODL) return;
     var GEO = self.SW_GEO, ODL = self.SW_ODL;
     var URL_W = root.getAttribute("data-woj"), URL_IDX = root.getAttribute("data-indeks"), SPRITE = root.getAttribute("data-sprite") || "";
-        var DZ = {};
+    var DZ = {}, ZASIEG = {};
     try { DZ = JSON.parse(root.getAttribute("data-dz") || "{}"); } catch (e) { DZ = {}; }
+    try { ZASIEG = JSON.parse(root.getAttribute("data-zasieg") || "{}"); } catch (e) { ZASIEG = {}; }
+    var TRYB_WSP = Object.keys(ZASIEG).length > 0;   // dane mają współrzędne szkół (data/geo.json): bez pytania o dzielnicę
     function $(s) { return root.querySelector(s); }
     var form = $("[data-nj-form]"), wej = $("#nj-adres"), bGps = $("[data-nj-gps]");
     var stan = $("[data-nj-stan]"), stanT = $("[data-nj-stan-t]"), pasekBox = $("[data-nj-pasek-box]"), pasek = $("[data-nj-pasek]");
@@ -355,6 +382,7 @@
     }
     function szukajWokol(gen) {
       gen = gen || nowe();
+      if (TRYB_WSP) { szukajWsp(gen); return; }
       var P = S.P, R = S.R;
       pokazStan("Sprawdzamy, w których gminach leży okolica w promieniu " + km(R) + "…");
       var pts = punktySond(P, R);
@@ -400,6 +428,43 @@
       }).catch(function () {
         if (gen === S.gen) pokazBlad("<p>Coś poszło nie tak przy wczytywaniu danych. Odśwież stronę i spróbuj ponownie.</p>");
       });
+    }
+    // tryb ze współrzędnymi: bez ULDK i bez geokodowania szkół, które mają współrzędne w naszych danych
+    function szukajWsp(gen) {
+      var P = S.P, R = S.R, lista = ODL.wojewodztwa(P.lat, P.lon, R, ZASIEG);
+      var wA = P.teryt ? P.teryt.slice(0, 2) : "";
+      if (WOJ.indexOf(wA) >= 0 && lista.indexOf(wA) < 0) lista.push(wA);
+      if (!lista.length) { pokazBlad("<p>W promieniu " + km(R) + " od tego miejsca nie ma szkół z naszych danych. Sprawdź adres albo wybierz większy promień.</p>"); return; }
+      pokazStan("Szukamy szkół w promieniu " + km(R) + "…");
+      Promise.all(lista.map(function (w) { return woj(w).catch(function () { return null; }); })).then(function (dane) {
+        if (gen !== S.gen) return;
+        dane = dane.filter(Boolean);
+        if (!dane.length) throw new Error("dane");
+        var ctx = kontekst(dane);
+        S.ctx = ctx;
+        var j0 = P.teryt ? jednostkaZTeryt(P.teryt, ctx) : null;
+        S.jedn = j0 ? [j0] : [];
+        S.miastaBezDz = [];
+        var kand = kandydaciWsp(dane, P.lat, P.lon, R, j0 ? j0.t7 : null, ODL.odleglosc);
+        S.kand = kand.map(function (x) {
+          var p = zWiersza(x.r, x.g, x.d != null ? 0 : 1);
+          if (p.wsp) S.znane[p.klucz] = p.wsp;
+          return p;
+        });
+        S.rok = dane[0].rok;
+        ustal(gen);
+      }).catch(function () {
+        if (gen === S.gen) pokazBlad("<p>Coś poszło nie tak przy wczytywaniu danych. Odśwież stronę i spróbuj ponownie.</p>");
+      });
+    }
+    function zWiersza(r, g, ji) {
+      var t7 = g[0];
+      var p = { id: r[0], nazwa: r[1], k: new Set(r[2].split(" ")), s: r[10] || 0, rk: r[11] || 0, uczniowie: r[3],
+        href: r[7], w: t7.slice(0, 2), t7: t7, dz: r[8] || "", adres: r[6], m: r[5],
+        ul: r[12] || "", nr: r[13] || "", kod: r[14] || "", tel: r[9], wyn: r[17] || {}, gmina: g[1], jedn: ji, d: null,
+        wsp: r[15] != null && r[16] != null ? [r[15], r[16]] : null };
+      p.klucz = GEO.kluczPlacowki(p);
+      return p;
     }
     function dzielnicaAdresu(P, sondy, ctx) {
       var s = sondy[0];
@@ -455,11 +520,8 @@
           if (ji === undefined && ctx.dzMiasta[t7] && !r[8] && t7 in miastaJ) ji = miastaJ[t7];  // bez przypisanej dzielnicy
           if (ji === undefined && rank[t7] !== undefined) ji = rank[t7];
           if (ji === undefined) return;
-          var p = { id: r[0], nazwa: r[1], k: new Set(r[2].split(" ")), s: r[10] || 0, rk: r[11] || 0, uczniowie: r[3],
-            href: r[7], w: t7.slice(0, 2), t7: t7, dz: r[8] || "", adres: r[6], m: r[5],
-            ul: r[12] || "", nr: r[13] || "", kod: r[14] || "", tel: r[9], wyn: r[17] || {}, gmina: g[1], jedn: ji, d: null };
-          p.klucz = GEO.kluczPlacowki(p);
-          if (r[15] != null && r[16] != null) S.znane[p.klucz] = [r[15], r[16]];  // współrzędne z pliku danych
+          var p = zWiersza(r, g, ji);
+          if (p.wsp) S.znane[p.klucz] = p.wsp;  // współrzędne z pliku danych
           kand.push(p);
         });
       });
@@ -484,7 +546,7 @@
       z.wybrane.forEach(function (p) { (byKlucz[p.klucz] = byKlucz[p.klucz] || []).push(p); });
       var nowe = z.nowe, ile = nowe.length;
       nowe.forEach(function (k) { noweZb[k] = 1; });
-      S.zPam = z.wybrane.filter(function (p) { return !noweZb[p.klucz]; }).length;
+      S.zPam = z.wybrane.filter(function (p) { return !p.wsp && !noweZb[p.klucz]; }).length;
       S.bledy = {};
       if (!ile) { policz(gen); return; }
       var nPl = nowe.reduce(function (s, k) { return s + byKlucz[k].length; }, 0);
@@ -517,8 +579,10 @@
       if (gen !== S.gen) return;
       var P = S.P, R = S.R, ok = [], brak = [], bledy = [];
       S.zPamieci = 0;
+      S.zDanych = 0;
       S.wybrane.forEach(function (p) {
-        var w = zPamieci(p.klucz);
+        var w = p.wsp ? { lat: p.wsp[0], lon: p.wsp[1] } : zPamieci(p.klucz);
+        if (p.wsp) S.zDanych++;
         p.d = null;
         if (w) { p.lat = w.lat; p.lon = w.lon; p.d = ODL.odleglosc(P.lat, P.lon, w.lat, w.lon); ok.push(p); }
         else if (w === null) brak.push(p);
@@ -561,14 +625,27 @@
       wyn.hidden = false;
       wyn.classList.remove("nj-stare");
       // podsumowanie
-      var ctx = S.ctx, jn = S.jedn.map(function (j) { return nazwaJedn(j, ctx); });
+      var ctx = S.ctx, jedn = S.jedn;
+      if (TRYB_WSP && lst.length) {   // ze współrzędnymi: gminy i dzielnice szkół w promieniu, od najliczniejszej
+        var licz = {}, byl = {};
+        jedn = [];
+        lst.forEach(function (p) {
+          var dz = ctx.dzMiasta[p.t7] ? p.dz || null : null, k = p.t7 + "|" + (dz || "");
+          licz[k] = (licz[k] || 0) + 1;
+          if (!byl[k]) { byl[k] = 1; jedn.push({ t7: p.t7, dz: dz, k: k }); }
+        });
+        jedn.sort(function (a, b) { return licz[b.k] - licz[a.k]; });
+      }
+      var jn = jedn.map(function (j) { return nazwaJedn(j, ctx); });
       var dokl = { ulica: " (znaleźliśmy ulicę bez numeru, liczymy od jej środka)", miejscowosc: " (znaleźliśmy tylko miejscowość, liczymy od jej środka)" }[S.P.dokl] || "";
       var zapyt = (GEO.licznik.uug - S.start.uug) + (GEO.licznik.uldk - S.start.uldk);
       $("[data-nj-od]").textContent = S.P.opis + dokl;
       $("[data-nj-r-txt]").textContent = km(R);
-      $("[data-nj-gdzie]").textContent = jn.join(", ");
+      $("[data-nj-gdzie]").textContent = jn.length > 6 ? jn.slice(0, 6).join(", ") + " i " + (jn.length - 6) + " " + odmiana(jn.length - 6, "inna", "inne", "innych") : jn.join(", ");
       $("[data-nj-ile]").textContent = lst.length ? plac(lst.length) + " w promieniu " + km(R) : "brak szkół w promieniu " + km(R);
-      $("[data-nj-zapyt]").textContent = "Zapytania do usług GUGiK w tym wyszukiwaniu: " + zapyt + ". Szkoły z pamięci przeglądarki: " + (S.zPam || 0) + ".";
+      $("[data-nj-zapyt]").textContent = "Zapytania do usług GUGiK w tym wyszukiwaniu: " + zapyt + "." +
+        (TRYB_WSP ? " Położenie z naszych danych: " + plac(S.zDanych || 0) + "." : "") +
+        (S.zPam ? " Z pamięci przeglądarki: " + plac(S.zPam) + "." : "");
       rysujDodaj();
       // niepełne wyniki
       var niepel = $("[data-nj-niepel]"), h = "";
@@ -647,6 +724,7 @@
     }
     function rysujDodaj() {
       var box = $("[data-nj-dodaj]"), ctx = S.ctx, jest = {}, prop = [];
+      if (TRYB_WSP) { box.hidden = true; box.innerHTML = ""; return; }   // ze współrzędnymi bierzemy wszystko w promieniu
       S.jedn.forEach(function (j) { jest[kluczJedn(j)] = 1; });
       S.jedn.forEach(function (j) {
         if (j.dz && SASIEDZI[j.t7] && SASIEDZI[j.t7][j.dz]) {

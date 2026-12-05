@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import dane as D  # noqa: E402
+import geo as G  # noqa: E402
 import ocena as O  # noqa: E402
 import rejestr as R  # noqa: E402
 import strony as S  # noqa: E402
@@ -229,7 +230,12 @@ def build():
     S.SITE = SITE_URL
     S.SP = sp
 
+    # współrzędne szkół z geokodowania adresów w GUGiK (data/geo.json; bez pliku jak dotąd – geokodowanie w przeglądarce)
+    geo_info = None if d.przyklad else G.dolacz(d.szkoly, G.wczytaj())
+    if geo_info:
+        print(f"Współrzędne z data/geo.json: {geo_info['z_wsp']} szkół, bez współrzędnych: {geo_info['bez_wsp']}")
     m = S.Model(d)
+    m.geo = geo_info
     stan = d.stan_rspo or time.strftime("%Y-%m-%d")
     b = Budowniczy(stan, sp, d.przyklad)
     b.base = b.base.replace("{{SPRITE}}", sp)
@@ -252,7 +258,20 @@ def build():
     tok = m.tokeny()
     tok.update({"SPRITE": sp, "DANE_WOJ": f"/dane/woj/{{w}}.json?v={woj_v}", "POROWNAJ_IDX": f"/dane/porownaj.json?v={por_v}",
                 "INDEKS": f"/dane/szukaj.json?v={idx_v}", "KAFLE": html.escape(KAFLE),
-                "DZ_JSON": html.escape(json.dumps(m.dzielnice_json(), ensure_ascii=False, separators=(",", ":")))})
+                "DZ_JSON": html.escape(json.dumps(m.dzielnice_json(), ensure_ascii=False, separators=(",", ":"))),
+                # prostokąty szkół ze współrzędnymi w województwach (data/geo.json): /szukaj-najblizej/ wczytuje tylko pliki
+                # województw w promieniu i nie pyta GUGiK o szkoły, których położenie znamy; bez pliku – pusty obiekt
+                "ZASIEG_JSON": html.escape(json.dumps(m.zasieg_wojewodztw(), separators=(",", ":"))),
+                "NJ_KROK_GMINY": ("<b>Szkoły w okolicy.</b> Położenie szkół ustaliliśmy wcześniej z ich adresów w usłudze adresowej GUGiK "
+                                  f"({R.data_pl(geo_info['stan'])}), więc od razu liczymy, które leżą w wybranym promieniu."
+                                  if geo_info else
+                                  "<b>Gminy w okolicy.</b> Sprawdzamy w GUGiK, w których gminach leży okolica w wybranym promieniu. "
+                                  "W Warszawie, Krakowie, Łodzi, Poznaniu i Wrocławiu zaczynamy od dzielnicy adresu i dzielnic obok."),
+                "NJ_KROK_SZKOLY": ("<b>Szkoły bez ustalonego położenia.</b> Nieliczne szkoły, których adresu usługa nie znalazła wcześniej, "
+                                   "przeglądarka sprawdza w GUGiK na bieżąco i zapamiętuje."
+                                   if geo_info else
+                                   "<b>Położenie szkół.</b> Adresy szkół z rejestru RSPO zamieniamy na współrzędne w tej samej usłudze. "
+                                   "Przeglądarka zapamiętuje je, więc kolejne wyszukiwania są szybsze.")})
 
     def podmien(mm):
         k = mm.group(1)
@@ -309,7 +328,7 @@ def build():
         "bez_staninow": m.bez_staninow, "gminy_ze_stronami": len(m.by_g), "strony_dzielnic": sum(len(v) for v in m.dz_g.values()),
         "strony": len(b.pages), "w_mapie": len(b.sitemap), "pliki": pliki, "limit_plikow": LIMIT_PLIKOW,
         "ocena_przedzialy": {f"{k}–{k + 1}": c for k, c in O.przedzialy(d.szkoly)},
-        "adres": SITE_URL, "noindex_wszedzie": b.noindex_all, "mapy_strony": maps, "czas_s": round(time.time() - t0, 2),
+        "geo": geo_info, "adres": SITE_URL, "noindex_wszedzie": b.noindex_all, "mapy_strony": maps, "czas_s": round(time.time() - t0, 2),
     }
     raport["staniny_niesprawdzone"] = sorted(k for k, v in d.staniny_zrodla.items() if not v.get("sprawdzone"))
     (ROOT / "build-raport.json").write_text(json.dumps(raport, ensure_ascii=False, indent=1), encoding="utf-8")

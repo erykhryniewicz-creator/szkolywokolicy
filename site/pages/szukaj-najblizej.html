@@ -4,7 +4,7 @@
 <h1>Szkoły podstawowe najbliżej domu</h1>
 <p class="lead">Wpisz adres albo użyj lokalizacji. Pokażemy szkoły w promieniu od 1 do 10 km: pięć z najwyższą oceną wyników egzaminu ósmoklasisty, mapę i pełną listę z odległością.</p>
 </header>
-<section class="nj" data-najblizej data-woj="{{DANE_WOJ}}" data-indeks="{{INDEKS}}" data-sprite="{{SPRITE}}" data-dz="{{DZ_JSON}}" aria-label="Szukaj najbliżej">
+<section class="nj" data-najblizej data-woj="{{DANE_WOJ}}" data-indeks="{{INDEKS}}" data-sprite="{{SPRITE}}" data-dz="{{DZ_JSON}}" data-zasieg="{{ZASIEG_JSON}}" aria-label="Szukaj najbliżej">
 <form class="nj-form" action="/szukaj-najblizej/" method="get" data-nj-form>
 <label class="nj-l" for="nj-adres">Twój adres</label>
 <div class="pole"><input id="nj-adres" type="text" autocomplete="street-address" spellcheck="false" enterkeyhint="search" placeholder="np. Piaseczno, Kościuszki 5"><button type="submit" class="btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-lupa"/></svg>Szukaj</button></div>
@@ -76,8 +76,8 @@
 <h2>Jak to działa</h2>
 <ol>
 <li><b>Adres na współrzędne.</b> Twoja przeglądarka pyta państwową usługę adresową GUGiK, gdzie leży wpisany adres. Możesz też użyć lokalizacji z telefonu.</li>
-<li><b>Gminy w okolicy.</b> Sprawdzamy w GUGiK, w których gminach leży okolica w wybranym promieniu. W Warszawie, Krakowie, Łodzi, Poznaniu i Wrocławiu zaczynamy od dzielnicy adresu i dzielnic obok.</li>
-<li><b>Położenie szkół.</b> Adresy szkół z rejestru RSPO zamieniamy na współrzędne w tej samej usłudze. Przeglądarka zapamiętuje je, więc kolejne wyszukiwania są szybsze.</li>
+<li>{{NJ_KROK_GMINY}}</li>
+<li>{{NJ_KROK_SZKOLY}}</li>
 <li><b>Odległość i kolejność.</b> Liczymy odległość w linii prostej. Pięć szkół na górze to te z najwyższą oceną wyników egzaminu w promieniu, a pełna lista jest posortowana od najbliższej.</li>
 </ol>
 <h2>Pytania</h2>

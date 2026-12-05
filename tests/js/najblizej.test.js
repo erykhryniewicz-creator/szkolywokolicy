@@ -43,3 +43,29 @@ test("adres szkoły do geokodowania", () => {
   const c = GEO.kandydaciPlacowki({ m: "Warszawa", ul: "ul. Puławska", nr: "12/3" });
   assert.deepStrictEqual(c, ["Warszawa, Puławska 12"]);
 });
+
+test("tryb ze współrzędnymi: województwa w promieniu", () => {
+  const zasieg = { "14": [51.01, 19.26, 53.48, 23.13], "10": [50.84, 18.07, 52.40, 20.66], "22": [53.49, 16.70, 54.84, 19.65] };
+  assert.deepEqual(ODL.wojewodztwa(52.08, 21.02, 2, zasieg), ["14"]);                  // Piaseczno
+  assert.deepEqual(ODL.wojewodztwa(51.75, 20.30, 10, zasieg), ["10", "14"]);           // przy granicy łódzkiego
+  assert.equal(ODL.doProstokata(52, 21, zasieg["14"]), 0);
+  assert.deepEqual(ODL.wojewodztwa(52, 21, 5, {}), []);
+});
+
+test("tryb ze współrzędnymi: szkoły w promieniu i bez współrzędnych tylko z okolicy", () => {
+  // wiersz /dane/woj: [rspo, nazwa, cechy, uczniowie, indeks gminy, m, adres, strona, dzielnica, tel, ocena, miejsce, ul, nr, kod, szer, dł, wyniki, miejsce w gminie, organ]
+  const wiersz = (id, gi, dz, lat, lon) => [id, "S" + id, "pub", 0, gi, "M", "a", "/s/", dz, "", 50, id, "", "1", "", lat, lon, {}, 1, "gmina"];
+  const d = { g: [["1418043", "Piaseczno", "piaseczno"], ["1465011", "Warszawa", "warszawa"], ["1418032", "Lesznowola", "lesznowola"]], r: [
+    wiersz(1, 0, "", 52.081, 21.024),            // 0 km
+    wiersz(2, 0, "", 52.090, 21.024),            // 1 km
+    wiersz(3, 1, "Ursynów", 52.140, 21.045),     // 6,7 km
+    wiersz(4, 1, "Ursynów", null, null),         // bez wsp., Ursynów (blisko: 6,7 km <= 5 + 2)
+    wiersz(5, 1, "Bemowo", null, null),          // bez wsp., Bemowo daleko
+    wiersz(6, 0, "", null, null),                // bez wsp., gmina adresu
+    wiersz(7, 2, "", null, null)] };             // bez wsp., Lesznowola bez punktów w pobliżu
+  const k = N.kandydaciWsp([d], 52.081, 21.024, 2, "1418043", ODL.odleglosc);
+  assert.deepEqual(k.map(x => x.r[0]).sort((a, b) => a - b), [1, 2, 6]);
+  assert.ok(k.find(x => x.r[0] === 2).d > 0.9 && k.find(x => x.r[0] === 2).d < 1.1);
+  const k5 = N.kandydaciWsp([d], 52.081, 21.024, 5, "1418043", ODL.odleglosc);
+  assert.deepEqual(k5.map(x => x.r[0]).sort((a, b) => a - b), [1, 2, 4, 6]);
+});

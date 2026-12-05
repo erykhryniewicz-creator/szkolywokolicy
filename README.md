@@ -65,6 +65,14 @@ Zostało:
 
 Adapter RSPO (`scripts/dane.py` + `scripts/rejestr.py`, wspólne zasady z mapaprzedszkoli.pl): przypisuje dzielnice Warszawy i delegatury Krakowa, Łodzi, Poznania i Wrocławia do miasta, poprawia nazwy z WIELKICH LITER, usuwa z nazw imiona i nazwiska osób, nie pokazuje e-maili w darmowych skrzynkach ani danych dyrektorów, pomija placówki zlikwidowane.
 
+## Współrzędne szkół (data/geo.json)
+
+RSPO nie podaje położenia szkół. Wynik masowego geokodowania adresów w GUGiK UUG (przeglądarka, `SW_GEO.geokodujPlacowke`) przychodzi jako tekst „id:lat,lon;id:0;…” (id = RSPO, „0” = brak wyniku). Import i build:
+
+    python3 tools/geo_import.py wynik.txt --data RRRR-MM-DD && python3 build.py
+
+`scripts/geo.py` sprawdza zakres, prostokąt województwa i odległość od środka gminy (35 km) i wypisuje odrzucone. Gdy `data/geo.json` jest: współrzędne w kolumnach 15–16 `/dane/woj/<w>.json`, prostokąty województw w `data-zasieg` na `/szukaj-najblizej/` (wtedy bez pytania o dzielnicę i bez ULDK – w GUGiK tylko adres odwiedzającego i szkoły bez współrzędnych z okolicy), „Najbliższe szkoły” i mapa okolicy na stronie szkoły, mapa na stronach gmin i dzielnic. Bez pliku wszystko działa jak wcześniej. Test bez prawdziwych danych: `python3 tests/syntetyczne_geo.py /tmp/geo.txt && python3 tools/geo_import.py /tmp/geo.txt` (syntetycznego `data/geo.json` nie commitować). Wzór: mapaprzedszkoli.pl (commity 23cffeb, dc756be).
+
 ## Poradniki
 
 `/poradniki/` i 6 artykułów w `site/pages/poradnik-*.html` (lista: `site/pages/poradniki.html`): egzamin ósmoklasisty 2027, wyniki 2026, stanin, jak wybrać szkołę, szkoła obwodowa, publiczna/niepubliczna. Każda liczba z naszych danych wchodzi do tekstu przez token `{{P_…}}` liczony w `scripts/poradniki.py`, więc po aktualizacji danych tekst i tabele się nie rozjadą. Meta `"artykul"` dodaje JSON-LD Article, `"faq": true` – FAQPage z widocznych pytań. Przepisy i daty sprawdzone 5.12.2026 w tekstach ustaw (Prawo oświatowe Dz.U. 2026 poz. 820, ustawa o systemie oświaty Dz.U. 2025 poz. 881) i dokumentach CKE/MEN; źródła pod każdym tekstem. Dokładnych dni egzaminu 2027 nie podajemy: komunikatu CKE o harmonogramie nie dało się otworzyć bez przeglądarki (w tekście są miesiące z komunikatu CKE o dostosowaniach). Test: `tests/test_dane.py` (klasa Poradniki).
