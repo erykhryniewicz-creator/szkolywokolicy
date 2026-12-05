@@ -48,6 +48,7 @@ def strony():
            "ranking": "/ranking/", "wyniki": "/wyniki-egzaminu-osmoklasisty/", "metodologia": "/jak-liczymy-ocene/",
            "najblizej": "/szukaj-najblizej/#p=52.193,21.035&r=2", "porownaj": "/porownaj/?id=" + ",".join(por),
            "wojewodztwo": "/szkoly/mazowieckie/", "szukaj": "/szukaj/?q=nr+1", "bez-oceny": "/szkola/" + bez + "/",
+           "najblizej-miasto": "/szukaj-najblizej/#g=1465011", "najblizej-koszalin": "/szukaj-najblizej/#g=3261011",
            "poradniki": "/poradniki/", "poradnik-stanin": "/poradniki/stanin-wynik-szkoly/",
            "poradnik-wyniki": "/poradniki/wyniki-egzaminu-osmoklasisty-2026/"}
     return out, rap
@@ -79,7 +80,7 @@ def main():
                 pg.on("console", lambda m: bledy.append(m.text) if m.type == "error" else None)
                 pg.on("pageerror", lambda e: bledy.append(str(e)))
                 pg.goto(base + url, wait_until="networkidle")
-                pg.wait_for_timeout(1500 if nazwa in ("najblizej", "porownaj", "szukaj") else 700)
+                pg.wait_for_timeout(1500 if nazwa.startswith("najblizej") or nazwa in ("porownaj", "szukaj") else 700)
                 pg.screenshot(path=str(OUT / f"{nazwa}-{szer}-ekran.png"))
                 pg.screenshot(path=str(OUT / f"{nazwa}-{szer}.png"), full_page=True)
                 if bledy:

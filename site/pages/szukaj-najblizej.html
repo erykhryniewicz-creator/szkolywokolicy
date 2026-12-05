@@ -9,7 +9,7 @@
 <label class="nj-l" for="nj-adres">Twój adres</label>
 <div class="pole"><input id="nj-adres" type="text" autocomplete="street-address" spellcheck="false" enterkeyhint="search" placeholder="np. Piaseczno, Kościuszki 5"><button type="submit" class="btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-lupa"/></svg>Szukaj</button></div>
 <p class="najb-gps"><button type="button" class="lnk" data-nj-gps><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-cel"/></svg>Użyj mojej lokalizacji</button></p>
-<fieldset class="nj-r">
+<fieldset class="nj-r" data-nj-r-set>
 <legend>Promień</legend>
 <label><input type="radio" name="nj-r" value="1"><span>1 km</span></label>
 <label><input type="radio" name="nj-r" value="2" checked><span>2 km</span></label>
@@ -27,12 +27,14 @@
 <div class="uwaga nj-blad" data-nj-blad role="alert" hidden></div>
 <div class="nj-wyn" data-nj-wyn hidden>
 <div class="nj-pod">
-<h2 class="nj-pod-h" data-nj-wyn-h tabindex="-1">Wyniki: <span data-nj-ile></span></h2>
+<h2 class="nj-pod-h" data-nj-wyn-h tabindex="-1"><span data-nj-wyn-pref>Wyniki: </span><span data-nj-ile></span></h2>
 <dl class="nj-pod-l">
 <dt>Od</dt><dd data-nj-od></dd>
-<dt>Promień</dt><dd><span data-nj-r-txt></span>, odległość w linii prostej</dd>
+<dt data-nj-r-row>Promień</dt><dd data-nj-r-row><span data-nj-r-txt></span>, odległość w linii prostej</dd>
 <dt>Szukaliśmy w</dt><dd data-nj-gdzie></dd>
 </dl>
+<div class="nj-cale" data-nj-cale hidden></div>
+<div class="nj-dz" data-nj-dzf hidden></div>
 <div class="nj-dodaj" data-nj-dodaj hidden></div>
 <div class="nj-niepel" data-nj-niepel hidden></div>
 </div>
@@ -45,7 +47,7 @@
 <section class="nj-mapa-s" aria-labelledby="nj-mapa-h">
 <h2 id="nj-mapa-h" class="sr">Mapa</h2>
 <div class="nj-mapa" data-nj-mapa data-kafle="{{KAFLE}}"></div>
-<ul class="om-leg"><li class="om-l-adr">adres</li><li class="om-l-nr">top 5</li><li class="om-l-pub">publiczne</li><li class="om-l-npub">niepubliczne</li><li class="om-l-tip">Odległość w linii prostej, nie trasa.</li></ul>
+<ul class="om-leg"><li class="om-l-adr" data-nj-leg-adr>adres</li><li class="om-l-nr">top 5</li><li class="om-l-pub">publiczne</li><li class="om-l-npub">niepubliczne</li><li class="om-l-tip" data-nj-leg-tip>Odległość w linii prostej, nie trasa.</li></ul>
 </section>
 <section class="nj-lista-s" data-nj-lista-s aria-labelledby="nj-lista-h">
 <h2 id="nj-lista-h" data-nj-lista-h>Wszystkie w promieniu</h2>
@@ -81,6 +83,7 @@
 <li><b>Odległość i kolejność.</b> Liczymy odległość w linii prostej. Pięć szkół na górze to te z najwyższą oceną wyników egzaminu w promieniu, a pełna lista jest posortowana od najbliższej.</li>
 </ol>
 <h2>Pytania</h2>
+<details class="faq"><summary>Co, jeśli wpiszę samą nazwę miejscowości?</summary><p>Pokażemy wszystkie szkoły podstawowe tej miejscowości, bez promienia: pięć z najwyższą oceną, mapę i pełną listę. W mieście w gminie miejsko-wiejskiej będą to szkoły miasta, a na wsi – wszystkie szkoły gminy. W Warszawie, Krakowie, Łodzi, Poznaniu i Wrocławiu możesz zawęzić listę do jednej albo kilku dzielnic. Żeby zobaczyć szkoły najbliżej domu, wpisz też ulicę i numer.</p></details>
 <details class="faq"><summary>Czy szkoła najbliżej to szkoła rejonowa?</summary><p>Nie zawsze. Granice obwodów publicznych szkół podstawowych określa rada gminy w uchwale (art. 39 ust. 5 ustawy – Prawo oświatowe, tekst jednolity Dz.U. z 2026 r. poz. 820, sprawdzone 5 grudnia 2026 r.), więc o szkole obwodowej decyduje uchwała, a nie odległość. Sprawdź obwód w urzędzie gminy albo w szkole.</p></details>
 <details class="faq"><summary>Dlaczego część szkół nie ma oceny?</summary><p>Oceniamy szkoły, w których w ostatnich latach zdawało egzamin co najmniej {{PROG_OCENA}} uczniów. Bez oceny są też szkoły specjalne i dla dorosłych oraz szkoły bez klasy VIII.</p></details>
 <details class="faq"><summary>Czy mój adres jest gdzieś zapisywany?</summary><p>Nie. Adres zamieniamy na współrzędne w państwowej usłudze GUGiK bezpośrednio z Twojej przeglądarki. Nie trafia na nasz serwer ani do adresu strony.</p></details>

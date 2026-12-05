@@ -69,3 +69,22 @@ test("tryb ze współrzędnymi: szkoły w promieniu i bez współrzędnych tylko
   const k5 = N.kandydaciWsp([d], 52.081, 21.024, 5, "1418043", ODL.odleglosc);
   assert.deepEqual(k5.map(x => x.r[0]).sort((a, b) => a - b), [1, 2, 4, 6]);
 });
+
+test("całe miasto: zakres szkół dla samej miejscowości", () => {
+  const rows = [[1, "a", "", 0, 0, "Gryfino"], [2, "b", "", 0, 0, "Wełtyń"], [3, "c", "", 0, 0, "Gryfino"]];
+  const f = GEO.fold;
+  assert.equal(N.zakresCalego("3261011", "Koszalin", "Koszalin", rows, f).zakres, "miasto");          // gmina miejska: wszystkie
+  assert.equal(N.zakresCalego("3261011", "Koszalin", "Koszalin", rows, f).rows.length, 3);
+  const g = N.zakresCalego("3206033", "Gryfino", "gryfino", rows, f);                                // miasto w gminie miejsko-wiejskiej
+  assert.deepEqual([g.zakres, g.rows.map(r => r[0])], ["miasto", [1, 3]]);
+  assert.equal(N.zakresCalego("3206033", "Gryfino", "Wełtyń", rows, f).zakres, "gmina");             // wieś: cała gmina
+  assert.equal(N.zakresCalego("3206033", "Gryfino", "Wełtyń", rows, f).rows.length, 3);
+  assert.equal(N.zakresCalego("1418032", "Lesznowola (piaseczyński)", "Lesznowola", rows, f).zakres, "gmina");
+});
+
+test("sortowanie listy: nazwa i dzielnica", () => {
+  const sz = (id, nazwa, dz, s) => ({ id, nazwa, dz, s, rk: 100 - s, d: null, k: new Set(["pub"]) });
+  const l = [sz(1, "Szkoła B", "Wola", 50), sz(2, "Szkoła A", "Mokotów", 40), sz(3, "Szkoła C", "Mokotów", 90), sz(4, "Szkoła Ą", "", 10)];
+  assert.deepEqual(N.sortuj(l, "nazwa").map(p => p.id), [2, 4, 1, 3]);
+  assert.deepEqual(N.sortuj(l, "dz").map(p => p.id), [3, 2, 1, 4]);
+});
