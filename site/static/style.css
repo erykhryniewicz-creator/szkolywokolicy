@@ -496,3 +496,18 @@ body.z-paskiem .gora{bottom:76px}
 .zobacz ul{margin:0;padding-left:1.2em}
 .zobacz li{margin-bottom:.5em;max-width:70ch}
 .zobacz li span{color:var(--tusz-2)}
+
+/* poradniki */
+.art-meta{font-size:.9rem;color:var(--tusz-2);margin:10px 0 0}
+.art .prose .tt-w{margin:18px 0 8px}
+.art .prose table caption{text-align:left}
+.por-l{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:0;border-top:2px solid var(--tusz)}
+.por-l li{border-bottom:1px solid var(--linia);padding:18px 0}
+.por-l a{font-weight:700;font-size:1.15rem;color:var(--atrament)}
+.por-l p{margin:6px 0 0;color:var(--tusz-2);max-width:70ch}
+.por-l .por-d{font-size:.85rem;color:var(--tusz-3)}
+@media (min-width:860px){.por-l{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+.dalej-l{list-style:none;padding:0;margin:8px 0 0}
+.dalej-l li{margin:0 0 .5em}
+.art .prose .tt td{white-space:nowrap}
+@media (max-width:520px){.art .prose .tt{font-size:.86rem}.art .prose .tt th,.art .prose .tt td{padding-left:4px;padding-right:4px}}

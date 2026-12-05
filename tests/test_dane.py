@@ -138,3 +138,25 @@ class Teksty(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Poradniki(unittest.TestCase):
+    def test_strony_poradnikow(self):
+        """Każdy poradnik: meta z okruszkami, datą, artykułem; jest na liście /poradniki/; jeden h1; źródła pod tekstem."""
+        import json
+        import re
+        lista = (ROOT / "site" / "pages" / "poradniki.html").read_text(encoding="utf-8")
+        pliki = sorted((ROOT / "site" / "pages").glob("poradnik-*.html"))
+        self.assertGreaterEqual(len(pliki), 5)
+        for f in pliki:
+            raw = f.read_text(encoding="utf-8")
+            meta = json.loads(re.match(r"^<!--meta\s+(\{.*?\})\s*-->", raw, re.S).group(1))
+            self.assertTrue(meta["path"].startswith("/poradniki/"), f.name)
+            self.assertEqual(meta["crumbs"][0], ["Poradniki", "/poradniki/"])
+            self.assertTrue(meta.get("artykul") and meta.get("lastmod") and meta.get("faq"), f.name)
+            self.assertLessEqual(len(meta["title"]), 60, f.name)
+            self.assertIn(f'href="{meta["path"]}"', lista, f.name)
+            self.assertEqual(raw.count("<h1"), 1, f.name)
+            self.assertIn("<h2>Źródła</h2>", raw, f.name)
+            self.assertNotIn("style=", raw, f.name)
+            self.assertNotIn("<script", raw, f.name)

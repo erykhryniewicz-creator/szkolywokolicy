@@ -47,7 +47,9 @@ def strony():
     out = {"glowna": "/", "gmina": gm, "dzielnica": gm + "mokotow/", "szkola": "/szkola/" + szkola + "/",
            "ranking": "/ranking/", "wyniki": "/wyniki-egzaminu-osmoklasisty/", "metodologia": "/jak-liczymy-ocene/",
            "najblizej": "/szukaj-najblizej/#p=52.193,21.035&r=2", "porownaj": "/porownaj/?id=" + ",".join(por),
-           "wojewodztwo": "/szkoly/mazowieckie/", "szukaj": "/szukaj/?q=nr+1", "bez-oceny": "/szkola/" + bez + "/"}
+           "wojewodztwo": "/szkoly/mazowieckie/", "szukaj": "/szukaj/?q=nr+1", "bez-oceny": "/szkola/" + bez + "/",
+           "poradniki": "/poradniki/", "poradnik-stanin": "/poradniki/stanin-wynik-szkoly/",
+           "poradnik-wyniki": "/poradniki/wyniki-egzaminu-osmoklasisty-2026/"}
     return out, rap
 
 

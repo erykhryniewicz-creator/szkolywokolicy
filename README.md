@@ -65,6 +65,10 @@ Zostało:
 
 Adapter RSPO (`scripts/dane.py` + `scripts/rejestr.py`, wspólne zasady z mapaprzedszkoli.pl): przypisuje dzielnice Warszawy i delegatury Krakowa, Łodzi, Poznania i Wrocławia do miasta, poprawia nazwy z WIELKICH LITER, usuwa z nazw imiona i nazwiska osób, nie pokazuje e-maili w darmowych skrzynkach ani danych dyrektorów, pomija placówki zlikwidowane.
 
+## Poradniki
+
+`/poradniki/` i 6 artykułów w `site/pages/poradnik-*.html` (lista: `site/pages/poradniki.html`): egzamin ósmoklasisty 2027, wyniki 2026, stanin, jak wybrać szkołę, szkoła obwodowa, publiczna/niepubliczna. Każda liczba z naszych danych wchodzi do tekstu przez token `{{P_…}}` liczony w `scripts/poradniki.py`, więc po aktualizacji danych tekst i tabele się nie rozjadą. Meta `"artykul"` dodaje JSON-LD Article, `"faq": true` – FAQPage z widocznych pytań. Przepisy i daty sprawdzone 5.12.2026 w tekstach ustaw (Prawo oświatowe Dz.U. 2026 poz. 820, ustawa o systemie oświaty Dz.U. 2025 poz. 881) i dokumentach CKE/MEN; źródła pod każdym tekstem. Dokładnych dni egzaminu 2027 nie podajemy: komunikatu CKE o harmonogramie nie dało się otworzyć bez przeglądarki (w tekście są miesiące z komunikatu CKE o dostosowaniach). Test: `tests/test_dane.py` (klasa Poradniki).
+
 ## Ocena i ranking (scripts/ocena.py, opis na /jak-liczymy-ocene/)
 
 - Lata: ostatnie trzy z danych, wagi 1, 2, 3. Przedmioty: polski i matematyka (wymagane), angielski (gdy co najmniej 5 zdających).

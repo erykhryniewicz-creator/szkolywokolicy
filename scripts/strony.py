@@ -25,7 +25,7 @@ AKT = ' aria-current="page"'
 TOP_WOJ = 100           # ranking województwa i Polski: tyle pierwszych miejsc
 MENU = [("najb", "/szukaj-najblizej/", "Szukaj najbliżej"), ("ranking", "/ranking/", "Rankingi"),
         ("wyniki", "/wyniki-egzaminu-osmoklasisty/", "Wyniki egzaminu"), ("por", "/porownaj/", "Porównaj"),
-        ("jak", "/jak-liczymy-ocene/", "Jak liczymy")]
+        ("jak", "/jak-liczymy-ocene/", "Jak liczymy"), ("por-dz", "/poradniki/", "Poradniki")]
 
 
 # ----------------------------------------------------------------- drobne
@@ -389,7 +389,7 @@ class Model:
                 roz = f'<span class="wy-k">Polska {proc(kraj)}</span>' if kraj is not None else ""
                 lin = linijka(st) if p in D.GLOWNE and n >= O.PROG_PRZEDMIOT else (
                     '<span class="lin lin-brak">za mało zdających, żeby podać stanin</span>' if n < O.PROG_PRZEDMIOT else
-                    '<span class="lin lin-brak">CKE nie podaje skali staninowej dla tego języka</span>')
+                    '<span class="lin lin-brak">stanin pokazujemy dla polskiego, matematyki i angielskiego</span>')
                 rows.append(f'<li class="wy"><h3 class="wy-p">{D.PRZEDMIOTY[p][0]}</h3><p class="wy-v"><b>{proc(sr)}</b>{roz}</p>'
                             f'<div class="wy-lin">{lin}</div><p class="wy-n">{odm(n, "zdający", "zdających", "zdających")}</p></li>')
             h.append(f'<section class="sec" aria-labelledby="wy-h"><h2 id="wy-h">Wyniki egzaminu ósmoklasisty {rok}</h2>'
@@ -887,7 +887,8 @@ class Model:
         rozklad = "".join(f'<li><span class="rz-k">{k}–{k + 1}</span>{bar(100 * c / mx)}<span class="rz-n">{liczba(c)}</span></li>' for k, c in prz)
         woj_opcje = "".join(f'<option value="{w}">{esc(self.woj_nazwa(w))}</option>'
                             for w in sorted(self.by_woj, key=lambda w: R.pl_key(self.woj_nazwa(w))))
-        return {
+        import poradniki as PR   # tu, bo poradniki importują ten moduł
+        return {**PR.tokeny(self),
             "ROK": str(rok), "LATA": self.lata_txt(), "N_SZKOL": liczba(len(d.szkoly)), "N_OCEN": liczba(len(rk)),
             "N_GMIN": liczba(len(self.by_g)),
             "N_SZKOL_SLOWO": R.odmiana(len(d.szkoly), "szkoła podstawowa", "szkoły podstawowe", "szkół podstawowych"),

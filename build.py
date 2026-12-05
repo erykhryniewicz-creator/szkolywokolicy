@@ -138,6 +138,12 @@ class Budowniczy:
             items = [["Start", "/"]] + crumbs
             head.append(S.jsonld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE_URL + u} for i, (n, u) in enumerate(items)]}))
+        if meta.get("artykul"):
+            org = {"@type": "Organization", "name": "szkolywokolicy.pl", "url": SITE_URL + "/"}
+            head.append(S.jsonld({"@context": "https://schema.org", "@type": "Article", "headline": meta["artykul"],
+                                  "description": meta["description"], "inLanguage": "pl-PL", "mainEntityOfPage": canonical,
+                                  "datePublished": meta.get("opublikowano") or meta.get("lastmod") or self.stan,
+                                  "dateModified": meta.get("lastmod") or self.stan, "author": org, "publisher": org}))
         for obj in meta.get("jsonld", []):
             head.append(S.jsonld(obj))
         if meta.get("noindex") or self.noindex_all:
