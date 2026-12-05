@@ -207,6 +207,72 @@
     return out;
   }
 
+  // ---------------------------------------------------------------- kilka miejscowości o tej samej nazwie
+  // Usługa adresowa dla „warszawa” zwraca stolicę i 9 wsi (teryt: 6 cyfr gminy). M: /dane/miejsca.json
+  // {g: {TERYT7: [nazwa gminy, szkół w gminie, szkół w mieście o nazwie gminy]}, p: powiaty, w: województwa};
+  // dz: dzielnice i delegatury {TERYT7: nazwa}. Miasto: gmina miejska albo miasto o nazwie gminy miejsko-wiejskiej.
+  function jednostkaMiejsca(w, M, dz, fold) {
+    var d = String(w.teryt || "").replace(/\D/g, "").slice(0, 6);
+    if (d.length < 6 || !M || !M.g) return null;
+    if (!M.by6) {
+      M.by6 = {};
+      Object.keys(M.g).forEach(function (k) { (M.by6[k.slice(0, 6)] = M.by6[k.slice(0, 6)] || []).push(k); });
+    }
+    var l = M.by6[d] || [], dzn = "";
+    if (!l.length) {   // dzielnica Warszawy albo delegatura (Kraków, Łódź, Poznań, Wrocław)
+      var k = Object.keys(dz || {}).filter(function (x) { return x.slice(0, 6) === d; })[0];
+      if (k && M.g[k.slice(0, 4) + "011"]) { l = [k.slice(0, 4) + "011"]; dzn = dz[k]; }
+    }
+    if (!l.length) return null;
+    var t7 = l.filter(function (x) { return x[6] === "1"; })[0] || l.filter(function (x) { return x[6] === "3"; })[0] || l[0];
+    var g = M.g[t7], nazwa = String(g[0]).replace(/\s*\(.*\)$/, "");
+    var miasto = t7[6] === "1" || (t7[6] === "3" && fold(nazwa) === fold(w.miasto));
+    return { t7: t7, miasto: miasto, wies: !miasto && (t7[6] === "2" || t7[6] === "3"), gmina: nazwa, dz: dzn,
+      n: miasto && t7[6] === "3" ? g[2] : g[1] };
+  }
+  function opisAdresu(w) {
+    var ul = w.ulica ? w.ulica.replace(/^ulica\s+/i, "ul. ").replace(/^aleja\s+/i, "al. ").replace(/^plac\s+/i, "pl. ") : "";
+    return [w.miasto, [ul, w.nr].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  }
+  // „Warszawa – wieś, gm. Wolbrom, pow. olkuski, małopolskie”; nazwy z TERYT (M), a bez pliku – z odpowiedzi usługi
+  function opisMiejsca(w, j, M, fold) {
+    var cz = [], t4 = j ? j.t7.slice(0, 4) : String(w.teryt || "").replace(/\D/g, "").slice(0, 4);
+    if (j) cz.push(j.miasto ? "miasto" + (j.dz ? " (" + j.dz + ")" : "") : j.wies ? "wieś" : "");
+    var gm = j ? (j.miasto ? "" : j.gmina) : w.gmina;
+    if (gm) cz.push("gm. " + gm);
+    var pw = (M && M.p && M.p[t4]) || w.powiat;
+    if (pw && !(t4.length === 4 && +t4.slice(2) >= 61) && fold(pw) !== fold(w.miasto)) cz.push("pow. " + String(pw).replace(/^(powiat|pow\.)\s*/i, ""));
+    var wj = (M && M.w && M.w[t4.slice(0, 2)]) || String(w.woj || "").toLowerCase();
+    if (wj) cz.push(wj);
+    cz = cz.filter(Boolean);
+    return opisAdresu(w) + (cz.length ? " – " + cz.join(", ") : "");
+  }
+  // trafienia -> opcje {w, j, miasto, n, opis}: miasta najpierw, według liczby szkół; potem pozostałe. Przy samej nazwie
+  // miejscowości wsie z jednej gminy łączymy (pokazujemy wtedy wszystkie szkoły gminy, więc wynik byłby ten sam);
+  // przy adresie z ulicą osobno każde miejsce dalej niż 1 km od pozostałych.
+  function miejscaTrafien(lista, M, dz, fold, odleglosc) {
+    var samaNazwa = lista.every(function (w) { return !w.nr && !w.ulica; }), opcje = [];
+    lista.forEach(function (w) {
+      var j = jednostkaMiejsca(w, M, dz, fold);
+      var klucz = samaNazwa && j ? j.t7 + (j.miasto ? "|m" : "|w") : String(w.teryt).slice(0, 6) + "|" + fold(w.miasto) + "|" + (samaNazwa ? "" : w.simc);
+      var jest = opcje.filter(function (o) { return o.klucz === klucz && (samaNazwa || odleglosc(o.w.lat, o.w.lon, w.lat, w.lon) <= 1); })[0];
+      if (!jest) opcje.push({ w: w, j: j, klucz: klucz, miasto: !!(j && j.miasto), n: j ? j.n : 0 });
+    });
+    opcje.forEach(function (o, i) { o.i = i; o.opis = opisMiejsca(o.w, o.j, M, fold); });
+    opcje.sort(function (a, b) { return (b.miasto - a.miasto) || (b.n - a.n) || (a.i - b.i); });
+    // takie same opisy (np. dwie ulice o tej nazwie w jednej wsi): kod pocztowy, potem numer
+    var ile = {};
+    opcje.forEach(function (o) { ile[o.opis] = (ile[o.opis] || 0) + 1; });
+    opcje.forEach(function (o) { if (ile[o.opis] > 1 && o.w.kod) o.opis += " (" + o.w.kod + ")"; });
+    ile = {};
+    opcje.forEach(function (o) { var k = o.opis; ile[k] = (ile[k] || 0) + 1; if (ile[k] > 1) o.opis += " – miejsce " + ile[k]; });
+    // bez pytania: jedno miejsce albo miasto z największą liczbą szkół (gdy to samo miasto nie ma drugiego punktu)
+    var wybor = -1;
+    if (opcje.length === 1) wybor = 0;
+    else if (opcje[0].miasto && !opcje.slice(1).some(function (o) { return o.j && o.j.t7 === opcje[0].j.t7 && o.miasto; })) wybor = 0;
+    return { opcje: opcje, wybor: wybor, samaNazwa: samaNazwa };
+  }
+
   function odmiana(n, a, b, c) {
     var m10 = n % 10, m100 = n % 100;
     if (n === 1) return a;
@@ -216,7 +282,8 @@
   var API = { PROMIENIE: PROMIENIE, ROWNOLEGLE: ROWNOLEGLE, MAKS_ADRESOW: MAKS_ADRESOW, SASIEDZI: SASIEDZI,
     top5: top5, sortuj: sortuj, filtruj: filtruj, wPromieniu: wPromieniu, prefiks: prefiks, zawez: zawez,
     jednostkaZTeryt: jednostkaZTeryt, jednostkiZSond: jednostkiZSond, dodajPary: dodajPary, kluczJedn: kluczJedn,
-    kandydaciWsp: kandydaciWsp, zakresCalego: zakresCalego, odmiana: odmiana, start: start };
+    kandydaciWsp: kandydaciWsp, zakresCalego: zakresCalego, odmiana: odmiana, jednostkaMiejsca: jednostkaMiejsca,
+    opisMiejsca: opisMiejsca, miejscaTrafien: miejscaTrafien, start: start };
 
   // ================================================================ strona
   function start() {
@@ -224,6 +291,7 @@
     if (!root || !self.SW_GEO || !self.SW_ODL) return;
     var GEO = self.SW_GEO, ODL = self.SW_ODL;
     var URL_W = root.getAttribute("data-woj"), URL_IDX = root.getAttribute("data-indeks"), SPRITE = root.getAttribute("data-sprite") || "";
+    var URL_MIEJSCA = root.getAttribute("data-miejsca") || "";
     var DZ = {}, ZASIEG = {};
     try { DZ = JSON.parse(root.getAttribute("data-dz") || "{}"); } catch (e) { DZ = {}; }
     try { ZASIEG = JSON.parse(root.getAttribute("data-zasieg") || "{}"); } catch (e) { ZASIEG = {}; }
@@ -313,31 +381,52 @@
         }
         var kod = GEO.kodZTekstu(q);
         if (kod) { var zk = lista.filter(function (w) { return w.kod === kod; }); if (zk.length) lista = zk; }
-        var rozne = lista.filter(function (w, i) { return i === 0 || ODL.odleglosc(lista[0].lat, lista[0].lon, w.lat, w.lon) > 1; });
-        if (rozne.length > 1) { wybierzAdres(rozne.slice(0, 8), gen); return; }
-        ustawPunkt(punktZAdresu(lista[0]), gen);
+        var rozne = lista.filter(function (w, i) {
+          return i === 0 || ODL.odleglosc(lista[0].lat, lista[0].lon, w.lat, w.lon) > 1 || w.teryt.slice(0, 6) !== lista[0].teryt.slice(0, 6);
+        });
+        if (rozne.length < 2) { ustawPunkt(punktZAdresu(lista[0]), gen); return; }
+        // kilka miejscowości albo miejsc: miasto wybieramy od razu, wsie – pytamy (z gminą, powiatem i województwem)
+        miejsca().then(function (M) {
+          if (gen !== S.gen) return;
+          var r = miejscaTrafien(lista, M, DZ, GEO.fold, ODL.odleglosc);
+          if (r.wybor < 0) { wybierzAdres(r.opcje.slice(0, 12), gen, r.samaNazwa); return; }
+          if (r.opcje.length > 1) S.miejsca = { opcje: r.opcje, wyb: r.wybor };
+          ustawPunkt(punktZAdresu(r.opcje[r.wybor].w), gen);
+        });
       }, function () {
         if (gen !== S.gen) return;
         pokazBlad("<p><b>Usługa adresowa GUGiK nie odpowiada.</b> To usługa państwowa i czasem działa wolno. Spróbuj ponownie za chwilę " +
           'albo <button type="button" class="lnk" data-nj-gps2>użyj lokalizacji</button>.</p>');
       });
     }
-    function opisAdresu(w) {
-      var ul = w.ulica ? w.ulica.replace(/^ulica\s+/i, "ul. ").replace(/^aleja\s+/i, "al. ").replace(/^plac\s+/i, "pl. ") : "";
-      return [w.miasto, [ul, w.nr].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+    var miejscaP = null;
+    function miejsca() {
+      if (!miejscaP) {
+        miejscaP = URL_MIEJSCA ? fetch(URL_MIEJSCA).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }) : Promise.reject(new Error("brak"));
+        miejscaP = miejscaP.catch(function () { miejscaP = null; return null; });
+      }
+      return miejscaP;
     }
     function punktZAdresu(w) {
       return { lat: w.lat, lon: w.lon, E: w.E, N: w.N, opis: opisAdresu(w), kod: w.kod, teryt: w.teryt, czesc: w.czesc,
         dokl: w.nr ? "adres" : (w.ulica ? "ulica" : "miejscowosc") };
     }
-    function wybierzAdres(lista, gen) {
+    function wybierzAdres(opcje, gen, samaNazwa) {
       ukryjStan();
-      wybor.innerHTML = "<p><b>Ten adres jest w kilku miejscach. Który chodzi?</b></p><ul class=\"nj-wyb\">" + lista.map(function (w, i) {
-        return '<li><button type="button" class="btn jasny" data-nj-adr="' + i + '">' + esc(opisAdresu(w)) + (w.kod ? " (" + esc(w.kod) + ")" : "") + "</button></li>";
-      }).join("") + "</ul>";
+      wyn.hidden = true;   // wyniki poprzedniego wyszukiwania nie mieszają się z pytaniem
+      var nazwa = opcje[0].w.miasto;
+      wybor.innerHTML = "<p><b>" + (samaNazwa && opcje.every(function (o) { return o.w.miasto === nazwa; })
+        ? "Jest kilka miejscowości o nazwie „" + esc(nazwa) + "”. O którą chodzi?" : "Ten adres jest w kilku miejscach. O który chodzi?") +
+        "</b></p><ul class=\"nj-wyb\">" + opcje.map(function (o, i) {
+          return '<li><button type="button" class="btn jasny" data-nj-adr="' + i + '">' + esc(o.opis) + "</button></li>";
+        }).join("") + "</ul>";
       wybor.hidden = false;
       wybor.querySelectorAll("[data-nj-adr]").forEach(function (b) {
-        b.addEventListener("click", function () { wybor.hidden = true; ustawPunkt(punktZAdresu(lista[+b.getAttribute("data-nj-adr")]), gen); });
+        b.addEventListener("click", function () {
+          if (gen !== S.gen) return;
+          wybor.hidden = true;
+          ustawPunkt(punktZAdresu(opcje[+b.getAttribute("data-nj-adr")].w), gen);
+        });
       });
       var b0 = wybor.querySelector("button");
       if (b0) b0.focus();
@@ -362,8 +451,9 @@
           : "<p>Nie udało się ustalić lokalizacji. Wpisz adres.</p>");
       }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
     }
-    function nowe() {
+    function nowe(innaMiejscowosc) {
       S.gen++;
+      if (!innaMiejscowosc) S.miejsca = null;
       if (S.ster) S.ster.stop = true;
       S.ster = null;
       bladBox.hidden = true;
@@ -743,6 +833,7 @@
           '<button type="button" class="lnk" data-nj-zawez>Zawęź do okolicy adresu – wpisz ulicę i numer domu</button></p>';
       }
       rysujDzielnice();
+      rysujInne();
       $("[data-nj-zapyt]").textContent = "Zapytania do usług GUGiK w tym wyszukiwaniu: " + zapyt + "." +
         (TRYB_WSP ? " Położenie z naszych danych: " + plac(S.zDanych || 0) + "." : "") +
         (S.zPam ? " Z pamięci przeglądarki: " + plac(S.zPam) + "." : "");
@@ -752,9 +843,8 @@
       if (S.zostalo) h += "<p><b>Sprawdziliśmy położenie części szkół z okolicy.</b> Zostało jeszcze " + plac(S.zostalo) +
         " do sprawdzenia (najpierw sprawdzamy te z gminy albo dzielnicy adresu). Wyniki mogą się zmienić.</p>" +
         '<p><button type="button" class="btn" data-nj-dalej>Sprawdź kolejne ' + Math.min(S.zostalo, MAKS_ADRESOW) + "</button></p>";
-      if (S.niesprawdzone.length) h += "<p><b>Usługa adresowa GUGiK nie odpowiedziała dla " + plac(S.niesprawdzone.length) + ".</b>" +
-        (S.przerwane ? " Usługa ogranicza liczbę zapytań albo jest przeciążona." : "") + " To, co już ustaliliśmy, zapamiętaliśmy.</p>" +
-        '<p><button type="button" class="btn jasny" data-nj-ponow>Spróbuj ponownie</button></p>';
+      // szkoły, których położenia usługa nie podała (brak adresu albo brak odpowiedzi): bez komunikatu o błędzie,
+      // tylko szara notka z listą pod wynikami (rysujBrak); następne wyszukiwanie zapyta o nie ponownie
       niepel.innerHTML = h;
       niepel.hidden = !h;
       // top 5
@@ -817,13 +907,23 @@
       if (window.SW_POR) window.SW_POR.odswiez();
     }
     function rysujBrak() {
-      var box = $("[data-nj-brak]"), l = S.brak;
+      var box = $("[data-nj-brak]"), l = S.brak.concat(S.niesprawdzone || []);
       box.hidden = !l.length;
-      if (!l.length) return;
+      if (!l.length) { box.open = false; return; }
       $("[data-nj-brak-l]").innerHTML = l.sort(function (a, b) { return a.nazwa.localeCompare(b.nazwa, "pl"); }).map(function (p) {
         return '<li><a href="' + esc(p.href) + '">' + esc(p.nazwa) + "</a> <span>" + esc(p.adres) + "</span></li>";
       }).join("");
-      $("[data-nj-brak-n]").textContent = plac(l.length);
+      $("[data-nj-brak-n]").textContent = plac(l.length) + " z okolicy bez dokładnego położenia";
+    }
+    function rysujInne() {
+      var box = $("[data-nj-inne]"), M = S.miejsca;
+      if (!M) { box.hidden = true; box.innerHTML = ""; return; }
+      var w = M.opcje[M.wyb].w;
+      box.innerHTML = '<details class="nj-inne-d"><summary>Chodziło o inną miejscowość ' + esc(w.miasto) + "?</summary><ul class=\"nj-inne-l\">" +
+        M.opcje.map(function (o, i) {
+          return i === M.wyb ? "" : '<li><button type="button" class="lnk" data-nj-inna="' + i + '">' + esc(o.opis) + "</button></li>";
+        }).join("") + "</ul></details>";
+      box.hidden = false;
     }
     function rysujDodaj() {
       var box = $("[data-nj-dodaj]"), ctx = S.ctx, jest = {}, prop = [];
@@ -882,7 +982,12 @@
       if (t.hasAttribute("data-nj-gps2")) lokalizacja();
       else if (t.hasAttribute("data-nj-promien")) ustawPromien(+t.getAttribute("data-nj-promien"));
       else if (t.hasAttribute("data-nj-dalej")) { var g = nowe(); ustal(g); }
-      else if (t.hasAttribute("data-nj-ponow")) { var g2 = nowe(); ustal(g2); }
+      else if (t.hasAttribute("data-nj-inna") && S.miejsca) {
+        var mi = +t.getAttribute("data-nj-inna"), g3 = nowe(true);
+        S.miejsca.wyb = mi;
+        wej.value = S.miejsca.opcje[mi].w.miasto;
+        ustawPunkt(punktZAdresu(S.miejsca.opcje[mi].w), g3);
+      }
       else if (t.hasAttribute("data-nj-wyczysc")) { S.f = { sort: S.f.sort, pub: "", oc: 0 }; ustawFiltry(); rysujListe(); }
       else if (t.closest("[data-nj-wiecej]")) { S.pokaz += POKAZ; rysujListe(); }
       else if (t.hasAttribute("data-nj-link")) kopiujLink();

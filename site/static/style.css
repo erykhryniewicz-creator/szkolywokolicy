@@ -400,7 +400,15 @@ li:nth-child(3)>.wy-lin .lin-k.on,li:nth-child(3)>.lin .lin-k.on{animation-delay
 .nj-pt{display:inline-block;margin-top:4px;font-size:.75rem;font-weight:700;color:var(--atrament)}
 .nj-akc2{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 0;font-size:.9rem}
 .nj-akc2 a{display:inline-flex;align-items:center;gap:4px}
-.nj-brak-s{margin:28px 0}
+.nj-brak-s{margin:22px 0;font-size:.9rem;color:var(--tusz-2)}
+.nj-brak-s summary{cursor:pointer;padding:4px 0}
+.nj-brak-s summary:hover{color:var(--tusz)}
+.nj-brak-s p{margin:6px 0}
+.nj-inne{margin:10px 0 0;font-size:.95rem}
+.nj-inne summary{cursor:pointer;color:var(--atrament);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.nj-inne-l{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:3px solid var(--linia)}
+.nj-inne-l li{margin:0 0 6px}
+.nj-inne-l .lnk{text-align:left}
 .nj-brak-l{font-size:.92rem}
 .nj-brak-l span{color:var(--tusz-2)}
 .nj-link{margin:28px 0;display:grid;gap:8px;max-width:640px}

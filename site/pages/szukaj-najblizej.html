@@ -4,7 +4,7 @@
 <h1>Szkoły podstawowe najbliżej domu</h1>
 <p class="lead">Wpisz adres albo użyj lokalizacji. Pokażemy szkoły w promieniu od 1 do 10 km: pięć z najwyższą oceną wyników egzaminu ósmoklasisty, mapę i pełną listę z odległością.</p>
 </header>
-<section class="nj" data-najblizej data-woj="{{DANE_WOJ}}" data-indeks="{{INDEKS}}" data-sprite="{{SPRITE}}" data-dz="{{DZ_JSON}}" data-zasieg="{{ZASIEG_JSON}}" aria-label="Szukaj najbliżej">
+<section class="nj" data-najblizej data-woj="{{DANE_WOJ}}" data-indeks="{{INDEKS}}" data-sprite="{{SPRITE}}" data-dz="{{DZ_JSON}}" data-zasieg="{{ZASIEG_JSON}}" data-miejsca="{{MIEJSCA}}" aria-label="Szukaj najbliżej">
 <form class="nj-form" action="/szukaj-najblizej/" method="get" data-nj-form>
 <label class="nj-l" for="nj-adres">Twój adres</label>
 <div class="pole"><input id="nj-adres" type="text" autocomplete="street-address" spellcheck="false" enterkeyhint="search" placeholder="np. Piaseczno, Kościuszki 5"><button type="submit" class="btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-lupa"/></svg>Szukaj</button></div>
@@ -33,6 +33,7 @@
 <dt data-nj-r-row>Promień</dt><dd data-nj-r-row><span data-nj-r-txt></span>, odległość w linii prostej</dd>
 <dt>Szukaliśmy w</dt><dd data-nj-gdzie></dd>
 </dl>
+<div class="nj-inne" data-nj-inne hidden></div>
 <div class="nj-cale" data-nj-cale hidden></div>
 <div class="nj-dz" data-nj-dzf hidden></div>
 <div class="nj-dodaj" data-nj-dodaj hidden></div>
@@ -61,11 +62,11 @@
 <p class="wiecej" data-nj-wiecej hidden><button type="button" class="btn btn-j">Pokaż kolejne</button></p>
 </section>
 </div>
-<section class="nj-brak-s" data-nj-brak aria-labelledby="nj-brak-h" hidden>
-<h2 id="nj-brak-h">Nie udało się ustalić położenia: <span data-nj-brak-n></span></h2>
-<p>Usługa adresowa GUGiK nie znalazła tych adresów co do numeru budynku, więc nie zgadujemy odległości. Szkoły mogą być blisko, sprawdź adres na stronie szkoły.</p>
+<details class="nj-brak-s" data-nj-brak hidden>
+<summary><span data-nj-brak-n></span> – zobacz listę</summary>
+<p>Usługa adresowa GUGiK nie podała położenia tych adresów co do numeru budynku, więc nie zgadujemy odległości. Szkoły mogą być blisko, sprawdź adres na stronie szkoły.</p>
 <ul class="nj-brak-l" data-nj-brak-l></ul>
-</section>
+</details>
 <div class="nj-link">
 <button type="button" class="btn btn-j" data-nj-link>Kopiuj link do wyników</button>
 <input class="nj-link-pole" type="text" readonly aria-label="Link do wyników" data-nj-link-pole hidden>
@@ -83,7 +84,7 @@
 <li><b>Odległość i kolejność.</b> Liczymy odległość w linii prostej. Pięć szkół na górze to te z najwyższą oceną wyników egzaminu w promieniu, a pełna lista jest posortowana od najbliższej.</li>
 </ol>
 <h2>Pytania</h2>
-<details class="faq"><summary>Co, jeśli wpiszę samą nazwę miejscowości?</summary><p>Pokażemy wszystkie szkoły podstawowe tej miejscowości, bez promienia: pięć z najwyższą oceną, mapę i pełną listę. W mieście w gminie miejsko-wiejskiej będą to szkoły miasta, a na wsi – wszystkie szkoły gminy. W Warszawie, Krakowie, Łodzi, Poznaniu i Wrocławiu możesz zawęzić listę do jednej albo kilku dzielnic. Żeby zobaczyć szkoły najbliżej domu, wpisz też ulicę i numer.</p></details>
+<details class="faq"><summary>Co, jeśli wpiszę samą nazwę miejscowości?</summary><p>Pokażemy wszystkie szkoły podstawowe tej miejscowości, bez promienia: pięć z najwyższą oceną, mapę i pełną listę. W mieście w gminie miejsko-wiejskiej będą to szkoły miasta, a na wsi – wszystkie szkoły gminy. W Warszawie, Krakowie, Łodzi, Poznaniu i Wrocławiu możesz zawęzić listę do jednej albo kilku dzielnic. Gdy kilka miejscowości ma tę samą nazwę, od razu wybieramy miasto (przy kilku miastach – to z największą liczbą szkół), a pozostałe miejscowości możesz wybrać pod wynikiem; gdy są to same wsie, zapytamy, o którą chodzi. Żeby zobaczyć szkoły najbliżej domu, wpisz też ulicę i numer.</p></details>
 <details class="faq"><summary>Czy szkoła najbliżej to szkoła rejonowa?</summary><p>Nie zawsze. Granice obwodów publicznych szkół podstawowych określa rada gminy w uchwale (art. 39 ust. 5 ustawy – Prawo oświatowe, tekst jednolity Dz.U. z 2026 r. poz. 820, sprawdzone 5 grudnia 2026 r.), więc o szkole obwodowej decyduje uchwała, a nie odległość. Sprawdź obwód w urzędzie gminy albo w szkole.</p></details>
 <details class="faq"><summary>Dlaczego część szkół nie ma oceny?</summary><p>Oceniamy szkoły, w których w ostatnich latach zdawało egzamin co najmniej {{PROG_OCENA}} uczniów. Bez oceny są też szkoły specjalne i dla dorosłych oraz szkoły bez klasy VIII.</p></details>
 <details class="faq"><summary>Czy mój adres jest gdzieś zapisywany?</summary><p>Nie. Adres zamieniamy na współrzędne w państwowej usłudze GUGiK bezpośrednio z Twojej przeglądarki. Nie trafia na nasz serwer ani do adresu strony.</p></details>

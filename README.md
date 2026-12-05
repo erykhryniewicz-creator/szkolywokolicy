@@ -87,7 +87,7 @@ RSPO nie podaje położenia szkół. Wynik masowego geokodowania adresów w GUGi
 
 ## Struktura
 
-- `build.py` – generator: strony z `site/pages/` i z modelu, mapa strony, robots.txt, `_headers` (CSP bez inline, noindex dla pages.dev, CORS na sitemap.xml), dane dla skryptów w `dist/dane/` (`woj/<kod>.json`, `porownaj.json`, `szukaj.json`), ikony SVG, raport `build-raport.json`.
+- `build.py` – generator: strony z `site/pages/` i z modelu, mapa strony, robots.txt, `_headers` (CSP bez inline, noindex dla pages.dev, CORS na sitemap.xml), dane dla skryptów w `dist/dane/` (`woj/<kod>.json`, `porownaj.json`, `szukaj.json`, `miejsca.json` – gminy z TERYT z liczbą szkół: gdy usługa adresowa zwraca kilka miejscowości o tej samej nazwie, `/szukaj-najblizej/` od razu wybiera miasto, a wsie opisuje gminą, powiatem i województwem), ikony SVG, raport `build-raport.json`.
 - `scripts/strony.py` – model i strony: szkoła (`/szkola/<rspo>-<slug>/`), gmina (`/szkoly/<slug>/`), dzielnica (`/szkoly/<miasto>/<dzielnica>/`), województwo (`/szkoly/<woj>/`), kraj (`/szkoly/`), rankingi (`/ranking/`, `/ranking/<woj>/`), wyniki egzaminu (`/wyniki-egzaminu-osmoklasisty/`).
 - `scripts/dane.py` – wczytanie danych, wyniki jednostek (oficjalne albo liczone jako średnia ważona, oznaczone gwiazdką), staniny. `scripts/rejestr.py` – pomocnicze funkcje RSPO/PRG z mapaprzedszkoli.pl. `scripts/ocena.py` – ocena i ranking. `scripts/przygotuj_dane.py` – surowe pliki → data/szkoly.json.gz.
 - `site/pages/` – strona główna, szukaj najbliżej, porównaj, szukaj po nazwie, jak liczymy ocenę, źródła danych, polityka prywatności, 404. Nagłówek `<!--meta {...} -->` na górze pliku.

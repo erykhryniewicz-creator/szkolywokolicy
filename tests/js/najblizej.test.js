@@ -88,3 +88,107 @@ test("sortowanie listy: nazwa i dzielnica", () => {
   assert.deepEqual(N.sortuj(l, "nazwa").map(p => p.id), [2, 4, 1, 3]);
   assert.deepEqual(N.sortuj(l, "dz").map(p => p.id), [3, 2, 1, 4]);
 });
+
+// ---------------------------------------------------------------- kilka miejscowości o tej samej nazwie
+// Odpowiedź UUG dla „warszawa” (5.12.2026): stolica i 9 wsi w 8 gminach (dwie wsie w gminie Wolbrom, teryt 121207).
+const PUNKTY_WARSZAWA = [
+  ["121207", "0947680", "małopolskie", "olkuski", "Wolbrom", 50.40, 19.70],
+  ["121207", "0947697", "małopolskie", "olkuski", "Wolbrom", 50.36, 19.80],
+  ["146501", "0918123", "mazowieckie", "Warszawa", "Warszawa", 52.2297, 21.0122],
+  ["180206", "0362420", "podkarpackie", "brzozowski", "Nozdrzec", 49.80, 22.17],
+  ["200903", "0756012", "podlaskie", "sejneński", "Krasnopol", 54.10, 23.20],
+  ["220105", "0742261", "pomorskie", "bytowski", "Lipnica", 53.98, 17.45],
+  ["260104", "0263110", "świętokrzyskie", "buski", "Pacanów", 50.40, 21.04],
+  ["260106", "0264870", "świętokrzyskie", "buski", "Stopnica", 50.44, 20.94],
+  ["260802", "0270125", "świętokrzyskie", "pińczowski", "Kije", 50.60, 20.57],
+  ["302408", "0581233", "wielkopolskie", "szamotulski", "Wronki", 52.71, 16.38],
+];
+function odpowiedzUug(punkty, miasto, ulica, nr) {
+  const res = {};
+  punkty.forEach((x, i) => {
+    const p = ODL.doPuwg92(x[5], x[6]);
+    res[String(i + 1)] = Object.assign({ city: miasto, teryt: x[0], simc: x[1], voivodeship: x[2], county: x[3], commune: x[4],
+      accuracy: ulica ? "address" : "city", geometry_wkt: "POINT(" + p[0].toFixed(2) + " " + p[1].toFixed(2) + ")" },
+    ulica ? { street: ulica, number: nr, code: "00-00" + i } : {});
+  });
+  return JSON.stringify({ results: res });
+}
+const M = {
+  g: { "1212073": ["Wolbrom", 9, 4], "1465011": ["Warszawa", 430, 430], "1802062": ["Nozdrzec", 6, 0], "2009032": ["Krasnopol", 3, 0],
+    "2201052": ["Lipnica", 5, 0], "2601043": ["Pacanów", 4, 1], "2601063": ["Stopnica", 5, 1], "2608022": ["Kije", 4, 0],
+    "3024083": ["Wronki", 7, 3], "1417011": ["Józefów", 6, 6], "0602073": ["Józefów", 5, 1] },
+  p: { "1212": "olkuski", "1465": "Warszawa", "1802": "brzozowski", "2009": "sejneński", "2201": "bytowski", "2601": "buski",
+    "2608": "pińczowski", "3024": "szamotulski", "1417": "otwocki", "0602": "biłgorajski" },
+  w: { "06": "lubelskie", "12": "małopolskie", "14": "mazowieckie", "18": "podkarpackie", "20": "podlaskie", "22": "pomorskie",
+    "26": "świętokrzyskie", "30": "wielkopolskie" },
+};
+const DZW = { "1465058": "Mokotów", "1465108": "Wola" };
+function kopia(m) { return JSON.parse(JSON.stringify(m)); }
+
+test("UUG: gmina, powiat, województwo i SIMC z odpowiedzi", () => {
+  const l = GEO.parsujUug(odpowiedzUug(PUNKTY_WARSZAWA, "Warszawa"));
+  assert.strictEqual(l.length, 10);
+  assert.deepStrictEqual([l[0].teryt, l[0].simc, l[0].gmina, l[0].powiat, l[0].woj], ["121207", "0947680", "Wolbrom", "olkuski", "małopolskie"]);
+});
+
+test("„warszawa”: miasto od razu, wsie z jednej gminy razem, opisy różne", () => {
+  const l = GEO.parsujUug(odpowiedzUug(PUNKTY_WARSZAWA, "Warszawa"));
+  const r = N.miejscaTrafien(l, kopia(M), DZW, GEO.fold, ODL.odleglosc);
+  assert.strictEqual(r.samaNazwa, true);
+  assert.strictEqual(r.wybor, 0);
+  assert.strictEqual(r.opcje[0].w.teryt, "146501");
+  assert.strictEqual(r.opcje[0].opis, "Warszawa – miasto, mazowieckie");
+  assert.strictEqual(r.opcje.length, 9);   // 10 trafień, dwie wsie w gminie Wolbrom dają ten sam wynik
+  const opisy = r.opcje.map((o) => o.opis);
+  assert.strictEqual(new Set(opisy).size, opisy.length, opisy.join("\n"));
+  assert.ok(opisy.includes("Warszawa – wieś, gm. Wolbrom, pow. olkuski, małopolskie"), opisy.join("\n"));
+  assert.ok(opisy.slice(1).every((o) => / – wieś, gm\. /.test(o)));
+  // wsie według liczby szkół w gminie (cała gmina to wynik dla wsi)
+  assert.deepStrictEqual(r.opcje.slice(1, 3).map((o) => o.j.gmina), ["Wolbrom", "Wronki"]);
+});
+
+test("same wsie: pytamy, opisy różne, a bez pliku miejscowości – opisy z odpowiedzi usługi", () => {
+  const l = GEO.parsujUug(odpowiedzUug(PUNKTY_WARSZAWA.filter((x) => x[0] !== "146501"), "Warszawa"));
+  const r = N.miejscaTrafien(l, kopia(M), DZW, GEO.fold, ODL.odleglosc);
+  assert.strictEqual(r.wybor, -1);
+  assert.strictEqual(r.opcje.length, 8);
+  const bez = N.miejscaTrafien(l, null, DZW, GEO.fold, ODL.odleglosc);
+  assert.strictEqual(bez.wybor, -1);
+  const opisy = bez.opcje.map((o) => o.opis);
+  assert.strictEqual(new Set(opisy).size, opisy.length, opisy.join("\n"));
+  assert.ok(opisy.includes("Warszawa – gm. Kije, pow. pińczowski, świętokrzyskie"), opisy.join("\n"));
+});
+
+test("dwa miasta o tej samej nazwie: to z większą liczbą szkół, drugie na liście „inne”", () => {
+  const l = GEO.parsujUug(odpowiedzUug([["060207", "", "lubelskie", "biłgorajski", "Józefów", 50.48, 23.05],
+    ["141701", "", "mazowieckie", "otwocki", "Józefów", 52.13, 21.23], ["180206", "", "podkarpackie", "brzozowski", "Nozdrzec", 49.8, 22.17]], "Józefów"));
+  const r = N.miejscaTrafien(l, kopia(M), DZW, GEO.fold, ODL.odleglosc);
+  assert.strictEqual(r.wybor, 0);
+  assert.deepStrictEqual(r.opcje.map((o) => o.opis), ["Józefów – miasto, pow. otwocki, mazowieckie",
+    "Józefów – miasto, pow. biłgorajski, lubelskie", "Józefów – wieś, gm. Nozdrzec, pow. brzozowski, podkarpackie"]);
+});
+
+test("adres z ulicą w kilku miejscowościach: miasto od razu, wsie – pytanie z ulicą w opisie", () => {
+  const pk = PUNKTY_WARSZAWA.slice(0, 4);
+  const l = GEO.parsujUug(odpowiedzUug(pk, "Warszawa", "ulica Lipowa", "5"));
+  const r = N.miejscaTrafien(l, kopia(M), DZW, GEO.fold, ODL.odleglosc);
+  assert.strictEqual(r.samaNazwa, false);
+  assert.strictEqual(r.wybor, 0);
+  assert.strictEqual(r.opcje[0].opis, "Warszawa, ul. Lipowa 5 – miasto, mazowieckie");
+  assert.strictEqual(r.opcje.length, 4);   // dwie różne wsie w gminie Wolbrom: przy adresie z ulicą osobno
+  const opisy = r.opcje.map((o) => o.opis);
+  assert.strictEqual(new Set(opisy).size, opisy.length, opisy.join("\n"));
+  const wsie = N.miejscaTrafien(GEO.parsujUug(odpowiedzUug(pk.filter((x) => x[0] !== "146501"), "Warszawa", "ulica Lipowa", "5")),
+    kopia(M), DZW, GEO.fold, ODL.odleglosc);
+  assert.strictEqual(wsie.wybor, -1);
+  assert.ok(wsie.opcje.every((o) => /^Warszawa, ul\. Lipowa 5 – wieś, gm\. /.test(o.opis)), wsie.opcje.map((o) => o.opis).join("\n"));
+});
+
+test("ta sama ulica w dwóch dzielnicach jednego miasta: pytamy, w opisie dzielnica", () => {
+  const l = GEO.parsujUug(odpowiedzUug([["146505", "", "mazowieckie", "Warszawa", "Mokotów", 52.19, 21.02],
+    ["146510", "", "mazowieckie", "Warszawa", "Wola", 52.235, 20.96]], "Warszawa", "ulica Lipowa", "5"));
+  const r = N.miejscaTrafien(l, kopia(M), DZW, GEO.fold, ODL.odleglosc);
+  assert.strictEqual(r.wybor, -1);
+  assert.deepStrictEqual(r.opcje.map((o) => o.opis).sort(), ["Warszawa, ul. Lipowa 5 – miasto (Mokotów), mazowieckie",
+    "Warszawa, ul. Lipowa 5 – miasto (Wola), mazowieckie"]);
+});

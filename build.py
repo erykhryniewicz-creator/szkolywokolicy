@@ -254,10 +254,13 @@ def build():
     idx = json.dumps(m.indeks(), ensure_ascii=False, separators=(",", ":"))
     (DIST / "dane" / "szukaj.json").write_text(idx, encoding="utf-8")
     idx_v = hashlib.sha256(idx.encode()).hexdigest()[:10]
+    mj = json.dumps(m.miejsca_json(), ensure_ascii=False, separators=(",", ":"))
+    (DIST / "dane" / "miejsca.json").write_text(mj, encoding="utf-8")
+    mj_v = hashlib.sha256(mj.encode()).hexdigest()[:10]
 
     tok = m.tokeny()
     tok.update({"SPRITE": sp, "DANE_WOJ": f"/dane/woj/{{w}}.json?v={woj_v}", "POROWNAJ_IDX": f"/dane/porownaj.json?v={por_v}",
-                "INDEKS": f"/dane/szukaj.json?v={idx_v}", "KAFLE": html.escape(KAFLE),
+                "INDEKS": f"/dane/szukaj.json?v={idx_v}", "MIEJSCA": f"/dane/miejsca.json?v={mj_v}", "KAFLE": html.escape(KAFLE),
                 "DZ_JSON": html.escape(json.dumps(m.dzielnice_json(), ensure_ascii=False, separators=(",", ":"))),
                 # prostokąty szkół ze współrzędnymi w województwach (data/geo.json): /szukaj-najblizej/ wczytuje tylko pliki
                 # województw w promieniu i nie pyta GUGiK o szkoły, których położenie znamy; bez pliku – pusty obiekt

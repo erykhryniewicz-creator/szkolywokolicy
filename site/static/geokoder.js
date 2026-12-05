@@ -1,7 +1,8 @@
 /* Geokoder GUGiK dla „Szukaj najbliżej”. Działa w przeglądarce odwiedzającego (window.SW_GEO) i w Node (testy).
    Usługi (wzór: czydzialkabudowlana.pl, static/sprawdz.js):
    - UUG, usługa adresowa GUGiK: https://services.gugik.gov.pl/uug/?request=GetAddress&address=Miejscowość, ulica numer
-     Odpowiedź JSON: {"results": {"1": {city, street, number, code, teryt?, x, y, geometry_wkt}}}. Współrzędne w EPSG:2180.
+     Odpowiedź JSON: {"results": {"1": {city, street, number, code, teryt (6 cyfr gminy), simc, commune, county, voivodeship,
+     x, y, geometry_wkt}}}. Współrzędne w EPSG:2180. Sama nazwa miejscowości („warszawa”) daje wszystkie miejscowości o tej nazwie.
      Bierzemy geometry_wkt = POINT(wschód północ), a x/y tylko jako zapas (tak jak ilekredytu.pl).
    - ULDK: https://uldk.gugik.gov.pl/?request=GetCommuneByXY&xy=wschód,północ&result=teryt -> „0\n141804_4”: gmina w punkcie
      (odwrotne geokodowanie do kodu TERYT).
@@ -86,6 +87,11 @@
     p.nr = String(r.number || "");
     p.kod = String(r.code || "");
     p.teryt = String(r.teryt || "").replace(/\D/g, "");
+    // przy kilku miejscowościach o tej samej nazwie: opis przycisku (gmina, powiat, województwo) i rozróżnienie wsi
+    p.simc = String(r.simc || "");
+    p.gmina = String(r.commune || "");
+    p.powiat = String(r.county || "");
+    p.woj = String(r.voivodeship || "");
     return p;
   }
   function parsujUug(txt) {

@@ -951,6 +951,23 @@ class Model:
              for x in self.d.szkoly]
         return {"g": g, "s": s}
 
+    def miejsca_json(self):
+        """/dane/miejsca.json dla /szukaj-najblizej/: gdy usługa adresowa zwraca kilka miejscowości o tej samej nazwie
+        (np. „Warszawa”: stolica i 9 wsi), strona rozstrzyga, która jest miastem (gmina miejska albo miasto o nazwie gminy
+        miejsko-wiejskiej), i opisuje przyciski gminą, powiatem i województwem z TERYT.
+        g: TERYT7 -> [nazwa gminy, szkół w gminie, szkół w mieście o nazwie gminy]; p: powiaty; w: województwa."""
+        g = {}
+        for t7, r in self.gm.g.items():
+            szk = self.by_g.get(t7, [])
+            if t7[6] == "1":
+                wm = len(szk)
+            elif t7[6] == "3":
+                wm = sum(1 for s in szk if R.fold(s["m"]) == R.fold(r["name"]))
+            else:
+                wm = 0
+            g[t7] = [r["name"], len(szk), wm]
+        return {"g": g, "p": dict(sorted(self.gm.pow.items())), "w": dict(sorted(self.gm.woj.items()))}
+
     def dzielnice_json(self):
         out = {}
         for kod, nazwa in R.DZIELNICE.items():
