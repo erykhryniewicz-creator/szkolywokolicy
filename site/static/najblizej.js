@@ -526,7 +526,8 @@
         var j0 = P.teryt ? jednostkaZTeryt(P.teryt, ctx) : null;
         S.jedn = j0 ? [j0] : [];
         S.miastaBezDz = [];
-        var kand = kandydaciWsp(dane, P.lat, P.lon, R, j0 ? j0.t7 : null, ODL.odleglosc);
+        // jednostka adresu: w mieście z dzielnicami tylko dzielnica (szkoły bez współrzędnych z całego miasta to za dużo zapytań)
+        var kand = kandydaciWsp(dane, P.lat, P.lon, R, j0 ? j0.t7 + (j0.dz ? "|" + j0.dz : "") : null, ODL.odleglosc);
         S.kand = kand.map(function (x) {
           var p = zWiersza(x.r, x.g, x.d != null ? 0 : 1);
           if (p.wsp) S.znane[p.klucz] = p.wsp;
