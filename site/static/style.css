@@ -493,3 +493,6 @@ body.z-paskiem{padding-bottom:64px}
 body.z-paskiem .gora{bottom:76px}
 
 @media print{.top,.foot,.gora,.por-pasek,.akcje,.najb-cta,.baner-przyklad{display:none!important}.lin-k.on{animation:none}a{color:var(--tusz)}}
+.zobacz ul{margin:0;padding-left:1.2em}
+.zobacz li{margin-bottom:.5em;max-width:70ch}
+.zobacz li span{color:var(--tusz-2)}

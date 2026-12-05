@@ -6,6 +6,17 @@ from collections import defaultdict
 import dane as D
 import ocena as O
 import rejestr as R
+from pathlib import Path as _Path
+
+_SIEC_P = _Path(__file__).resolve().parent.parent / "data" / "siec.json"
+# strony gmin w naszych pozostałych serwisach (tylko istniejące i w mapie strony; odświeżanie: tools/siec.py)
+SIEC = {k: (v["url"] + v["wzor"], set(v["slugi"])) for k, v in
+        (json.loads(_SIEC_P.read_text(encoding="utf-8")) if _SIEC_P.exists() else {}).items() if isinstance(v, dict) and "slugi" in v}
+ZOBACZ = (("mapaprzedszkoli", "Przedszkola", "lista placówek z RSPO, ocena i koszty, na mapaprzedszkoli.pl"),
+          ("mapazlobkow", "Żłobki i kluby dziecięce", "opłaty i wolne miejsca według rejestru, na mapazlobkow.pl"),
+          ("indekscenmieszkan", "Ceny mieszkań", "z aktów notarialnych, na indekscenmieszkan.pl"),
+          ("czydzialkabudowlana", "Plan ogólny i warunki zabudowy", "działka pod dom, na czydzialkabudowlana.pl"))
+
 
 SITE = "https://szkolywokolicy.pl"
 SP = "/static/ikony.svg"
@@ -584,6 +595,7 @@ class Model:
                                    f"Średnie wyniki egzaminu {self.rok}") + self.lista_rankingu(szkoly, self.m_g[t7]) + "</section>")
         h.append(self.lista_bez_oceny(szkoly))
         h.append(self.faq_gminy(szkoly, "– " + forma if not miasto else f"w mieście {g['name']}"))
+        h.append(self.zobacz_tez(t7, forma))
         sas = [t for t in self.by_g if t[:4] == t7[:4] and t != t7]
         if sas:
             h.append('<nav class="chipy" aria-label="Inne gminy w powiecie"><p>Inne gminy w powiecie '
@@ -605,6 +617,15 @@ class Model:
         return {"path": self.g_url(t7), "title": tytul(*kand), "description": o, "kind": "gmina", "faq": True,
                 "crumbs": [["Szkoły podstawowe", "/szkoly/"], [f"woj. {self.woj_nazwa(w)}", self.woj_url(w)], [name, self.g_url(t7)]],
                 "content": "\n".join(h), "scripts": ["porownaj.js"], "dzial": ""}
+
+    def zobacz_tez(self, t7, forma):
+        """„Zobacz też”: ta sama gmina w naszych pozostałych serwisach, tylko gdy tamta strona istnieje."""
+        slug = self.gm.g[t7]["slug"]
+        linki = [f'<li><a href="{SIEC[cel][0].format(slug=slug)}">{esc(tekst)} – {esc(forma)}</a> <span>– {opis_}</span></li>'
+                 for cel, tekst, opis_ in ZOBACZ if cel in SIEC and slug in SIEC[cel][1]]
+        if not linki:
+            return ""
+        return '<section class="sec zobacz" aria-labelledby="zt-h"><h2 id="zt-h">Zobacz też</h2><ul>' + "".join(linki) + "</ul></section>"
 
     def strona_dzielnicy(self, t7, dz):
         szkoly = self.dz_g[t7][dz]

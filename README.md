@@ -2,7 +2,7 @@
 
 Szkoły podstawowe z oficjalnymi wynikami egzaminu ósmoklasisty: strona każdej szkoły, rankingi gmin, dzielnic, województw i Polski, „Szukaj najbliżej” (adres → promień → top 5 według wyników i odległość), porównywarka i jawna metodologia oceny. Strona statyczna: bez serwera, bazy danych i plików cookie.
 
-**Stan: szkielet na DANYCH PRZYKŁADOWYCH.** Prawdziwych plików z RSPO i z wynikami egzaminu jeszcze nie ma w repozytorium (patrz „Dane” niżej). Na danych przykładowych build zawsze daje noindex, baner „Dane przykładowe” i `Disallow: /` w robots.txt, a na Cloudflare Pages (`CF_PAGES=1`) przerywa budowanie.
+**Stan (5.12.2026): prawdziwe dane** (RSPO + wyniki E8 2024–2026) w `data/szkoly.json.gz`, repozytorium na GitHubie (erykhryniewicz-creator/szkolywokolicy), domena szkolywokolicy.pl przepięta na Cloudflare; czeka na projekt Pages. Gdyby zabrakło `data/szkoly.json.gz`, build bierze dane przykładowe: noindex, baner „Dane przykładowe”, `Disallow: /`, a na Cloudflare Pages (`CF_PAGES=1`) przerywa budowanie.
 
 ## Budowanie
 
@@ -39,7 +39,7 @@ Adres docelowy jest w `site.json` (`https://szkolywokolicy.pl`, domena w trakcie
 - `data/przyklad.json` – DANE PRZYKŁADOWE (zmyślone szkoły i wyniki, numery RSPO od 990001), generuje `tools/przyklad.py`. Nigdy nie publikować. Build bierze je tylko, gdy nie ma `data/szkoly.json.gz`.
 - `data/staniny.json` – przedziały skali staninowej szkół z tabel 6 „Wyniki szkół na skali staninowej” w sprawozdaniach CKE: polski, matematyka, angielski × 2024, 2025, 2026. Wszystkie odczytane bezpośrednio z PDF (widok strony w przeglądarce, 5.12.2026), `sprawdzone: true`, przy każdej tabeli URL, strona i data publikacji.
 - `data/gminy.json`, `data/gminy_slugi.json` – podział terytorialny z PRG i stała mapa TERYT → adres strony gminy (te same pliki co w mapaprzedszkoli.pl i czydzialkabudowlana.pl; dzięki temu `/szkoly/<slug>/` ma ten sam slug co `/przedszkola/<slug>/`).
-- `data/siec.json` – strony gmin w mapaprzedszkoli.pl, mapazlobkow.pl, indekscenmieszkan.pl i czydzialkabudowlana.pl (tylko istniejące i w mapie strony). Odświeżanie: `python3 tools/siec.py` po zbudowaniu tamtych repozytoriów. Build tego pliku jeszcze nie używa (linki na stronach gmin w obie strony dodamy osobno).
+- `data/siec.json` – strony gmin w mapaprzedszkoli.pl, mapazlobkow.pl, indekscenmieszkan.pl i czydzialkabudowlana.pl (tylko istniejące i w mapie strony). Odświeżanie: `python3 tools/siec.py` po zbudowaniu tamtych repozytoriów. Build używa go w sekcji „Zobacz też” na stronach gmin (mapaprzedszkoli.pl linkuje z powrotem do `/szkoly/<slug>/`).
 
 ### Skąd są surowe pliki (pobrane 5.12.2026 przeglądarką Eryka, Claude in Chrome)
 
@@ -62,7 +62,6 @@ Zostało:
 - Przejrzeć pozostałe zrzuty (ranking, wyniki, województwo, metodologia, bez oceny, dzielnica).
 - Drobne: skróty w nazwach z RSPO typu „ks. DR.” zostają wielkimi literami; strona Warszawy ma 516 KB (długi ranking 449 szkół).
 - Licea: osobny etap (z liceami ok. +2,3 tys. plików – wtedy podział na dwa projekty Pages albo stronicowanie).
-- Repozytorium na GitHubie zakłada Eryk; do tego czasu commity tylko lokalnie.
 
 Adapter RSPO (`scripts/dane.py` + `scripts/rejestr.py`, wspólne zasady z mapaprzedszkoli.pl): przypisuje dzielnice Warszawy i delegatury Krakowa, Łodzi, Poznania i Wrocławia do miasta, poprawia nazwy z WIELKICH LITER, usuwa z nazw imiona i nazwiska osób, nie pokazuje e-maili w darmowych skrzynkach ani danych dyrektorów, pomija placówki zlikwidowane.
 
@@ -91,4 +90,4 @@ Zeszyt i świadectwo: atrament (granat #2338B0) do linków i przycisków, czerwo
 
 - Prawdziwe dane (`data/szkoly.json.gz`) i sprawdzone skale staninowe (`sprawdzone: true` w data/staniny.json).
 - Domena: `url` w site.json już wskazuje docelową; do czasu podpięcia działa noindex na pages.dev.
-- Linki „Zobacz też” między stronami gmin (data/siec.json gotowe).
+- Linki „Zobacz też” między stronami gmin: zrobione (data/siec.json).
