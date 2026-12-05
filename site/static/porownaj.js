@@ -132,8 +132,9 @@
         id: String(r[0]), naj: s && s === naj && ok.length > 1,
         glowa: '<a class="por-nazwa" href="' + esc(r[7]) + '">' + esc(r[1]) + '</a><span class="por-gdzie">' + esc(r[5]) + (r[8] ? ", " + esc(r[8]) : "") + "</span>" +
           '<button type="button" class="lnk por-usun" data-usun="' + r[0] + '">usuń</button>',
-        ocena: s ? '<span class="oc g' + s + " oc-" + (s >= 70 ? "hi" : s >= 40 ? "mid" : "lo") + (s >= 90 ? " oc-pasek" : "") + '"><b>' +
+        ocena: s ? '<span class="ocw"><span class="oc g' + s + " oc-" + (s >= 70 ? "hi" : s >= 40 ? "mid" : "lo") + (s >= 90 ? " oc-pasek" : "") + '"><b>' +
           Math.floor(s / 10) + "," + (s % 10) + '</b><span class="oc-z">/10</span></span>' +
+          (s >= 90 ? '<span class="pasek-o" title="Ocena 9,0 i wyżej – jak czerwony pasek na świadectwie">z paskiem</span>' : "") + "</span>" +
           (s === naj && ok.length > 1 ? '<span class="por-naj">najwyższa</span>' : "") : brak("bez oceny"),
         miejsce: r[18] ? r[18] + ". w gminie" + (r[11] ? ", " + r[11] + ". w Polsce" : "") : brak("–"),
         rodzaj: (k.has("pub") ? "publiczna" : "niepubliczna") + (r[19] ? ", organ: " + esc(r[19]) : "") + (k.has("spec") ? ", specjalna" : ""),

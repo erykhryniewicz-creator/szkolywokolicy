@@ -7,7 +7,7 @@ paneli robi nav.js (bez skryptu kafelki prowadzą do stron województw).
 import dane as D
 import ocena as O
 import rejestr as R
-from strony import esc, ic, kafle_dalej, liczba, ocena_znak, proc, szk
+from strony import PASEK_OPIS, esc, ic, kafle_dalej, liczba, ocena_znak, pasek_odznaka, proc, szk
 
 # kartogram: kolumna i wiersz kafelka (5 × 4), nazwa z miękkimi łącznikami (dzielenie w wąskich kafelkach)
 KAFLE_WOJ = {
@@ -91,7 +91,8 @@ def panele_woj(m, ile=3):
             for mm, s in rk)
         out.append(f'<div class="wp" data-woj-panel="{w}"{"" if w == dom else " hidden"} aria-live="polite">'
                    f'<h3 class="wp-h">Najlepsze szkoły: woj. {esc(m.woj_nazwa(w))}</h3><ol class="wp-l">{li}</ol>'
-                   f'<p class="wp-d"><a href="/ranking/{m.woj_slug[w]}/">Ranking województwa</a>'
+                   + (f'<p class="pasek-leg">{pasek_odznaka()}<span>{PASEK_OPIS}.</span></p>' if any(s["oc"]["t"] >= 90 for _, s in rk) else "")
+                   + f'<p class="wp-d"><a href="/ranking/{m.woj_slug[w]}/">Ranking województwa</a>'
                    f'<a href="{m.woj_url(w)}">Gminy i miasta ({liczba(len({s["t7"] for s in m.by_woj[w]}))})</a></p></div>')
     return "".join(out)
 

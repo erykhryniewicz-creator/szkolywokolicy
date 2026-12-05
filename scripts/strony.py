@@ -130,12 +130,28 @@ def ocena_klasy(t):
     return f'oc g{t} oc-{"hi" if t >= 70 else "mid" if t >= 40 else "lo"}{" oc-pasek" if t >= 90 else ""}'
 
 
+PASEK_OPIS = "Ocena 9,0 i wyżej – jak czerwony pasek na świadectwie"
+
+
+def pasek_odznaka():
+    """Odznaka „z paskiem” pod pierścieniem (ocena od 9,0): biało-czerwony pasek i podpis, wyjaśnienie w title."""
+    return f'<span class="pasek-o" title="{PASEK_OPIS}">z paskiem</span>'
+
+
 def ocena_znak(t, duza=False):
-    """Ocena jako pierścień wypełniony do t/100 (CSS: conic-gradient, animacja przy pojawieniu się na ekranie)."""
+    """Ocena jako pierścień wypełniony do t/100 (CSS: conic-gradient, animacja przy pojawieniu się na ekranie),
+    od 9,0 z odznaką „z paskiem” pod spodem. Opakowanie .ocw zajmuje w układzie miejsce pierścienia."""
     if t is None:
-        return f'<span class="oc oc-brak{" oc-d" if duza else ""}">bez oceny</span>'
-    return (f'<span class="{ocena_klasy(t)}{" oc-d" if duza else ""}"><b>{O.fmt(t)}</b><span class="oc-z">/10</span>'
-            f'<span class="sr"> ocena</span></span>')
+        return f'<span class="ocw"><span class="oc oc-brak{" oc-d" if duza else ""}">bez oceny</span></span>'
+    return (f'<span class="ocw"><span class="{ocena_klasy(t)}{" oc-d" if duza else ""}"><b>{O.fmt(t)}</b><span class="oc-z">/10</span>'
+            f'<span class="sr"> ocena</span></span>{pasek_odznaka() if t >= 90 else ""}</span>')
+
+
+def legenda_paska(szkoly):
+    """Jedno zdanie nad listą, gdy na liście jest odznaka „z paskiem”."""
+    if not any((x["oc"]["t"] or 0) >= 90 for x in szkoly):
+        return ""
+    return f'<p class="pasek-leg">{pasek_odznaka()}<span>{PASEK_OPIS}.</span></p>'
 
 
 def kafle_dalej(linki, naglowek="Zobacz też"):
@@ -354,7 +370,7 @@ class Model:
                       f'<div class="nb-o">{ocena_znak(oc) if oc is not None else "<span class=bd>bez oceny</span>"}'
                       f'<a class="nb-por" href="/porownaj/?id={s["rspo"]},{x["rspo"]}">Porównaj z tą szkołą</a></div></li>')
         return ('<section class="sec" aria-labelledby="nb-h"><h2 id="nb-h">Szkoły w pobliżu</h2>'
-                '<ol class="nb-l">' + "".join(li) + '</ol><p class="note">Odległość w linii prostej, według adresów z rejestru RSPO.</p></section>')
+                + legenda_paska([x for x, _ in bl[:5]]) + '<ol class="nb-l">' + "".join(li) + '</ol><p class="note">Odległość w linii prostej, według adresów z rejestru RSPO.</p></section>')
 
     def zasieg_wojewodztw(self):
         """Prostokąt [min szer., min dł., max szer., max dł.] szkół ze współrzędnymi w każdym województwie (zaokrąglony
@@ -428,6 +444,7 @@ class Model:
             rk = rk[:limit]
         h = ""
         if rk:
+            h += legenda_paska([x for _, x in rk])
             h += '<ol class="rk-l">' + "".join(self.wiersz(s, m, kontekst_dz) for m, s in rk) + "</ol>"
         return h
 
@@ -535,7 +552,9 @@ class Model:
             h.append('<section class="sz-oc" aria-labelledby="oc-h"><div class="sz-oc-z">'
                      f'<h2 id="oc-h" class="sr">Ocena i miejsce w rankingu</h2>{ocena_znak(oc["t"], True)}'
                      f'<p class="sz-oc-o">Ocena wyników egzaminu z lat {self.lata_txt()} na tle Polski. '
-                     f'<a href="/jak-liczymy-ocene/">Jak liczymy</a></p></div>'
+                     f'<a href="/jak-liczymy-ocene/">Jak liczymy</a>'
+                     + (f'<span class="sz-pasek">„Z paskiem”: ocena 9,0 i wyżej – jak czerwony pasek na świadectwie.</span>' if oc["t"] >= 90 else "")
+                     + '</p></div>'
                      f'<ul class="sz-mp">{"".join(mp)}</ul>'
                      + ("".join(f'<p class="uwaga-m">{ic("info")}<span>{u}</span></p>' for u in uw)) + "</section>")
         else:
@@ -636,7 +655,7 @@ class Model:
             gdzie = f"w dzielnicy {esc(s['dz'])}" if miejsce_g else f"– {esc(g_nazwa)}"
             url = self.dz_url(t7, s["dz"]) if miejsce_g else self.g_url(t7)
             h.append(f'<section class="sec" aria-labelledby="inne-h"><h2 id="inne-h">Inne szkoły {gdzie}</h2>'
-                     '<ol class="rk-l rk-l-m">' + "".join(self.wiersz(x, m_) for m_, x in inne) + "</ol>"
+                     + legenda_paska([x for _, x in inne]) + '<ol class="rk-l rk-l-m">' + "".join(self.wiersz(x, m_) for m_, x in inne) + "</ol>"
                      f'<p><a class="btn btn-j" href="{url}">{ic("lista")}Cały ranking ({szk(len(grupa))})</a></p></section>')
         zt = [("ranking", self.g_url(t7), f"Ranking szkół – {g_nazwa}", f"{szk(len(self.by_g[t7]))} według wyników egzaminu"),
               ("wykres", f"/ranking/{self.woj_slug[w]}/", f"Ranking województwa {self.woj_nazwa(w)}", "100 najlepszych szkół w województwie"),
