@@ -2,22 +2,36 @@
 <section class="hero">
 <div class="wrap hero-in">
 <div class="hero-t">
-<h1>Dobra szkoła podstawowa blisko domu</h1>
-<p class="lead">Wpisz adres, a pokażemy szkoły w okolicy i pięć z najlepszymi wynikami egzaminu ósmoklasisty z lat {{LATA}}. Dane z Centralnej Komisji Egzaminacyjnej i rejestru szkół, bez płatnych miejsc w rankingu.</p>
+<p class="hero-k">Wyniki egzaminu ósmoklasisty {{LATA}}</p>
+<h1>Dobra szkoła podstawowa <span class="zak">blisko domu</span></h1>
+<p class="lead">Wpisz adres, a pokażemy szkoły w okolicy i pięć z najlepszymi wynikami egzaminu ósmoklasisty. Bez płatnych miejsc w rankingu.</p>
 <form class="najb-f" action="/szukaj-najblizej/" method="get" data-najb-pole>
-<label for="adres-h">Adres domu</label>
+<label for="adres-h">Adres domu albo miejscowość</label>
 <div class="pole"><input id="adres-h" type="text" autocomplete="street-address" spellcheck="false" enterkeyhint="search" placeholder="np. Piaseczno, Kościuszki 5"><button type="submit" class="btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-lupa"/></svg>Pokaż szkoły</button></div>
 <p class="najb-gps"><button type="button" class="lnk" data-najb-gps hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-cel"/></svg>Użyj mojej lokalizacji</button><span data-najb-info aria-live="polite"></span></p>
 <p class="pryw"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-klodka"/></svg>Adres zostaje w Twojej przeglądarce.</p>
 </form>
+<form class="hero-sz" action="/szukaj/" method="get" role="search">
+<label for="q-h">Znasz nazwę szkoły?</label>
+<div class="pole pole-m"><input id="q-h" name="q" type="search" spellcheck="false" enterkeyhint="search" placeholder="np. SP 12 Gdańsk"><button type="submit" class="btn btn-j">Szukaj szkoły</button></div>
+</form>
+{{LICZNIKI}}
 </div>
-{{KARTA}}
+<div class="hero-m">
+<h2 class="hero-mh">Najlepsze szkoły w Twoim województwie</h2>
+{{MAPA_WOJ}}
+{{WOJ_PANELE}}
+</div>
 </div>
 </section>
 <div class="wrap">
+<section class="sec ck-s" aria-labelledby="ck-h">
+<h2 id="ck-h">Ciekawostki z wyników {{ROK}}</h2>
+{{CIEKAWOSTKI}}
+</section>
 <section class="sec" aria-labelledby="miasta-h">
 <h2 id="miasta-h">Rankingi miast</h2>
-{{MIASTA}}
+{{MIASTA_K}}
 <p class="dalej"><a href="/szkoly/">Wszystkie województwa i gminy ({{N_GMIN}})</a><a href="/szukaj/">Szukaj szkoły po nazwie</a></p>
 </section>
 <section class="sec jak" aria-labelledby="jak-h">
@@ -44,6 +58,7 @@
 {{TABELA_WOJ}}
 <p class="dalej"><a href="/wyniki-egzaminu-osmoklasisty/">Wyniki egzaminu: Polska, lata, skale staninowe</a><a href="/ranking/">Ranking szkół w Polsce</a></p>
 </section>
+{{DALEJ_GLOWNA}}
 <section class="sec zr" aria-labelledby="zr-h">
 <h2 id="zr-h">Skąd są dane</h2>
 <p>Wykaz {{N_SZKOL}} szkół pochodzi z Rejestru Szkół i Placówek Oświatowych (stan na {{STAN_RSPO}}), a wyniki egzaminu ósmoklasisty z oficjalnych danych komisji egzaminacyjnych (pobrane {{STAN_WYNIKOW}}). Nie zbieramy opinii i nie sprzedajemy miejsc w rankingach. <a href="/zrodla-danych/">Źródła danych</a></p>

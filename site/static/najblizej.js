@@ -310,6 +310,8 @@
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function ik(k) { return '<svg class="ic" aria-hidden="true" focusable="false"><use href="' + SPRITE + "#i-" + k + '"/></svg>'; }
     function liczba(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+    // pierścień oceny: klasa g<ocena w dziesiątych> ustawia wypełnienie (style.css), kolor według progu, pasek od 9,0
+    function ocKl(t) { return "oc g" + t + " oc-" + (t >= 70 ? "hi" : t >= 40 ? "mid" : "lo") + (t >= 90 ? " oc-pasek" : ""); }
     function plac(n) { return liczba(n) + " " + odmiana(n, "szkoła", "szkoły", "szkół"); }
     function proc(x) { return x == null ? "–" : String(Math.round(x * 10) / 10).replace(".", ",") + "%"; }
     var PRZ = ["polski", "matematyka", "angielski"], STN = ["", "najniższy", "bardzo niski", "niski", "niżej średni", "średni", "wyżej średni", "wysoki", "bardzo wysoki", "najwyższy"];
@@ -770,7 +772,7 @@
       return '<li class="nj-k"><span class="nj-nr" aria-hidden="true">' + (i + 1) + '</span><div class="nj-kb">' +
         '<h3 class="nj-kn"><span class="sr">' + (i + 1) + ". miejsce: </span><a href=\"" + esc(p.href) + '">' + esc(p.nazwa) + "</a></h3>" +
         '<div class="nj-liczby"><p class="nj-odl">' + (p.d != null ? "<b>" + ODL.km(p.d) + "</b> od adresu" : p.dz ? "<b>" + esc(p.dz) + "</b>" : S.cale && S.cale.zakres === "gmina" ? "<b>" + esc(p.m) + "</b>" : "") + "</p>" +
-        '<p class="nj-oc"><span class="oc' + (p.s >= 90 ? " oc-pasek" : "") + '"><b>' + ocena(p.s) + '</b><span class="oc-z">/10</span></span> ocena wyników</p></div>' +
+        '<p class="nj-oc">' + (p.s ? '<span class="' + ocKl(p.s) + '"><b>' + ocena(p.s) + '</b><span class="oc-z">/10</span></span> ocena wyników' : "bez oceny") + "</p></div>" +
         wyniki(p) +
         '<p class="rk-t"><span class="bd">' + (pub ? "publiczna" : "niepubliczna") + "</span>" + (p.k.has("malo") ? '<span class="bd bd-uw">mało zdających</span>' : "") + "</p>" +
         '<p class="nj-adr">' + esc(p.adres) + (p.dz ? ' <span class="rk-dz">' + esc(p.dz) + "</span>" : "") + "</p>" +

@@ -132,7 +132,8 @@
         id: String(r[0]), naj: s && s === naj && ok.length > 1,
         glowa: '<a class="por-nazwa" href="' + esc(r[7]) + '">' + esc(r[1]) + '</a><span class="por-gdzie">' + esc(r[5]) + (r[8] ? ", " + esc(r[8]) : "") + "</span>" +
           '<button type="button" class="lnk por-usun" data-usun="' + r[0] + '">usuń</button>',
-        ocena: s ? '<span class="oc' + (s >= 90 ? " oc-pasek" : "") + '"><b>' + Math.floor(s / 10) + "," + (s % 10) + '</b><span class="oc-z">/10</span></span>' +
+        ocena: s ? '<span class="oc g' + s + " oc-" + (s >= 70 ? "hi" : s >= 40 ? "mid" : "lo") + (s >= 90 ? " oc-pasek" : "") + '"><b>' +
+          Math.floor(s / 10) + "," + (s % 10) + '</b><span class="oc-z">/10</span></span>' +
           (s === naj && ok.length > 1 ? '<span class="por-naj">najwyższa</span>' : "") : brak("bez oceny"),
         miejsce: r[18] ? r[18] + ". w gminie" + (r[11] ? ", " + r[11] + ". w Polsce" : "") : brak("–"),
         rodzaj: (k.has("pub") ? "publiczna" : "niepubliczna") + (r[19] ? ", organ: " + esc(r[19]) : "") + (k.has("spec") ? ", specjalna" : ""),
@@ -156,7 +157,7 @@
     PRZ.forEach(function (p, i) { WIERSZE.push(["p" + i, p.charAt(0).toUpperCase() + p.slice(1) + " " + rok + (kraj[i] != null ? '<span class="por-kr">Polska ' + proc(kraj[i]) + "</span>" : "")]); });
     WIERSZE = WIERSZE.concat([["zd", "Zdających w " + rok], ["lata", "Polski / matematyka / angielski w latach"], ["rodzaj", "Rodzaj"],
       ["uczniowie", "Liczba uczniów"], ["adres", "Adres"], ["tel", "Telefon"]]);
-    var h = '<div class="por-tw"><table class="por-tab"><caption class="sr">Porównanie wybranych szkół</caption><thead><tr><td></td>' +
+    var h = '<div class="por-tw por-wej"><table class="por-tab"><caption class="sr">Porównanie wybranych szkół</caption><thead><tr><td></td>' +
       kol.map(function (c) { return '<th scope="col"' + (c.naj ? ' class="por-k-naj"' : "") + ">" + c.glowa + "</th>"; }).join("") + "</tr></thead><tbody>";
     WIERSZE.forEach(function (w) {
       h += '<tr><th scope="row">' + w[1] + "</th>" + kol.map(function (c) { return "<td" + (c.naj ? ' class="por-k-naj"' : "") + ">" + c[w[0]] + "</td>"; }).join("") + "</tr>";

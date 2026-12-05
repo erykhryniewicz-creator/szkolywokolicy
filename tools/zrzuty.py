@@ -80,8 +80,15 @@ def main():
                 pg.on("console", lambda m: bledy.append(m.text) if m.type == "error" else None)
                 pg.on("pageerror", lambda e: bledy.append(str(e)))
                 pg.goto(base + url, wait_until="networkidle")
-                pg.wait_for_timeout(1500 if nazwa.startswith("najblizej") or nazwa in ("porownaj", "szukaj") else 700)
+                pg.wait_for_timeout(1500 if nazwa.startswith("najblizej") or nazwa in ("porownaj", "szukaj") else 1300)
                 pg.screenshot(path=str(OUT / f"{nazwa}-{szer}-ekran.png"))
+                # cała strona: wejścia przy przewijaniu (animation-timeline: view()) zależą od położenia na ekranie, a zrzut
+                # całej strony nie przewija – bez ruchu (prefers-reduced-motion) widać wszystko w stanie końcowym
+                pg.emulate_media(reduced_motion="reduce")
+                if not nazwa.startswith("najblizej"):   # wyniki „Szukaj najbliżej” są ze skryptu: bez ponownego wczytania
+                    pg.reload(wait_until="networkidle")
+                    pg.wait_for_timeout(500)
+                pg.evaluate("window.scrollTo(0, 0)")   # przyklejony nagłówek na górze zrzutu
                 pg.screenshot(path=str(OUT / f"{nazwa}-{szer}.png"), full_page=True)
                 if bledy:
                     print(f"{nazwa} {szer}: błędy konsoli: {bledy[:3]}")

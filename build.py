@@ -67,6 +67,14 @@ IKONY = {
     "lista": '<path d="M9.5 6.5h11M9.5 12h11M9.5 17.5h11"/><circle cx="5" cy="6.5" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="5" cy="17.5" r="1.2"/>',
     "szkola": '<path d="M3 20.5h18M5 20.5V10l7-4.5 7 4.5v10.5"/><path d="M10 20.5v-5h4v5M12 5.5V2.8h3.2"/><path d="M8 12.5h1.6M14.4 12.5H16"/>',
     "pasek": '<rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M4.8 15.5 19.2 7.8"/>',
+    "ranking": '<path d="M4 20.5h16"/><rect x="5" y="12" width="4" height="8.5" rx="1"/><rect x="10" y="6.5" width="4" height="14" rx="1"/><rect x="15" y="9.5" width="4" height="11" rx="1"/>',
+    "wykres": '<path d="M3.5 20.5h17M4.5 16l5-5.5 3.5 3 6.5-7.5"/><path d="M15 6h4.5v4.5"/>',
+    "ksiazka": '<path d="M12 6.5c-2-1.6-4.8-2-8-1.6v13.6c3.2-.4 6 0 8 1.6 2-1.6 4.8-2 8-1.6V4.9c-3.2-.4-6 0-8 1.6Z"/><path d="M12 6.5v13.6"/>',
+    "dom": '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5v11h12v-11"/><path d="M10 20.5v-6h4v6"/>',
+    "klocki": '<rect x="3.5" y="12.5" width="8" height="8" rx="1.5"/><rect x="12.5" y="12.5" width="8" height="8" rx="1.5"/><rect x="8" y="3.5" width="8" height="8" rx="1.5"/>',
+    "wozek": '<path d="M4 6h2.5l2 9.5h9l2-7H8"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>',
+    "kalk": '<rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M8.5 7.5h7M8.5 12.5h1.5M14 12.5h1.5M8.5 16.5h1.5M14 16.5h1.5"/>',
+    "plan": '<path d="M3.5 6.5 9 4l6 2.5 5.5-2.5v13.5L15 20l-6-2.5-5.5 2.5Z"/><path d="M9 4v13.5M15 6.5V20"/>',
 }
 
 LOGO = ('<svg class="logo-z" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'

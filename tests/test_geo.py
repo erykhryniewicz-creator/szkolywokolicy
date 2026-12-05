@@ -86,7 +86,7 @@ class Strony(unittest.TestCase):
         m = self.m
         s = next(s for s in m.d.szkoly if len(m.blisko(s, 3)) == 3)
         p = m.strona_szkoly(s)
-        self.assertIn('id="nb-h">Najbliższe szkoły</h2>', p["content"])
+        self.assertIn('id="nb-h">Szkoły w pobliżu</h2>', p["content"])
         self.assertIn("data-omap", p["content"])
         self.assertIn("mapa.js", p["scripts"])
         self.assertIn(f"/porownaj/?id={s['rspo']},", p["content"])
