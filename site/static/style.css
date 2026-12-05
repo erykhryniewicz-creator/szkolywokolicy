@@ -275,7 +275,7 @@ li:nth-child(3)>.wy-lin .lin-k.on,li:nth-child(3)>.lin .lin-k.on{animation-delay
 .sz-oc-z{display:flex;gap:16px;align-items:center}
 .sz-oc-o{margin:0;font-size:.95rem;color:var(--tusz-2);max-width:28ch}
 .sz-mp{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.sz-mp li{display:grid;grid-template-columns:auto auto 1fr;gap:6px;align-items:baseline;background:var(--papier)}
+.sz-mp li{display:grid;grid-template-columns:auto auto 1fr;gap:6px;align-items:baseline}
 .sz-mp b{font:700 1.6rem/1 var(--liczby);font-variant-numeric:tabular-nums}
 .sz-mp span{color:var(--tusz-2);font-size:.9rem}
 .sz-mp a{font-weight:600;font-size:.95rem}

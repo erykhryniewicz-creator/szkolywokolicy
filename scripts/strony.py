@@ -785,7 +785,8 @@ class Model:
         gminy, gi, rows = [], {}, []
         for t7 in sorted((t for t in self.by_g if t[:2] == w), key=lambda t: R.pl_key(self.g_nazwa(t))):
             gi[t7] = len(gminy)
-            gminy.append([t7, self.g_forma(t7), self.gm.g[t7]["slug"]])
+            g = self.gm.g[t7]   # nazwa bez „gmina” (najblizej.js dopisuje „gmina”/„miasto”), przy powtórce z powiatem
+            gminy.append([t7, g["name"] + (f" ({self.gm.pow.get(t7[:4], '')})" if g["dup"] else ""), g["slug"]])
             for s in self.by_g[t7]:
                 ce = ["pub" if s["pub"] else "npub"]
                 for k, f in (("spec", s.get("spec")), ("dor", s.get("dorosli")), ("malo", s["oc"]["malo"]), ("jeden", s["oc"]["jeden_rok"])):
