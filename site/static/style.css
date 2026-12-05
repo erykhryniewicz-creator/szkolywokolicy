@@ -143,47 +143,41 @@ p{margin:0 0 1em}
 .lcz b{display:block;font:700 1.75rem/1 var(--liczby);color:var(--atrament);font-variant-numeric:tabular-nums}
 .lcz span{display:block;font-size:.78rem;color:var(--tusz-2);margin-top:4px;line-height:1.3}
 .hero-m{position:relative;min-width:0;background:#fff;border:1px solid var(--linia);border-radius:22px;padding:18px 14px 14px;box-shadow:0 26px 50px -30px rgba(20,27,52,.4)}
-.hero-mh{font-size:1.12rem;margin:0 0 12px;text-align:center}
+.hero-mh{font-size:1.2rem;margin:0 0 12px}
 @media (min-width:600px){.lcz{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:980px){
   .hero-in{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start;gap:52px;padding-top:46px;padding-bottom:60px}
   .hero-m{padding:22px 22px 18px;margin-top:6px}
 }
 
-/* mapa województw (kartogram z kafelków 5 × 4) */
-.mw-g{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:400px}
-.w32{grid-area:1/2}.w22{grid-area:1/3}.w28{grid-area:1/4}.w20{grid-area:1/5}
-.w08{grid-area:2/1}.w30{grid-area:2/2}.w04{grid-area:2/3}.w14{grid-area:2/4}.w06{grid-area:2/5}
-.w02{grid-area:3/1}.w16{grid-area:3/2}.w10{grid-area:3/3}.w26{grid-area:3/4}.w18{grid-area:3/5}
-.w24{grid-area:4/3}.w12{grid-area:4/4}
-.wt{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1;padding:6px 6px 5px;border-radius:10px;text-decoration:none;color:var(--tusz);
-  font:600 .56rem/1.08 var(--font);-webkit-hyphens:manual;hyphens:manual;overflow:hidden;
-  transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
-.wt b{font:700 1rem/1 var(--liczby);align-self:flex-end;font-variant-numeric:tabular-nums}
-.wt:hover{transform:translateY(-2px);box-shadow:0 10px 18px -10px rgba(20,27,52,.6);color:var(--tusz);text-decoration:none}
-.wt[aria-current]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--tusz);transform:translateY(-2px)}
-.wt-k1{background:#A5601C}.wt-k2{background:#EBC48F}.wt-k3{background:#E4E8F2}.wt-k4{background:#AABAF2}.wt-k5{background:var(--atrament)}
-.wt-k1,.wt-k1:hover,.wt-k5,.wt-k5:hover{color:#fff}
-@media (min-width:420px){.wt{font-size:.62rem;padding:7px}.wt b{font-size:1.12rem}}
-.mw-leg{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 4px;font-size:.78rem;color:var(--tusz-2)}
-.mw-leg ul{list-style:none;margin:0;padding:0;display:flex;gap:3px}
-.mw-leg li{width:20px;height:10px;border-radius:3px}
-.mw-o{font-size:.8rem;color:var(--tusz-2);text-align:center;margin:0 auto 12px;max-width:44ch}
-.mw-k{font-weight:700;color:var(--tusz)}
-.wp{border-top:1px solid var(--linia-j);padding-top:12px}
-.wp-h{font-size:1rem;margin:0 0 6px}
-.wp-l{list-style:none;margin:0;padding:0}
-.wp-s{display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linia-j)}
-.wp-m{font:700 1.2rem/1 var(--liczby);color:var(--tusz-3)}
-.wp-b{min-width:0}
-.wp-b a{display:block;font-weight:700;font-size:.92rem;line-height:1.25;color:var(--tusz);text-decoration:none}
-.wp-b a:hover{color:var(--atrament);text-decoration:underline}
-.wp-b span{display:block;font-size:.8rem;color:var(--tusz-2)}
-.wp .oc{--d:50px;--g:4px}.wp .oc b{font-size:1rem}
-.wp-d{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;font-size:.9rem;font-weight:600}
-.wp-wej .wp-s{animation:wjazd .45s var(--ease) both}
-.wp-wej .wp-s:nth-child(2){animation-delay:.06s}.wp-wej .wp-s:nth-child(3){animation-delay:.12s}
+/* karta „Najlepsze szkoły podstawowe” (prawa kolumna strony głównej) */
+.tp-o{margin:-6px 0 12px;font-size:.88rem;color:var(--tusz-2)}
+.tp-w{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.tp-w label{font-weight:700;font-size:.92rem}
+.tp-w select{flex:1;min-width:0;font:inherit;font-weight:600;padding:9px 12px;border:1.5px solid var(--linia);border-radius:10px;background:#fff;color:var(--tusz);cursor:pointer}
+.tp-w select:focus-visible{outline:none;border-color:var(--atrament);box-shadow:0 0 0 4px rgba(35,56,176,.18)}
+.tp-l{list-style:none;margin:0;padding:0}
+.tp{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 8px;margin:0 -8px;border-radius:12px;
+  color:var(--tusz);text-decoration:none;border-bottom:1px solid var(--linia-j);transition:background-color .15s}
+.tp-l li:last-child .tp{border-bottom:0}
+.tp:hover{background:var(--niebo);color:var(--tusz);text-decoration:none}
+.tp:hover b{color:var(--atrament);text-decoration:underline}
+.tp-m{font:700 1.2rem/1 var(--liczby);color:var(--tusz-3)}
+.tp-b{min-width:0}
+.tp-b b{display:block;font-size:.92rem;line-height:1.25}
+.tp-b span{display:block;font-size:.8rem;color:var(--tusz-2);margin-top:2px}
+.tp .oc{--d:50px;--g:4px}.tp .oc b{font-size:1rem}
+.tp .pasek-o{font-size:.6rem;padding:1px 6px 1px 3px}
+.tp-p .pasek-leg{margin:10px 0 0;font-size:.8rem}
+.tp-a{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tp-a .btn{flex:1 1 auto;padding:10px 14px;font-size:.93rem}
+.tp-wej .tp-l li{animation:wjazd .4s var(--ease) both}
+.tp-wej .tp-l li:nth-child(2){animation-delay:.04s}.tp-wej .tp-l li:nth-child(3){animation-delay:.08s}
+.tp-wej .tp-l li:nth-child(4){animation-delay:.12s}.tp-wej .tp-l li:nth-child(5){animation-delay:.16s}
 @keyframes wjazd{from{opacity:0;transform:translateY(12px)}}
+.tp-woj{margin-top:14px;font-size:.88rem}
+.tp-woj p{margin:0 0 4px;font-weight:700}
+.tp-woj ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}
 
 /* ciekawostki z danych */
 .ck-l{list-style:none;margin:0;padding:0;display:grid;gap:14px}

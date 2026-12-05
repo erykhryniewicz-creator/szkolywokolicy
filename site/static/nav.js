@@ -1,6 +1,6 @@
 /* Menu na telefonie (zamykanie Esc i kliknięciem obok), przycisk „wróć na górę”, drukowanie, liczniki na stronie
-   głównej (liczą w górę, poza prefers-reduced-motion) i mapa województw na stronie głównej (przełącza panel
-   „Najlepsze szkoły”, bez skryptu kafelki prowadzą do stron województw). */
+   głównej (liczą w górę, poza prefers-reduced-motion) i wybór województwa w karcie „Najlepsze szkoły podstawowe”
+   (bez skryptu: Polska i linki do rankingów województw). */
 (function () {
   "use strict";
   var menu = document.querySelector("[data-menu]");
@@ -43,22 +43,31 @@
   }
   if (!cicho) document.querySelectorAll("[data-licznik]").forEach(licz);
 
-  // ------------------------------------------------------------ mapa województw na stronie głównej
-  var mapaW = document.querySelector("[data-mapa-woj]");
-  if (mapaW) {
-    mapaW.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("[data-woj]");
-      if (!a) return;
-      e.preventDefault();
-      var w = a.getAttribute("data-woj");
-      mapaW.querySelectorAll("[data-woj]").forEach(function (x) { if (x === a) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
-      document.querySelectorAll("[data-woj-panel]").forEach(function (pn) {
-        var ten = pn.getAttribute("data-woj-panel") === w;
+  // ------------------------------------------------------------ strona główna: najlepsze szkoły – Polska albo województwo
+  var wybTop = document.querySelector("[data-top-woj]");
+  if (wybTop) {
+    wybTop.value = "pl";
+    document.querySelector("[data-top-wybor]").hidden = false;
+    var linkiW = document.querySelector("[data-top-linki]");
+    if (linkiW) linkiW.hidden = true;   // bez skryptu: linki do rankingów województw zamiast wyboru
+    wybTop.addEventListener("change", function () {
+      document.querySelectorAll("[data-top-panel]").forEach(function (pn) {
+        var ten = pn.getAttribute("data-top-panel") === wybTop.value;
         pn.hidden = !ten;
-        if (ten) { pn.classList.remove("wp-wej"); void pn.offsetWidth; pn.classList.add("wp-wej"); }
+        if (ten) { pn.classList.remove("tp-wej"); void pn.offsetWidth; pn.classList.add("tp-wej"); }
       });
     });
   }
+  // „Szkoły w Twojej okolicy”: do pola adresu na górze strony i od razu do pisania
+  document.querySelectorAll("[data-do-pola]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var pole = document.querySelector(a.getAttribute("href"));
+      if (!pole) return;
+      e.preventDefault();
+      pole.scrollIntoView({ block: "center", behavior: cicho ? "auto" : "smooth" });
+      pole.focus({ preventScroll: true });
+    });
+  });
 
   var druk = document.querySelectorAll("[data-drukuj]");
   for (var i = 0; i < druk.length; i++) {

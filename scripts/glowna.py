@@ -1,31 +1,14 @@
-"""Strona główna: liczniki, mapa województw (kartogram z kafelków) z panelami „Najlepsze szkoły”, ciekawostki z danych.
+"""Strona główna: liczniki, karta „Najlepsze szkoły podstawowe” (Polska albo województwo do wyboru), ciekawostki z danych.
 
 Wszystko liczone przy budowaniu z tych samych danych co reszta serwisu (RSPO + wyniki egzaminu ósmoklasisty).
-Bez stylów i skryptów inline: kolor kafelka to klasa (wt-k1…wt-k5), położenie – atrybut data-woj w CSS, przełączanie
-paneli robi nav.js (bez skryptu kafelki prowadzą do stron województw).
+Bez stylów i skryptów inline: wybór województwa przełącza nav.js (bez skryptu: Polska i linki do rankingów województw).
 """
 import dane as D
 import ocena as O
 import rejestr as R
 from strony import PASEK_OPIS, esc, ic, kafle_dalej, liczba, ocena_znak, pasek_odznaka, proc, szk
 
-# kartogram: kolumna i wiersz kafelka (5 × 4), nazwa z miękkimi łącznikami (dzielenie w wąskich kafelkach)
-KAFLE_WOJ = {
-    "32": (2, 1, "zachodnio&shy;pomorskie"), "22": (3, 1, "pomorskie"), "28": (4, 1, "warmińsko-<wbr>mazurskie"),
-    "20": (5, 1, "podlaskie"),
-    "08": (1, 2, "lubuskie"), "30": (2, 2, "wielko&shy;polskie"), "04": (3, 2, "kujawsko-<wbr>pomorskie"),
-    "14": (4, 2, "mazo&shy;wieckie"), "06": (5, 2, "lubelskie"),
-    "02": (1, 3, "dolno&shy;śląskie"), "16": (2, 3, "opolskie"), "10": (3, 3, "łódzkie"), "26": (4, 3, "święto&shy;krzyskie"),
-    "18": (5, 3, "podkar&shy;packie"),
-    "24": (3, 4, "śląskie"), "12": (4, 4, "małopol&shy;skie"),
-}
-PROGI = (-3.0, -1.0, 1.0, 3.0)   # różnica od Polski w pkt proc.: 5 przedziałów koloru
 MIN_ZDAJACYCH = 100              # ciekawostka o skoku wyników: gminy z co najmniej tylu zdającymi w obu latach
-
-
-def _sr(j, rok, prz):
-    v = [((j or {}).get(rok) or {}).get(p) for p in prz]
-    return None if any(x is None for x in v) else sum(x["sr"] for x in v) / len(v)
 
 
 def _pp(x):
@@ -34,67 +17,37 @@ def _pp(x):
     return ("+" if x >= 0.05 else "−" if x <= -0.05 else "±") + s
 
 
-def _klasa(x):
-    return 1 + sum(1 for p in PROGI if x >= p)
-
-
-def roznice_woj(m):
-    rok = m.rok
-    kr = _sr({rok: {p: {"sr": v} for p, v in m.kraj.get(rok, {}).items()}}, rok, D.GLOWNE)
-    out = {}
-    for w in m.by_woj:
-        v = _sr(m.jedn.get("w" + w), rok, D.GLOWNE)
-        if v is not None and kr is not None:
-            out[w] = v - kr
-    return out
-
-
-def domyslne_woj(m):
-    return max(m.by_woj, key=lambda w: len(m.by_woj[w]))
-
-
-def mapa_woj(m):
-    """Kartogram 16 województw: kafelek = link do strony województwa, kolor = średni wynik na tle Polski."""
-    rz = roznice_woj(m)
-    dom = domyslne_woj(m)
-    kafle = []
-    for w, (k, r, nazwa) in sorted(KAFLE_WOJ.items(), key=lambda x: (x[1][1], x[1][0])):
-        if w not in m.by_woj:
-            continue
-        x = rz.get(w)
-        opis_ = (f"{m.woj_nazwa(w)}: średni wynik {m.rok} {_pp(x)} pkt proc. względem Polski, {szk(len(m.by_woj[w]))}"
-                 if x is not None else m.woj_nazwa(w))
-        akt = ' aria-current="true"' if w == dom else ""
-        kafle.append(f'<li class="w{w}"><a class="wt wt-k{_klasa(x) if x is not None else 3}" href="{m.woj_url(w)}" data-woj="{w}" '
-                     f'aria-label="{esc(opis_)}"{akt}>'
-                     f'<span class="wt-n" aria-hidden="true">{nazwa}</span>'
-                     f'<b aria-hidden="true">{_pp(x) if x is not None else "–"}</b></a></li>')
-    leg = "".join(f'<li class="wt-k{i}"></li>' for i in range(1, 6))
-    return (f'<div class="mw" data-mapa-woj><ul class="mw-g" aria-label="Województwa: średni wynik egzaminu {m.rok} na tle Polski">'
-            + "".join(kafle) + "</ul>"
-            f'<div class="mw-leg"><span>niżej</span><ul aria-hidden="true">{leg}</ul><span>wyżej</span></div>'
-            f'<p class="mw-o">Średni wynik z polskiego, matematyki i angielskiego {m.rok}, różnica od Polski w pkt proc. '
-            f'<span class="mw-k">Kliknij województwo.</span></p></div>')
-
-
-def panele_woj(m, ile=3):
-    """Panele „Najlepsze szkoły: woj. X” (jeden widoczny; nav.js przełącza po kliknięciu kafelka)."""
-    dom = domyslne_woj(m)
-    out = []
-    for w in sorted(m.by_woj, key=lambda w: R.pl_key(m.woj_nazwa(w))):
-        rk = O.ranking(m.by_woj[w])[:ile]
+def top_szkoly(m, ile=5):
+    """Karta „Najlepsze szkoły podstawowe” w prawej kolumnie strony głównej: wybór „Cała Polska” albo województwo
+    (select; przełącza nav.js), pięć pierwszych miejsc rankingu, „Pełny ranking” i „Szkoły w Twojej okolicy”.
+    Bez skryptu: lista Polski i linki do rankingów województw."""
+    wojs = sorted(m.by_woj, key=lambda w: R.pl_key(m.woj_nazwa(w)))
+    zakresy = [("pl", "Cała Polska", m.d.szkoly, "/ranking/")] + [
+        (w, f"woj. {m.woj_nazwa(w)}", m.by_woj[w], f"/ranking/{m.woj_slug[w]}/") for w in wojs]
+    panele = []
+    for k, nazwa, szkoly, url in zakresy:
+        rk = O.ranking(szkoly)[:ile]
         if not rk:
             continue
         li = "".join(
-            f'<li class="wp-s"><span class="wp-m">{mm}.</span><span class="wp-b"><a href="{m.sciezka[s["rspo"]]}">{esc(s["nazwa"])}</a>'
-            f'<span>{esc(s["m"])}{(", " + esc(s["dz"])) if s.get("dz") else ""}</span></span>{ocena_znak(s["oc"]["t"])}</li>'
+            f'<li><a class="tp" href="{m.sciezka[s["rspo"]]}"><span class="tp-m">{mm}.</span>'
+            f'<span class="tp-b"><b>{esc(s["nazwa"])}</b><span>{esc(s["m"])}{(", " + esc(s["dz"])) if s.get("dz") else ""}</span></span>'
+            f'{ocena_znak(s["oc"]["t"])}</a></li>'
             for mm, s in rk)
-        out.append(f'<div class="wp" data-woj-panel="{w}"{"" if w == dom else " hidden"} aria-live="polite">'
-                   f'<h3 class="wp-h">Najlepsze szkoły: woj. {esc(m.woj_nazwa(w))}</h3><ol class="wp-l">{li}</ol>'
-                   + (f'<p class="pasek-leg">{pasek_odznaka()}<span>{PASEK_OPIS}.</span></p>' if any(s["oc"]["t"] >= 90 for _, s in rk) else "")
-                   + f'<p class="wp-d"><a href="/ranking/{m.woj_slug[w]}/">Ranking województwa</a>'
-                   f'<a href="{m.woj_url(w)}">Gminy i miasta ({liczba(len({s["t7"] for s in m.by_woj[w]}))})</a></p></div>')
-    return "".join(out)
+        leg = (f'<p class="pasek-leg">{pasek_odznaka()}<span>{PASEK_OPIS}.</span></p>'
+               if any(s["oc"]["t"] >= 90 for _, s in rk) else "")
+        panele.append(f'<div class="tp-p" data-top-panel="{k}"{"" if k == "pl" else " hidden"}>'
+                      f'<ol class="tp-l" aria-label="Najlepsze szkoły: {esc(nazwa)}">{li}</ol>{leg}'
+                      f'<p class="tp-a"><a class="btn" href="{url}">{ic("lista")}Pełny ranking</a>'
+                      f'<a class="btn btn-j" href="#adres-h" data-do-pola>{ic("cel")}Szkoły w Twojej okolicy</a></p></div>')
+    opcje = "".join(f'<option value="{k}">{esc(nazwa if k == "pl" else m.woj_nazwa(k))}</option>' for k, nazwa, _, _ in zakresy)
+    linki = "".join(f'<li><a href="/ranking/{m.woj_slug[w]}/">{esc(m.woj_nazwa(w))}</a></li>' for w in wojs)
+    return (f'<h2 class="hero-mh">Najlepsze szkoły podstawowe {m.rok}</h2>'
+            f'<p class="tp-o">Według oceny wyników egzaminu ósmoklasisty z lat {m.lata_txt()}.</p>'
+            f'<p class="tp-w" data-top-wybor hidden><label for="top-woj">Pokaż</label>'
+            f'<select id="top-woj" data-top-woj>{opcje}</select></p>'
+            + "".join(panele)
+            + f'<nav class="tp-woj" data-top-linki aria-label="Rankingi województw"><p>Rankingi województw:</p><ul>{linki}</ul></nav>')
 
 
 def liczniki(m):
@@ -172,5 +125,5 @@ def tokeny(m):
         ("porownaj", "/porownaj/", "Porównaj szkoły", "Kilka szkół obok siebie: ocena, wyniki, staniny"),
         ("ranking", "/ranking/", "Ranking szkół w Polsce", f"Najwyżej oceniane szkoły z lat {m.lata_txt()}"),
         ("wykres", "/wyniki-egzaminu-osmoklasisty/", f"Wyniki egzaminu {m.rok}", "Polska, województwa, skale staninowe")])
-    return {"DALEJ_GLOWNA": dalej, "LICZNIKI": liczniki(m), "MAPA_WOJ": mapa_woj(m), "WOJ_PANELE": panele_woj(m), "CIEKAWOSTKI": ciekawostki(m),
+    return {"DALEJ_GLOWNA": dalej, "LICZNIKI": liczniki(m), "TOP_SZKOLY": top_szkoly(m), "CIEKAWOSTKI": ciekawostki(m),
             "MIASTA_K": miasta(m)}
