@@ -38,11 +38,16 @@ def strony():
     rap = json.loads((ROOT / "build-raport.json").read_text(encoding="utf-8"))
     szkoly = sorted(p.parent.name for p in (DIST / "szkola").glob("*/index.html"))
     gm = "/szkoly/warszawa/" if (DIST / "szkoly" / "warszawa").exists() else "/szkoly/"
-    out = {"glowna": "/", "gmina": gm, "dzielnica": gm + "mokotow/", "szkola": "/szkola/" + szkoly[0] + "/",
+    def wybierz(prefiksy, domyslna):
+        return next((s for pre in prefiksy for s in szkoly if s.startswith(pre)), domyslna)
+    # przykłady: prawdziwe szkoły ze sprawdzenia wyrywkowego (README), w danych przykładowych – pierwsze z listy
+    szkola = wybierz(["133623-"], szkoly[0])
+    por = [x.split("-")[0] for x in (wybierz(["133623-"], szkoly[0]), wybierz(["38444-"], szkoly[1]), wybierz(["17340-"], szkoly[2]))]
+    bez = wybierz(["990004"] + [s for s in szkoly if "specjaln" in s][:1], szkoly[-1])
+    out = {"glowna": "/", "gmina": gm, "dzielnica": gm + "mokotow/", "szkola": "/szkola/" + szkola + "/",
            "ranking": "/ranking/", "wyniki": "/wyniki-egzaminu-osmoklasisty/", "metodologia": "/jak-liczymy-ocene/",
-           "najblizej": "/szukaj-najblizej/#p=52.193,21.035&r=2", "porownaj": "/porownaj/?id=" + ",".join(s.split("-")[0] for s in szkoly[:3]),
-           "wojewodztwo": "/szkoly/mazowieckie/", "szukaj": "/szukaj/?q=nr+1", "bez-oceny": "/szkola/" + next(
-               (s for s in szkoly if s.startswith("990004")), szkoly[-1]) + "/"}
+           "najblizej": "/szukaj-najblizej/#p=52.193,21.035&r=2", "porownaj": "/porownaj/?id=" + ",".join(por),
+           "wojewodztwo": "/szkoly/mazowieckie/", "szukaj": "/szukaj/?q=nr+1", "bez-oceny": "/szkola/" + bez + "/"}
     return out, rap
 
 

@@ -341,7 +341,8 @@ class Model:
         # nagłówek
         h = ['<div class="wrap">', '<header class="sz-h">', f'<h1>{esc(s["nazwa"])}</h1>',
              f'<p class="sz-a">{ic("mapa")}<span>{esc(self.adres(s))}'
-             + (f', {esc(s["dz"])}' if s.get("dz") else "") + f', {esc(g_nazwa)}</span></p>',
+             + (f', {esc(s["dz"])}' if s.get("dz") else "")
+             + (f', {esc(g_nazwa)}' if R.fold(g_nazwa) != R.fold(s["m"]) else "") + '</span></p>',
              f'<p class="rk-t">{self.flagi(s)}' + (f'<span class="bd">organ: {esc(s["organ"])}</span>' if s.get("organ") else "")
              + ('<span class="bd">w zespole szkół</span>' if s.get("zespol") == "zespol" else "") + "</p>", "</header>"]
         # ocena i miejsca
@@ -455,7 +456,12 @@ class Model:
         tytul_s = self.tytul_szkoly(s)
         wr_txt = ", ".join(f"{D.PRZEDMIOTY[p][1]} {proc(wr[p][1])}" for p in D.GLOWNE if p in wr)
         mg = self.m_g[t7].get(s["rspo"])
-        opis_s = opis(f"{s['nazwa']}, {s['m']}.",
+        pierwsze = f"{s['nazwa']}, {self.adres(s)}."
+        if len(pierwsze) > 150:
+            pierwsze = f"{s['nazwa']}, {s['m']}."
+        if len(pierwsze) > 150:
+            pierwsze = s["nazwa"][:125 - len(s["m"])].rsplit(" ", 1)[0] + f"…, {s['m']}, RSPO {s['rspo']}."
+        opis_s = opis(pierwsze,
                       f"Wyniki egzaminu ósmoklasisty {rok}: {wr_txt}." if wr_txt else "",
                       f"Ocena {O.fmt(oc['t'])}/10, {mg[0]}. miejsce z {mg[1]} w gminie." if oc["t"] is not None and mg else "",
                       "Porównanie z gminą, powiatem i województwem.")
@@ -550,8 +556,8 @@ class Model:
                   f"W rejestrze RSPO jest {szk(len(szkoly))}, w tym {liczba(sum(1 for s in szkoly if s['pub']))} publicznych. "
                   f"Ocenę ma {liczba(len(rk))}" + (f", w tym {liczba(len(npub))} niepublicznych." if npub else ".")))
         q.append(("Skąd są wyniki egzaminu ósmoklasisty?",
-                  "Z oficjalnych danych Centralnej Komisji Egzaminacyjnej i okręgowych komisji egzaminacyjnych. Wykaz szkół pochodzi "
-                  "z Rejestru Szkół i Placówek Oświatowych (RSPO)."))
+                  "Z oficjalnej Mapy wyników egzaminów Centrum Informatycznego Edukacji (dane CKE i okręgowych komisji "
+                  "egzaminacyjnych). Wykaz szkół pochodzi z Rejestru Szkół i Placówek Oświatowych (RSPO)."))
         return ('<section class="sec faq-s" aria-labelledby="faq-h"><h2 id="faq-h">Pytania</h2>'
                 + "".join(f'<details class="faq"><summary>{esc(a)}</summary><p>{esc(b)}</p></details>' for a, b in q) + "</section>")
 

@@ -1,17 +1,31 @@
 {
- "_opis": "Skale staninowe średnich wyników szkół z tabel „Wyniki szkół na skali staninowej” w sprawozdaniach CKE z egzaminu ósmoklasisty (szkoła = placówka z co najmniej 5 zdającymi). Przedziały w procentach, wynik szkoły zaokrąglony do całości. Każdy wpis ma źródło. Odczyt przez WebFetch (streszczenie PDF): przed publikacją porównać z PDF (pole sprawdzone).",
+ "_opis": "Skale staninowe średnich wyników szkół z tabel „Wyniki szkół na skali staninowej” (tabela 6) w sprawozdaniach CKE z egzaminu ósmoklasisty. Szkoła = placówka, w której do egzaminu przystąpiło co najmniej 5 uczniów; wyniki szkół liczone z arkusza standardowego (przypis w sprawozdaniu). Przedziały w procentach, wynik szkoły zaokrąglony do całości. Każdy przedział odczytany bezpośrednio z PDF (widok strony w przeglądarce) 2026-12-05: pole sprawdzone = true.",
  "zrodla": {
-  "pol-2025": {"url": "https://www.oke.poznan.pl/files/cms/881/sprawozdanie_kraj_polski_e8_2025.pdf", "dokument": "CKE, Sprawozdanie z egzaminu ósmoklasisty 2025, język polski, s. 10", "data": "2025-09-19", "sprawdzone": false},
-  "mat-2025": {"url": "https://www.oke.poznan.pl/files/cms/881/sprawozdanie_kraj_matematyka_e8_2025.pdf", "dokument": "CKE, Sprawozdanie z egzaminu ósmoklasisty 2025, matematyka, s. 9–10", "data": "2025-09-19", "sprawdzone": false},
-  "mat-2024": {"url": "https://oke.poznan.pl/files/cms/835/sprawozdanie_kraj_matematyka_e8_2024.pdf", "dokument": "CKE, Sprawozdanie z egzaminu ósmoklasisty 2024, matematyka, s. 10", "data": "2024-09-20", "sprawdzone": false}
+  "pol-2024": {"url": "https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informacje_o_wynikach/2024/sprawozdanie/egzamin_osmoklasisty_jezyk_polski_sprawozdanie_2024.pdf", "dokument": "CKE, Sprawozdanie za rok 2024, egzamin ósmoklasisty, język polski, s. 9, tabela 6", "data": "2024-09-20", "sprawdzone": true, "odczyt": "2026-12-05"},
+  "mat-2024": {"url": "https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informacje_o_wynikach/2024/sprawozdanie/egzamin_osmoklasisty_matematyka_sprawozdanie_2024.pdf", "dokument": "CKE, Sprawozdanie za rok 2024, egzamin ósmoklasisty, matematyka, s. 10, tabela 6", "data": "2024-09-20", "sprawdzone": true, "odczyt": "2026-12-05"},
+  "ang-2024": {"url": "https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informacje_o_wynikach/2024/sprawozdanie/egzamin_osmoklasisty_jezyki_obce_sprawozdanie_2024.pdf", "dokument": "CKE, Sprawozdanie za rok 2024, egzamin ósmoklasisty, języki obce nowożytne (język angielski), s. 9, tabela 6", "data": "2024-09-20", "sprawdzone": true, "odczyt": "2026-12-05"},
+  "pol-2025": {"url": "https://www.oke.poznan.pl/files/cms/881/sprawozdanie_kraj_polski_e8_2025.pdf", "dokument": "CKE, Sprawozdanie za rok 2025, egzamin ósmoklasisty, język polski, s. 10, tabela 6 (kopia na stronie OKE w Poznaniu)", "data": "2025-09-19", "sprawdzone": true, "odczyt": "2026-12-05"},
+  "mat-2025": {"url": "https://www.oke.poznan.pl/files/cms/881/sprawozdanie_kraj_matematyka_e8_2025.pdf", "dokument": "CKE, Sprawozdanie za rok 2025, egzamin ósmoklasisty, matematyka, s. 10, tabela 6 (kopia na stronie OKE w Poznaniu)", "data": "2025-09-19", "sprawdzone": true, "odczyt": "2026-12-05"},
+  "ang-2025": {"url": "https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informacje_o_wynikach/2025/sprawozdanie/egzamin_osmoklasisty_jezyki_obce_sprawozdanie_2025.pdf", "dokument": "CKE, Sprawozdanie za rok 2025, egzamin ósmoklasisty, języki obce nowożytne (język angielski), s. 9, tabela 6", "data": "2025-09-19", "sprawdzone": true, "odczyt": "2026-12-05"},
+  "pol-2026": {"url": "https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informacje_o_wynikach/2026/egzamin_osmoklasisty_jezyk_polski_sprawozdanie_2026.pdf", "dokument": "CKE, Sprawozdanie za rok 2026, egzamin ósmoklasisty, język polski, s. 10, tabela 6", "data": "2026-09-25", "sprawdzone": true, "odczyt": "2026-12-05"},
+  "mat-2026": {"url": "https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informacje_o_wynikach/2026/egzamin_osmoklasisty_matematyka_sprawozdanie_2026.pdf", "dokument": "CKE, Sprawozdanie za rok 2026, egzamin ósmoklasisty, matematyka, s. 10, tabela 6", "data": "2026-09-25", "sprawdzone": true, "odczyt": "2026-12-05"},
+  "ang-2026": {"url": "https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informacje_o_wynikach/2026/egzamin_osmoklasisty_jezyki_obce_sprawozdanie_2026.pdf", "dokument": "CKE, Sprawozdanie za rok 2026, egzamin ósmoklasisty, języki obce nowożytne (język angielski), s. 9, tabela 6", "data": "2026-09-25", "sprawdzone": true, "odczyt": "2026-12-05"}
  },
  "lata": {
   "2024": {
-   "mat": {"przedzialy": [[1, 7, 22], [2, 23, 30], [3, 31, 37], [4, 38, 44], [5, 45, 52], [6, 53, 60], [7, 61, 68], [8, 69, 78], [9, 79, 96]], "zrodlo": "mat-2024"}
+   "pol": {"przedzialy": [[1, 5, 37], [2, 38, 45], [3, 46, 51], [4, 52, 57], [5, 58, 63], [6, 64, 68], [7, 69, 73], [8, 74, 79], [9, 80, 90]], "zrodlo": "pol-2024"},
+   "mat": {"przedzialy": [[1, 7, 22], [2, 23, 30], [3, 31, 37], [4, 38, 44], [5, 45, 52], [6, 53, 60], [7, 61, 68], [8, 69, 78], [9, 79, 96]], "zrodlo": "mat-2024"},
+   "ang": {"przedzialy": [[1, 16, 35], [2, 36, 44], [3, 45, 52], [4, 53, 59], [5, 60, 67], [6, 68, 74], [7, 75, 82], [8, 83, 90], [9, 91, 99]], "zrodlo": "ang-2024"}
   },
   "2025": {
    "pol": {"przedzialy": [[1, 10, 45], [2, 46, 52], [3, 53, 57], [4, 58, 61], [5, 62, 65], [6, 66, 69], [7, 70, 73], [8, 74, 78], [9, 79, 94]], "zrodlo": "pol-2025"},
-   "mat": {"przedzialy": [[1, 9, 24], [2, 25, 31], [3, 32, 37], [4, 38, 44], [5, 45, 50], [6, 51, 57], [7, 58, 65], [8, 66, 75], [9, 76, 97]], "zrodlo": "mat-2025"}
+   "mat": {"przedzialy": [[1, 9, 24], [2, 25, 31], [3, 32, 37], [4, 38, 44], [5, 45, 50], [6, 51, 57], [7, 58, 65], [8, 66, 75], [9, 76, 97]], "zrodlo": "mat-2025"},
+   "ang": {"przedzialy": [[1, 12, 40], [2, 41, 49], [3, 50, 57], [4, 58, 64], [5, 65, 70], [6, 71, 76], [7, 77, 83], [8, 84, 92], [9, 93, 99]], "zrodlo": "ang-2025"}
+  },
+  "2026": {
+   "pol": {"przedzialy": [[1, 6, 46], [2, 47, 52], [3, 53, 57], [4, 58, 61], [5, 62, 65], [6, 66, 69], [7, 70, 73], [8, 74, 78], [9, 79, 94]], "zrodlo": "pol-2026"},
+   "mat": {"przedzialy": [[1, 7, 29], [2, 30, 37], [3, 38, 43], [4, 44, 49], [5, 50, 55], [6, 56, 61], [7, 62, 68], [8, 69, 76], [9, 77, 97]], "zrodlo": "mat-2026"},
+   "ang": {"przedzialy": [[1, 14, 45], [2, 46, 54], [3, 55, 61], [4, 62, 67], [5, 68, 73], [6, 74, 78], [7, 79, 84], [8, 85, 91], [9, 92, 100]], "zrodlo": "ang-2026"}
   }
  }
 }

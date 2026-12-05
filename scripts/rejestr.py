@@ -274,6 +274,10 @@ def nazwa_czysta(s, z_osoba=False):
 
     Zwraca (nazwa, czy_usunieto_osobe)."""
     s = txt(s).strip(" ,;-")
+    # sklejone skróty z RSPO: „IM.KRÓLA”, „ŚW.JANA”, „W.KOPALIŃSKIEGO” -> spacja po kropce (nie rusza „S.C.”)
+    s = re.sub(r"(?<=\.)\s+\.(?=[^\W\d_])", " ", s)                      # „im. .Tadeusza”
+    s = re.sub(r"(?<=\b[^\W\d_])\s+\.(?=[^\W\d_]{2,})", ". ", s)          # „F .Żwirki”
+    s = re.sub(r"(?<=[^\W_])\.(?=[^\W\d_]{2,}|[^\W\d_]\.)", ". ", s)
     letters = [c for c in s if c.isalpha()]
     caps = letters and sum(c.isupper() for c in letters) / len(letters) > 0.8
     s = _cudzyslowy(s)
@@ -301,15 +305,20 @@ def nazwa_czysta(s, z_osoba=False):
     # osoby (właściciele w nazwie): imię + nazwisko poza cudzysłowem i poza patronem
     osoba = False
     clean, w_cyt = [], False
+    w_patronie = False   # po „im.”/„imienia”: imiona i nazwiska patrona (często w dopełniaczu: „Kamila”, „Henryka”) zostają
     i = 0
     while i < len(out):
         t = out[i]
         if "\x01" in t:
             w_cyt = True
         bare = t.replace("\x01", "").replace("\x02", "").strip(",;")
+        if re.match(r"(im\.|im$|imienia$|patrona$|patronem$)", bare.lower()):
+            w_patronie = True
+        elif bare in ("–", "-"):
+            w_patronie = False
         nxt = out[i + 1].replace("\x02", "").strip(",;") if i + 1 < len(out) else ""
         prev = clean[-1].lower() if clean else ""
-        if (not w_cyt and bare.lower() in IMIONA and nxt and "\x01" not in out[i + 1] and len(nxt) >= 3
+        if (not w_cyt and not w_patronie and bare.lower() in IMIONA and nxt and "\x01" not in out[i + 1] and len(nxt) >= 3
                 and nxt.lower() not in OGOLNE and nxt[:1].isupper() and prev not in PATRON):
             osoba = True
             j = i + 1

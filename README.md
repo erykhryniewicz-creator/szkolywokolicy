@@ -35,19 +35,34 @@ Adres docelowy jest w `site.json` (`https://szkolywokolicy.pl`, domena w trakcie
 
 ## Dane
 
-- `data/szkoly.json.gz` – **prawdziwe dane (jeszcze nie ma)**: szkoły z RSPO + wyniki szkół i jednostek. Tworzy go `scripts/przygotuj_dane.py` z surowych plików w `surowe/` (katalog w .gitignore). Przykład wywołania jest w nagłówku skryptu.
-- `data/przyklad.json` – DANE PRZYKŁADOWE (zmyślone szkoły i wyniki, numery RSPO od 990001), generuje `tools/przyklad.py`. Nigdy nie publikować.
-- `data/staniny.json` – przedziały skali staninowej szkół z tabel CKE „Wyniki szkół na skali staninowej” (źródło i data przy każdej tabeli). Na razie: matematyka 2024, matematyka 2025, polski 2025, odczytane przez WebFetch ze sprawozdań CKE (kopie na oke.poznan.pl) – pole `sprawdzone: false`, przed publikacją porównać z PDF. Brakuje: polski 2024, angielski 2024–2025 i całego 2026 (sprawozdania z września 2026). Build wypisuje lata i przedmioty bez skali (`bez_staninow` w build-raport.json).
+- `data/szkoly.json.gz` – **prawdziwe dane** (stan 5.12.2026): 14 190 działających szkół podstawowych z RSPO, wyniki E8 2024–2026 dla 12 312 z nich, wyniki gmin, powiatów, województw i kraju, mediany szkół. Tworzy go `scripts/przygotuj_dane.py` z surowych plików w `surowe/` (katalog w .gitignore, nie trafia do repozytorium).
+- `data/przyklad.json` – DANE PRZYKŁADOWE (zmyślone szkoły i wyniki, numery RSPO od 990001), generuje `tools/przyklad.py`. Nigdy nie publikować. Build bierze je tylko, gdy nie ma `data/szkoly.json.gz`.
+- `data/staniny.json` – przedziały skali staninowej szkół z tabel 6 „Wyniki szkół na skali staninowej” w sprawozdaniach CKE: polski, matematyka, angielski × 2024, 2025, 2026. Wszystkie odczytane bezpośrednio z PDF (widok strony w przeglądarce, 5.12.2026), `sprawdzone: true`, przy każdej tabeli URL, strona i data publikacji.
 - `data/gminy.json`, `data/gminy_slugi.json` – podział terytorialny z PRG i stała mapa TERYT → adres strony gminy (te same pliki co w mapaprzedszkoli.pl i czydzialkabudowlana.pl; dzięki temu `/szkoly/<slug>/` ma ten sam slug co `/przedszkola/<slug>/`).
 - `data/siec.json` – strony gmin w mapaprzedszkoli.pl, mapazlobkow.pl, indekscenmieszkan.pl i czydzialkabudowlana.pl (tylko istniejące i w mapie strony). Odświeżanie: `python3 tools/siec.py` po zbudowaniu tamtych repozytoriów. Build tego pliku jeszcze nie używa (linki na stronach gmin w obie strony dodamy osobno).
 
-### Czego potrzeba, żeby ruszyć z prawdziwymi danymi
+### Skąd są surowe pliki (pobrane 5.12.2026 przeglądarką Eryka, Claude in Chrome)
 
-1. **RSPO**: rspo.gov.pl → wyszukiwarka → typ „Szkoła podstawowa”, tylko działające → eksport CSV (osobno „Liceum ogólnokształcące”, jeśli licea).
-2. **Wyniki szkół**: mapa.wyniki.edu.pl (Mapa wyników egzaminów, CIE) → egzamin ósmoklasisty → poziom szkół → eksport CSV za 2026, 2025, 2024 (i 2023). Jeśli eksport jest per przedmiot albo per województwo – wszystkie pliki. Gdy mapa nie daje całego kraju: pliki „Wyniki szkół” z 8 OKE.
-3. Skale staninowe 2026 (i brakujące) z PDF sprawozdań CKE.
+- `surowe/rspo_szkoly_podstawowe_2026-12-05.tsv` – eksport CSV wyszukiwarki rspo.gov.pl (`/api/Institution/Csv`, typ 3 „Szkoła podstawowa”, 14 190 placówek, wszystkie bez daty likwidacji). Już w przeglądarce usunięte: imię i nazwisko dyrektora, nazwa/REGON/NIP organu prowadzącego, nazwa podmiotu nadrzędnego, REGON/NIP szkoły, e-maile w darmowych skrzynkach (3316), imiona i nazwiska osób w nazwach poza patronami (3 nazwy). Nagłówek `#zrodlo`/`#usuniete` w pliku.
+- `surowe/e8_2024_2026_09.tsv` – z plików XLSX Mapy wyników egzaminów CIE `mapa.wyniki.edu.pl/MapaEgzaminow/assets/data/CSV/E8/<rok>/E8_<rok>_<szkoly|gminy|powiaty|wojewodztwa>_09.xlsx` (wersja wrześniowa), przetworzone w przeglądarce do wierszy `S` (szkoła: rok, RSPO, TERYT gminy, rodzaj, publiczna, przedmiot:n,średni,mediana) i `J` (jednostka: rok, poziom, TERYT, przedmiot, n, średni). Szkół: 2024 – 11 171, 2025 – 12 400, 2026 – 12 486. Opis z arkusza „Legenda” w nagłówku pliku.
+- `surowe/kawalki/` – kawałki base64 (gzip) przeniesione z karty przeglądarki; `tools/odbierz.py dodaj <wyniki read_page>` sprawdza hash każdego kawałka, `tools/odbierz.py sklej <nazwa> <n> <plik>` składa plik.
 
-Potem: `python3 scripts/przygotuj_dane.py --rspo … --wyniki plik:rok[:przedmiot] … --stan-rspo RRRR-MM-DD --stan-wynikow RRRR-MM-DD --zrodlo-wyniki "…"`, `python3 build.py`, `python3 tools/sprawdz.py`. Adapter rozpoznaje kolumny po nazwach (RSPO/TERYT, liczba zdających, średni wynik, przedmiot, rok; także układ szeroki „język polski – średni wynik”). Po dostaniu prawdziwych plików trzeba sprawdzić statystyki adaptera i ewentualnie dopisać warianty nazw kolumn w `_rodzaj()`.
+Odtworzenie danych: `python3 scripts/przygotuj_dane.py --rspo surowe/rspo_szkoly_podstawowe_2026-12-05.tsv --stan-rspo 2026-12-05 --e8 surowe/e8_2024_2026_09.tsv --stan-wynikow 2026-12-05 --zrodlo-rspo "…" --zrodlo-wyniki "…"`, potem `python3 build.py`, `python3 tools/sprawdz.py`.
+
+Uwagi do wyników: średnia dla Polski = średnia ważona liczbą zdających z 16 województw (pliki CIE nie mają wiersza kraju; po zaokrągleniu zgadza się z CKE: 2026 – 65/55/73, 2025 – 64/50/70). Gminy miejsko-wiejskie: pliki CIE dzielą je na miasto (…4) i obszar wiejski (…5) – łączymy w gminę (…3) średnią ważoną, gdy obie części mają wynik. Gminy, które zmieniły rodzaj (wieś dostała prawa miejskie), przypisujemy do obecnego kodu PRG. Wyniki szkół z mniej niż 5 zdającymi nie są publikowane przez CIE (w pliku tylko liczba zdających).
+
+Sprawdzenie wyrywkowe na mapa.wyniki.edu.pl (5.12.2026, 11 wartości, wszystkie zgodne co do 0,1 pkt proc.): RSPO 17340 Sulejów (2026 pol 45 zd./60,0%, mat 40,0%, ang 60,9%; 2024 pol 34/56,4%), 17537 Czernic (2026 pol 13/71,2%; 2025 mat 12/53,8%), 60142 Wielgomłyny (2026 pol 17/56,4%, ang 64,3%; brak wyników 2024 – na mapie też brak), 38444 Warszawa-Białołęka, niepubliczna (2026 mat 13/80,5%; 2025 ang 6/86,3%), 133623 Warszawa-Wola (2026 pol 69/74,5%; 2025 mat 24/74,6%).
+
+### Stan prac (5.12.2026, przerwane: komputer Eryka wyłączany)
+
+Zrobione: pobranie RSPO i E8 2024–2026 przez przeglądarkę, 9 skal staninowych z PDF, adapter (`--e8`), build na prawdziwych danych (16 749 stron, 16 790 plików, limit 19 500), `tools/sprawdz.py` bez błędów, 23 testy Pythona i 5 testów JS przechodzą, zrzuty 390/1280 w `zrzuty/` (przejrzane: główna, szkoła, gmina Warszawa, porównywarka, szukaj najbliżej). Karta Chrome zamknięta.
+
+Zostało:
+- `tools/zrzuty.py`: zaślepka usługi adresowej GUGiK zwraca pusty wynik, więc zrzut „Szukaj najbliżej” pokazuje „brak szkół w promieniu” (dane RSPO nie mają współrzędnych – w przeglądarce adresy szkół geokoduje GUGiK, jak w mapaprzedszkoli.pl). Do poprawy: zaślepka z punktem w EPSG:2180 (format w `site/static/geokoder.js`), żeby zrzut pokazał wyniki.
+- Przejrzeć pozostałe zrzuty (ranking, wyniki, województwo, metodologia, bez oceny, dzielnica).
+- Drobne: skróty w nazwach z RSPO typu „ks. DR.” zostają wielkimi literami; strona Warszawy ma 516 KB (długi ranking 449 szkół).
+- Licea: osobny etap (z liceami ok. +2,3 tys. plików – wtedy podział na dwa projekty Pages albo stronicowanie).
+- Repozytorium na GitHubie zakłada Eryk; do tego czasu commity tylko lokalnie.
 
 Adapter RSPO (`scripts/dane.py` + `scripts/rejestr.py`, wspólne zasady z mapaprzedszkoli.pl): przypisuje dzielnice Warszawy i delegatury Krakowa, Łodzi, Poznania i Wrocławia do miasta, poprawia nazwy z WIELKICH LITER, usuwa z nazw imiona i nazwiska osób, nie pokazuje e-maili w darmowych skrzynkach ani danych dyrektorów, pomija placówki zlikwidowane.
 

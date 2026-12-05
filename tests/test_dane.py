@@ -87,6 +87,39 @@ class SurowePliki(unittest.TestCase):
         self.assertEqual(j["w14"]["2026"]["pol"], [45000, 67.6])
         self.assertEqual(j["p1465"]["2026"]["pol"], [15000, 69.1])
 
+    def test_e8_tsv(self):
+        """Plik z przeglądarki: szkoły (S) i jednostki (J); gmina miejsko-wiejska z części …4 i …5, kraj z województw."""
+        import tempfile
+        txt = ("#zrodlo\ttest\n"
+               "S\t2026\t100.0\t0201044\tM\t1\tpol:20,60.5,61\tmat:20,50,48\tang:4,,\n"
+               "J\t2026\tgminy\t0201044\tpol\t30\t60\n"
+               "J\t2026\tgminy\t0201045\tpol\t10\t40\n"
+               "J\t2026\tgminy\t0201011\tpol\t3\t\n"
+               "J\t2026\twojewodztwa\t02\tpol\t100\t60\n"
+               "J\t2026\twojewodztwa\t04\tpol\t300\t70\n")
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
+            f.write(txt)
+        w, med, j, st = P.wyniki_z_e8(f.name)
+        Path(f.name).unlink()
+        self.assertEqual(w["100"]["2026"], {"pol": [20, 60.5], "mat": [20, 50.0]})   # angielski: < 5 zdających, bez wyniku
+        self.assertEqual(med["100"]["2026"]["pol"], 61.0)
+        self.assertEqual(j["g0201043"]["2026"]["pol"], [40, 55.0])
+        self.assertNotIn("g0201011", j)
+        self.assertEqual(j["kraj"]["2026"]["pol"], [400, 67.5])
+
+    def test_csv_tsv_formuly_excela(self):
+        tsv = "#zrodlo\tRSPO\nNumer RSPO\tNazwa\tKod terytorialny gmina\n12\tSP \"Tęcza\"\t=\"1465058\"\n"
+        rows = P.czytaj_csv(io.StringIO(tsv))
+        self.assertEqual(rows[0]["Kod terytorialny gmina"], "1465058")
+        self.assertEqual(rows[0]["Nazwa"], 'SP "Tęcza"')
+
+    def test_nazwy_patronow_i_skroty(self):
+        self.assertEqual(R.nazwa_czysta("SZKOŁA PODSTAWOWA IM. KRZYSZTOFA KAMILA BACZYŃSKIEGO W CZERNIKOWIE"),
+                         "Szkoła Podstawowa im. Krzysztofa Kamila Baczyńskiego w Czernikowie")
+        self.assertEqual(R.nazwa_czysta("SZKOŁA PODSTAWOWA IM.KRÓLA BOLESŁAWA CHROBREGO"),
+                         "Szkoła Podstawowa im. Króla Bolesława Chrobrego")
+        self.assertEqual(R.nazwa_czysta("SZKOŁA PODSTAWOWA IM. F .ŻWIRKI I S. WIGURY"), "Szkoła Podstawowa im. F. Żwirki i S. Wigury")
+
 
 class Teksty(unittest.TestCase):
     def test_opis_i_tytul(self):

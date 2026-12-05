@@ -8,7 +8,7 @@
 <h2 id="krok">Krok po kroku</h2>
 <ol class="kroki">
 <li><b>Wyniki szkoły.</b> Bierzemy średni wynik uczniów szkoły w procentach z języka polskiego, matematyki i angielskiego, osobno dla każdego roku z ostatnich trzech. Przedmiot w danym roku liczymy, gdy zdawało go co najmniej {{PROG_PRZEDMIOT}} uczniów. Tyle wymaga CKE, żeby mówić o wyniku szkoły.</li>
-<li><b>Porównanie z Polską.</b> Od wyniku szkoły odejmujemy średni wynik w Polsce z tego samego roku i przedmiotu. Egzamin bywa raz łatwiejszy, raz trudniejszy, więc porównujemy z krajem, a nie same procenty.</li>
+<li><b>Porównanie z Polską.</b> Od wyniku szkoły odejmujemy średni wynik w Polsce z tego samego roku i przedmiotu. Egzamin bywa raz łatwiejszy, raz trudniejszy, więc porównujemy z krajem, a nie same procenty. Średnią dla Polski liczymy z wyników województw z Mapy wyników egzaminów (średnia ważona liczbą zdających).</li>
 <li><b>Ostrożność przy małych szkołach.</b> Różnicę mnożymy przez n / (n + {{K}}), gdzie n to liczba zdających. To tak, jakby do szkoły dopisać {{K}} uczniów z wynikiem równym średniej krajowej.</li>
 <li><b>Wynik roku.</b> Średnia różnic z przedmiotów. Polski i matematyka muszą być, angielski liczymy, gdy zdawało go co najmniej {{PROG_PRZEDMIOT}} uczniów.</li>
 <li><b>Wskaźnik szkoły.</b> Średnia lat z wagami 1, 2 i 3: najnowszy rok liczy się trzy razy mocniej niż najstarszy, bo lepiej opisuje szkołę dziś.</li>

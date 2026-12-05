@@ -1,4 +1,4 @@
-<!--meta {"path": "/zrodla-danych/", "title": "Źródła danych – RSPO, CKE, OKE i GUGiK", "description": "Skąd są dane szkolywokolicy.pl: wykaz szkół z rejestru RSPO, wyniki egzaminu ósmoklasisty z komisji egzaminacyjnych, skale staninowe CKE, granice gmin, mapy.", "crumbs": [["Źródła danych", "/zrodla-danych/"]], "dzial": ""} -->
+<!--meta {"path": "/zrodla-danych/", "title": "Źródła danych – RSPO, CIE, CKE i GUGiK", "description": "Skąd są dane szkolywokolicy.pl: wykaz szkół z rejestru RSPO, wyniki egzaminu ósmoklasisty z Mapy wyników egzaminów CIE, skale staninowe CKE, granice gmin.", "crumbs": [["Źródła danych", "/zrodla-danych/"]], "dzial": ""} -->
 <div class="wrap art">
 <header class="ph">
 <h1>Źródła danych</h1>
@@ -9,8 +9,9 @@
 <p><a href="https://rspo.gov.pl/">Rejestr Szkół i Placówek Oświatowych (RSPO)</a>, Ministerstwo Edukacji. Stan na {{STAN_RSPO}}. Źródło w danych: {{ZRODLO_RSPO}}.</p>
 <p>Z rejestru bierzemy nazwę, adres, typ, organ prowadzący (tylko jego rodzaj), kontakt, liczbę uczniów i datę założenia. Nie publikujemy imion i nazwisk dyrektorów ani osób prowadzących szkoły. Adresów e-mail w darmowych skrzynkach pocztowych nie pokazujemy. Szkół zlikwidowanych nie pokazujemy.</p>
 <h2>Wyniki egzaminu ósmoklasisty</h2>
-<p>Średnie wyniki szkół i liczba zdających z oficjalnych danych Centralnej Komisji Egzaminacyjnej i okręgowych komisji egzaminacyjnych. Pobrane {{STAN_WYNIKOW}}. Źródło w danych: {{ZRODLO_WYNIKOW}}.</p>
-<p>Wyniki gmin, powiatów i województw pochodzą z tych samych danych. Gdy wyniku jednostki nie było w pliku, liczymy go jako średnią ważoną liczbą zdających ze szkół i oznaczamy gwiazdką.</p>
+<p>Średnie wyniki szkół i liczba zdających z <a href="https://mapa.wyniki.edu.pl/">Mapy wyników egzaminów</a> Centrum Informatycznego Edukacji (pliki z wynikami szkół, gmin, powiatów i województw, wersja wrześniowa). Pobrane {{STAN_WYNIKOW}}. Źródło w danych: {{ZRODLO_WYNIKOW}}.</p>
+<p>Według opisu w plikach: wyniki dotyczą arkusza standardowego i terminu głównego, obejmują laureatów i finalistów, nie obejmują obywateli Ukrainy, którzy przybyli do Polski po 24 lutego 2022 r. Średni wynik szkoły jest publikowany, gdy egzamin z przedmiotu pisało co najmniej 5 uczniów.</p>
+<p>Wyniki gmin, powiatów i województw pochodzą z tych samych plików. W gminach miejsko-wiejskich pliki podają osobno miasto i obszar wiejski: łączymy je w wynik gminy średnią ważoną liczbą zdających. Średnia dla Polski to średnia ważona liczbą zdających z wyników województw (po zaokrągleniu zgadza się ze średnimi ogłoszonymi przez CKE). Gdy wyniku jednostki nie było w pliku, liczymy go ze szkół i oznaczamy gwiazdką.</p>
 <h2>Skale staninowe</h2>
 <ul class="zr-l">{{STANINY_ZRODLA}}</ul>
 <h2>Gminy, powiaty i województwa</h2>
