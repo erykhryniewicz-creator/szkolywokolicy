@@ -1,0 +1,88 @@
+<!--meta {"path": "/szukaj-najblizej/", "title": "Szukaj najbliżej – szkoły podstawowe blisko adresu", "description": "Wpisz adres albo użyj lokalizacji: szkoły podstawowe w promieniu 1–10 km, pięć z najlepszymi wynikami egzaminu ósmoklasisty, mapa i odległość.", "faq": true, "crumbs": [["Szukaj najbliżej", "/szukaj-najblizej/"]], "scripts": ["odleglosc.js", "geokoder.js", "mapa.js", "najblizej.js", "porownaj.js"], "dzial": "najb"} -->
+<div class="wrap">
+<header class="ph">
+<h1>Szkoły podstawowe najbliżej domu</h1>
+<p class="lead">Wpisz adres albo użyj lokalizacji. Pokażemy szkoły w promieniu od 1 do 10 km: pięć z najwyższą oceną wyników egzaminu ósmoklasisty, mapę i pełną listę z odległością.</p>
+</header>
+<section class="nj" data-najblizej data-woj="{{DANE_WOJ}}" data-indeks="{{INDEKS}}" data-sprite="{{SPRITE}}" data-dz="{{DZ_JSON}}" aria-label="Szukaj najbliżej">
+<form class="nj-form" action="/szukaj-najblizej/" method="get" data-nj-form>
+<label class="nj-l" for="nj-adres">Twój adres</label>
+<div class="pole"><input id="nj-adres" type="text" autocomplete="street-address" spellcheck="false" enterkeyhint="search" placeholder="np. Piaseczno, Kościuszki 5"><button type="submit" class="btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-lupa"/></svg>Szukaj</button></div>
+<p class="najb-gps"><button type="button" class="lnk" data-nj-gps><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-cel"/></svg>Użyj mojej lokalizacji</button></p>
+<fieldset class="nj-r">
+<legend>Promień</legend>
+<label><input type="radio" name="nj-r" value="1"><span>1 km</span></label>
+<label><input type="radio" name="nj-r" value="2" checked><span>2 km</span></label>
+<label><input type="radio" name="nj-r" value="5"><span>5 km</span></label>
+<label><input type="radio" name="nj-r" value="10"><span>10 km</span></label>
+</fieldset>
+<p class="pryw"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-klodka"/></svg><span>Adres zostaje w Twojej przeglądarce. Zamieniamy go na współrzędne w państwowej usłudze adresowej GUGiK. <a href="/polityka-prywatnosci/#najblizej">Prywatność</a></span></p>
+</form>
+<noscript><p class="uwaga">Wyszukiwanie po adresie działa po włączeniu JavaScriptu. Bez niego wybierz <a href="/szkoly/">swoją gminę</a>.</p></noscript>
+<div class="nj-stan" data-nj-stan hidden>
+<p class="nj-stan-t" data-nj-stan-t aria-live="polite"></p>
+<div class="nj-pasek" data-nj-pasek-box role="progressbar" aria-label="Postęp ustalania położenia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span data-nj-pasek></span></div>
+</div>
+<div class="nj-wybor" data-nj-wybor hidden></div>
+<div class="uwaga nj-blad" data-nj-blad role="alert" hidden></div>
+<div class="nj-wyn" data-nj-wyn hidden>
+<div class="nj-pod">
+<h2 class="nj-pod-h" data-nj-wyn-h tabindex="-1">Wyniki: <span data-nj-ile></span></h2>
+<dl class="nj-pod-l">
+<dt>Od</dt><dd data-nj-od></dd>
+<dt>Promień</dt><dd><span data-nj-r-txt></span>, odległość w linii prostej</dd>
+<dt>Szukaliśmy w</dt><dd data-nj-gdzie></dd>
+</dl>
+<div class="nj-dodaj" data-nj-dodaj hidden></div>
+<div class="nj-niepel" data-nj-niepel hidden></div>
+</div>
+<div class="nj-uklad">
+<section class="nj-top-s" data-nj-top-s aria-labelledby="nj-top-h">
+<h2 id="nj-top-h" data-nj-top-h>Top 5</h2>
+<p class="note nj-top-n">Kolejność według <a href="/jak-liczymy-ocene/">oceny wyników egzaminu</a> z lat {{LATA}}, czyli tak jak w rankingach.</p>
+<div data-nj-top></div>
+</section>
+<section class="nj-mapa-s" aria-labelledby="nj-mapa-h">
+<h2 id="nj-mapa-h" class="sr">Mapa</h2>
+<div class="nj-mapa" data-nj-mapa data-kafle="{{KAFLE}}"></div>
+<ul class="om-leg"><li class="om-l-adr">adres</li><li class="om-l-nr">top 5</li><li class="om-l-pub">publiczne</li><li class="om-l-npub">niepubliczne</li><li class="om-l-tip">Odległość w linii prostej, nie trasa.</li></ul>
+</section>
+<section class="nj-lista-s" data-nj-lista-s aria-labelledby="nj-lista-h">
+<h2 id="nj-lista-h" data-nj-lista-h>Wszystkie w promieniu</h2>
+<div class="nj-flt">
+<label>Sortuj <select data-nj-sort><option value="odl">najbliżej</option><option value="ocena">najwyższa ocena</option></select></label>
+<label>Rodzaj <select data-nj-pub><option value="">wszystkie</option><option value="pub">publiczne</option><option value="npub">niepubliczne</option></select></label>
+<label>Ocena <select data-nj-oc><option value="0">dowolna</option><option value="50">od 5</option><option value="60">od 6</option><option value="70">od 7</option><option value="80">od 8</option></select></label>
+</div>
+<p class="nj-licz" data-nj-licz aria-live="polite"></p>
+<div data-nj-lista></div>
+<p class="wiecej" data-nj-wiecej hidden><button type="button" class="btn btn-j">Pokaż kolejne</button></p>
+</section>
+</div>
+<section class="nj-brak-s" data-nj-brak aria-labelledby="nj-brak-h" hidden>
+<h2 id="nj-brak-h">Nie udało się ustalić położenia: <span data-nj-brak-n></span></h2>
+<p>Usługa adresowa GUGiK nie znalazła tych adresów co do numeru budynku, więc nie zgadujemy odległości. Szkoły mogą być blisko, sprawdź adres na stronie szkoły.</p>
+<ul class="nj-brak-l" data-nj-brak-l></ul>
+</section>
+<div class="nj-link">
+<button type="button" class="btn btn-j" data-nj-link>Kopiuj link do wyników</button>
+<input class="nj-link-pole" type="text" readonly aria-label="Link do wyników" data-nj-link-pole hidden>
+<p class="note" data-nj-link-info aria-live="polite"></p>
+<p class="note" data-nj-zapyt></p>
+</div>
+</div>
+</section>
+<section class="sec prose" id="jak">
+<h2>Jak to działa</h2>
+<ol>
+<li><b>Adres na współrzędne.</b> Twoja przeglądarka pyta państwową usługę adresową GUGiK, gdzie leży wpisany adres. Możesz też użyć lokalizacji z telefonu.</li>
+<li><b>Gminy w okolicy.</b> Sprawdzamy w GUGiK, w których gminach leży okolica w wybranym promieniu. W Warszawie, Krakowie, Łodzi, Poznaniu i Wrocławiu zaczynamy od dzielnicy adresu i dzielnic obok.</li>
+<li><b>Położenie szkół.</b> Adresy szkół z rejestru RSPO zamieniamy na współrzędne w tej samej usłudze. Przeglądarka zapamiętuje je, więc kolejne wyszukiwania są szybsze.</li>
+<li><b>Odległość i kolejność.</b> Liczymy odległość w linii prostej. Pięć szkół na górze to te z najwyższą oceną wyników egzaminu w promieniu, a pełna lista jest posortowana od najbliższej.</li>
+</ol>
+<h2>Pytania</h2>
+<details class="faq"><summary>Czy szkoła najbliżej to szkoła rejonowa?</summary><p>Nie zawsze. Granice obwodów publicznych szkół podstawowych określa rada gminy w uchwale (art. 39 ust. 5 ustawy – Prawo oświatowe, tekst jednolity Dz.U. z 2026 r. poz. 820, sprawdzone 5 grudnia 2026 r.), więc o szkole obwodowej decyduje uchwała, a nie odległość. Sprawdź obwód w urzędzie gminy albo w szkole.</p></details>
+<details class="faq"><summary>Dlaczego część szkół nie ma oceny?</summary><p>Oceniamy szkoły, w których w ostatnich latach zdawało egzamin co najmniej {{PROG_OCENA}} uczniów. Bez oceny są też szkoły specjalne i dla dorosłych oraz szkoły bez klasy VIII.</p></details>
+<details class="faq"><summary>Czy mój adres jest gdzieś zapisywany?</summary><p>Nie. Adres zamieniamy na współrzędne w państwowej usłudze GUGiK bezpośrednio z Twojej przeglądarki. Nie trafia na nasz serwer ani do adresu strony.</p></details>
+</section>
+</div>

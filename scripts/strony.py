@@ -1,0 +1,875 @@
+"""Strony z danych: szkoła, gmina, dzielnica, województwo, kraj, rankingi, wyniki egzaminu; tokeny stron stałych."""
+import html
+import json
+from collections import defaultdict
+
+import dane as D
+import ocena as O
+import rejestr as R
+
+SITE = "https://szkolywokolicy.pl"
+SP = "/static/ikony.svg"
+DUZE_MIASTA = 12        # kafle miast na stronie głównej i w rankingach
+AKT = ' aria-current="page"'
+TOP_WOJ = 100           # ranking województwa i Polski: tyle pierwszych miejsc
+MENU = [("najb", "/szukaj-najblizej/", "Szukaj najbliżej"), ("ranking", "/ranking/", "Rankingi"),
+        ("wyniki", "/wyniki-egzaminu-osmoklasisty/", "Wyniki egzaminu"), ("por", "/porownaj/", "Porównaj"),
+        ("jak", "/jak-liczymy-ocene/", "Jak liczymy")]
+
+
+# ----------------------------------------------------------------- drobne
+
+def esc(s):
+    return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def jsonld(obj):
+    return ('<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+            .replace("</", "<\\/") + "</script>")
+
+
+def ic(k, cls="ic"):
+    return f'<svg class="{cls}" aria-hidden="true" focusable="false"><use href="{SP}#i-{k}"/></svg>'
+
+
+def proc(x, dok=1):
+    """Wynik w procentach po polsku: 64 -> „64%”, 64.89 -> „64,9%”."""
+    if x is None:
+        return "–"
+    if abs(x - round(x)) < 1e-9:
+        return f"{int(round(x))}%"
+    return f"{x:.{dok}f}".replace(".", ",") + "%"
+
+
+def liczba(n):
+    return R.liczba(n)
+
+
+def odm(n, a, b, c):
+    return f"{liczba(n)} {R.odmiana(n, a, b, c)}"
+
+
+def szk(n):
+    return odm(n, "szkoła", "szkoły", "szkół")
+
+
+def nav(dzial):
+    out = []
+    for k, href, nazwa in MENU:
+        cur = ' aria-current="page"' if k == dzial else ""
+        out.append(f'<li><a href="{href}"{cur}>{nazwa}</a></li>')
+    return "<ul>" + "".join(out) + "</ul>"
+
+
+def opis(*zdania, wypelnienie="Dane z rejestru RSPO i wyników egzaminu ósmoklasisty CKE."):
+    """Opis strony 120–160 znaków: zdania po kolei, dopóki się mieszczą; za krótki uzupełniamy."""
+    out = ""
+    for z in zdania:
+        if not z:
+            continue
+        kand = (out + " " + z).strip()
+        if len(kand) <= 160:
+            out = kand
+    if len(out) < 120:
+        for w in (wypelnienie, "Ranking bez płatnych miejsc.", "Porównaj szkoły w okolicy."):
+            if len(out) < 120 and len(out + " " + w) <= 160:
+                out = (out + " " + w).strip()
+    if len(out) < 120:
+        out = (out + " " + "Sprawdź wyniki, ranking i dane rejestru szkół.")[:160]
+    return out
+
+
+def tytul(*kandydaci):
+    for t in kandydaci:
+        if t and len(t) <= 60:
+            return t
+    t = kandydaci[-1]
+    return t[:59].rsplit(" ", 1)[0] + "…"
+
+
+def stanin_chip(st, rok=None, p=None):
+    if not st:
+        return '<span class="st st0" title="brak skali staninowej">–</span>'
+    return (f'<span class="st st{st}" title="stanin {st}: {D.STANINY[st]}">{st}'
+            f'<span class="sr"> (stanin: {D.STANINY[st]})</span></span>')
+
+
+def linijka(st):
+    """Linijka staninowa: 9 pól, zaznaczone pole szkoły."""
+    if not st:
+        return '<span class="lin lin-brak">brak skali staninowej dla tego roku</span>'
+    pola = "".join(f'<span class="lin-k s{i}{" on" if i == st else ""}"></span>' for i in range(1, 10))
+    return (f'<span class="lin" role="img" aria-label="Stanin {st} z 9: {D.STANINY[st]}">{pola}</span>'
+            f'<span class="lin-o"><b>{st}</b> {D.STANINY[st]}</span>')
+
+
+def ocena_znak(t, duza=False):
+    if t is None:
+        return f'<span class="oc oc-brak{" oc-d" if duza else ""}">bez oceny</span>'
+    pasek = " oc-pasek" if t >= 90 else ""
+    return (f'<span class="oc{pasek}{" oc-d" if duza else ""}"><b>{O.fmt(t)}</b><span class="oc-z">/10</span>'
+            f'<span class="sr"> ocena</span></span>')
+
+
+def bar(x, cls=""):
+    """Pasek wartości 0–100 % (SVG, bez stylów inline)."""
+    if x is None:
+        return ""
+    w = max(0.0, min(100.0, x))
+    return (f'<svg class="bar{(" " + cls) if cls else ""}" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" '
+            f'focusable="false"><rect class="bar-t" width="100" height="6"/><rect class="bar-f" width="{w:.1f}" height="6"/></svg>')
+
+
+# ----------------------------------------------------------------- model
+
+class Model:
+    def __init__(self, d):
+        self.d = d
+        self.gm = gm = d.gm
+        self.rok = d.rok
+        self.lata = d.lata
+        self.jedn = D.policz_jednostki(d)
+        self.kraj = {rok: {p: v["sr"] for p, v in prz.items()} for rok, prz in self.jedn.get("kraj", {}).items()}
+        for s in d.szkoly:
+            s["oc"] = O.oblicz(s, d.wyniki.get(s["rspo"]), self.kraj, d.lata)
+        O.przelicz(d.szkoly)
+        self.by_g = defaultdict(list)
+        self.dz_g = defaultdict(lambda: defaultdict(list))
+        self.by_woj = defaultdict(list)
+        self.by_pow = defaultdict(list)
+        for s in d.szkoly:
+            self.by_g[s["t7"]].append(s)
+            if s.get("dz") and s["t7"][:4] + "011" == s["t7"] and any(k[:4] == s["t7"][:4] for k in R.DZIELNICE):
+                self.dz_g[s["t7"]][s["dz"]].append(s)
+            self.by_woj[s["t7"][:2]].append(s)
+            self.by_pow[s["t7"][:4]].append(s)
+        self.m_pl = O.miejsca(d.szkoly)
+        self.m_woj = {w: O.miejsca(l) for w, l in self.by_woj.items()}
+        self.m_g = {t: O.miejsca(l) for t, l in self.by_g.items()}
+        self.m_dz = {(t, dz): O.miejsca(l) for t, dd in self.dz_g.items() for dz, l in dd.items()}
+        self.sciezka = {}
+        uzyte = set()
+        for s in d.szkoly:
+            slug = R.ascii_slug(s["nazwa"])[:70].rstrip("-")
+            if len(R.ascii_slug(s["nazwa"])) > 70:
+                slug = slug.rsplit("-", 1)[0]
+            p = f"/szkola/{s['rspo']}-{slug}/"
+            if p in uzyte:
+                raise SystemExit(f"Powtórzony adres szkoły {p}")
+            uzyte.add(p)
+            self.sciezka[s["rspo"]] = p
+        self.bez_staninow = sorted({f"{rok}-{p}" for w in d.wyniki.values() for rok, prz in w.items() for p in prz
+                                    if p in D.GLOWNE and p not in (d.staniny.get(rok) or {})})
+        self.woj_slug = {w: R.ascii_slug(n) for w, n in gm.woj.items()}
+        self.gmin_w_pow = defaultdict(int)
+        for t in gm.g:
+            self.gmin_w_pow[t[:4]] += 1
+        self.n_ocen = sum(1 for s in d.szkoly if s["oc"]["t"] is not None)
+        self._rk = {}
+        sl_g = {gm.g[t]["slug"] for t in self.by_g}
+        for w, s in self.woj_slug.items():
+            if s in sl_g:
+                raise SystemExit(f"Adres województwa {s} koliduje z adresem gminy")
+
+    # ------------------------------------------------------------- nazwy i adresy
+    def g_nazwa(self, t7):
+        return self.gm.g[t7]["name"]
+
+    def g_forma(self, t7):
+        """Nazwa gminy do nagłówków: miasto bez dopisku, gmina wiejska/miejsko-wiejska „gmina X”, powtórki z powiatem."""
+        g = self.gm.g[t7]
+        n = g["name"]
+        if g["typ"] == "gmina miejska":
+            out = n
+        else:
+            out = f"gmina {n}"
+        if g["dup"] and g["typ"] != "gmina miejska":
+            out += f" (powiat {self.gm.pow.get(t7[:4], '')})"
+        elif g["dup"]:
+            out += f" ({self.gm.pow.get(t7[:4], '')})" if g["pair"] or self.gm.pow.get(t7[:4], "").lower() != n.lower() else ""
+        return out
+
+    def g_url(self, t7):
+        return f"/szkoly/{self.gm.g[t7]['slug']}/"
+
+    def dz_url(self, t7, dz):
+        return f"/szkoly/{self.gm.g[t7]['slug']}/{R.ascii_slug(dz)}/"
+
+    def woj_url(self, w):
+        return f"/szkoly/{self.woj_slug[w]}/"
+
+    def woj_nazwa(self, w):
+        return self.gm.woj[w]
+
+    def adres(self, s):
+        ul = " ".join(x for x in (s.get("ul"), s.get("nr")) if x)
+        m = s["m"]
+        if ul:
+            return f"{ul}, {(s.get('kod') + ' ') if s.get('kod') else ''}{m}"
+        return f"{m} {s.get('nr') or ''}".strip() + (f", {s['kod']}" if s.get("kod") else "")
+
+    def jedn_w(self, k, rok, p):
+        v = ((self.jedn.get(k) or {}).get(rok) or {}).get(p)
+        return v
+
+    def stanin(self, rok, p, wyn):
+        if not wyn or wyn[0] < O.PROG_PRZEDMIOT:
+            return None
+        return self.d.stanin(rok, p, wyn[1])
+
+    def wyn(self, s, rok=None):
+        return (self.d.wyniki.get(s["rspo"]) or {}).get(rok or self.rok) or {}
+
+    def lata_txt(self):
+        lo = O.lata_oceny(self.lata)
+        return f"{lo[0][0]}–{lo[-1][0]}" if len(lo) > 1 else (str(lo[0][0]) if lo else "")
+
+    # ------------------------------------------------------------- elementy list
+    def flagi(self, s):
+        out = ['<span class="bd">' + ("publiczna" if s["pub"] else "niepubliczna") + "</span>"]
+        if s.get("spec"):
+            out.append('<span class="bd">specjalna</span>')
+        if s.get("dorosli"):
+            out.append('<span class="bd">dla dorosłych</span>')
+        if s["oc"]["malo"]:
+            out.append('<span class="bd bd-uw" title="Średnio mniej niż 15 zdających na rok: wynik mocniej zmienia się z roku na rok">mało zdających</span>')
+        if s["oc"]["jeden_rok"]:
+            out.append('<span class="bd bd-uw" title="Ocena z wyników jednego roku">wyniki z 1 roku</span>')
+        return "".join(out)
+
+    def mini_wyniki(self, s):
+        w = self.wyn(s)
+        if not w:
+            return '<p class="rk-bw">brak wyników z ' + str(self.rok) + "</p>"
+        out = []
+        for p in D.GLOWNE:
+            v = w.get(p)
+            if not v:
+                continue
+            st = self.stanin(self.rok, p, v)
+            out.append(f'<li><span class="rk-p">{D.PRZEDMIOTY[p][1]}</span><b>{proc(v[1])}</b>{stanin_chip(st)}</li>')
+        n = (w.get("pol") or [0])[0]
+        return f'<ul class="rk-w">{"".join(out)}</ul><p class="rk-nz">{odm(n, "zdający", "zdających", "zdających")} w {self.rok}</p>'
+
+    def wiersz(self, s, miejsce=None, kontekst_dz=False):
+        dz = f'<span class="rk-dz">{esc(s["dz"])}</span>' if s.get("dz") and not kontekst_dz else ""
+        mm = f'<span class="rk-m" aria-label="miejsce {miejsce}">{miejsce}</span>' if miejsce else '<span class="rk-m rk-m0" aria-hidden="true">–</span>'
+        powod = ""
+        if s["oc"]["t"] is None:
+            powod = f'<p class="rk-pw">{esc(s["oc"]["powod"])}</p>'
+        return (f'<li class="rk" id="s{s["rspo"]}">{mm}<div class="rk-b"><h3 class="rk-n"><a href="{self.sciezka[s["rspo"]]}">'
+                f'{esc(s["nazwa"])}</a></h3><p class="rk-a">{esc(self.adres(s))}{dz}</p><p class="rk-t">{self.flagi(s)}</p>{powod}</div>'
+                f'<div class="rk-d">{self.mini_wyniki(s) if s["oc"]["t"] is not None or self.wyn(s) else ""}</div>'
+                f'<div class="rk-o">{ocena_znak(s["oc"]["t"])}<button type="button" class="por-b" data-por="{s["rspo"]}" '
+                f'data-por-w="{s["t7"][:2]}" hidden></button></div></li>')
+
+    def lista_rankingu(self, szkoly, miejsca, kontekst_dz=False, limit=None):
+        rk = O.ranking(szkoly)
+        if limit:
+            rk = rk[:limit]
+        h = ""
+        if rk:
+            h += '<ol class="rk-l">' + "".join(self.wiersz(s, m, kontekst_dz) for m, s in rk) + "</ol>"
+        return h
+
+    def lista_bez_oceny(self, szkoly, kontekst_dz=False):
+        bez = sorted((s for s in szkoly if s["oc"]["t"] is None), key=lambda s: R.pl_key(s["nazwa"]))
+        if not bez:
+            return ""
+        return ('<section class="sec" aria-labelledby="bez-h"><h2 id="bez-h">Bez oceny: ' + szk(len(bez)) + "</h2>"
+                '<p class="note">Szkoły specjalne i dla dorosłych, szkoły bez wyników egzaminu i takie, w których zdawało za mało uczniów, '
+                'żeby uczciwie je porównać. <a href="/jak-liczymy-ocene/#bez-oceny">Zasady</a></p>'
+                '<ul class="rk-l rk-l0">' + "".join(self.wiersz(s, None, kontekst_dz) for s in bez) + "</ul></section>")
+
+    # ------------------------------------------------------------- tabela „na tle”
+    def tabela_tla(self, wiersze, rok, podpis):
+        """wiersze: [(nazwa, klucz jednostki albo słownik wyników szkoły, wyróżnić)]."""
+        prz = [p for p in D.GLOWNE if any(self._wartosc(x, rok, p) for _, x, _ in wiersze)]
+        if not prz:
+            return ""
+        th = "".join(f'<th scope="col">{D.PRZEDMIOTY[p][1]}</th>' for p in prz)
+        rows = []
+        liczone = False
+        for nazwa, x, wyr in wiersze:
+            cells = []
+            for p in prz:
+                v = self._wartosc(x, rok, p)
+                if v is None:
+                    cells.append('<td class="nb">–</td>')
+                    continue
+                gw = ""
+                if isinstance(x, str) and v.get("liczone") and x != "kraj":
+                    gw = '<span class="gw" title="liczone z wyników szkół">*</span>'
+                    liczone = True
+                cells.append(f'<td><span class="tt-v">{proc(v["sr"])}{gw}</span>{bar(v["sr"], "bar-w" if wyr else "")}</td>')
+            kl = ' class="tt-wyr"' if wyr else ""
+            rows.append(f'<tr{kl}><th scope="row">{nazwa}</th>{"".join(cells)}</tr>')
+        przyp = ('<p class="note">* Średnia ważona liczbą zdających ze szkół w naszych danych (bez szkół, w których zdawało mniej niż 5 '
+                 'uczniów). Oficjalny wynik jednostki może się nieznacznie różnić.</p>') if liczone else ""
+        return (f'<div class="tt-w"><table class="tt"><caption>{podpis}</caption><thead><tr><th scope="col">Średni wynik</th>{th}</tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table></div>{przyp}')
+
+    def _wartosc(self, x, rok, p):
+        if isinstance(x, str):
+            return self.jedn_w(x, rok, p)
+        v = ((x or {}).get(rok) or {}).get(p)
+        return {"sr": v[1], "n": v[0]} if v else None
+
+    def tla_jednostki(self, t7, dz=None):
+        out = []
+        if dz:
+            out.append((f"{esc(dz)} (dzielnica)", f"d{t7}:{dz}", True))
+        out.append((esc(self.g_forma(t7)), "g" + t7, not dz))
+        if self.gmin_w_pow[t7[:4]] > 1:   # miasto na prawach powiatu: powiat = gmina, bez powtórki
+            out.append((f"powiat {esc(self.gm.pow.get(t7[:4], ''))}", "p" + t7[:4], False))
+        out.append((f"województwo {esc(self.woj_nazwa(t7[:2]))}", "w" + t7[:2], False))
+        out.append(("Polska", "kraj", False))
+        return out
+
+    # ------------------------------------------------------------- strona szkoły
+    def strona_szkoly(self, s):
+        d, rok = self.d, self.rok
+        t7, w = s["t7"], s["t7"][:2]
+        oc = s["oc"]
+        wy = d.wyniki.get(s["rspo"]) or {}
+        g_nazwa = self.g_forma(t7)
+        crumbs = [["Szkoły podstawowe", "/szkoly/"], [f"woj. {self.woj_nazwa(w)}", self.woj_url(w)],
+                  [self.g_nazwa(t7), self.g_url(t7)]]
+        if s.get("dz") and s["dz"] in self.dz_g.get(t7, {}):
+            crumbs.append([s["dz"], self.dz_url(t7, s["dz"])])
+        crumbs.append([s["nazwa"], self.sciezka[s["rspo"]]])
+        # nagłówek
+        h = ['<div class="wrap">', '<header class="sz-h">', f'<h1>{esc(s["nazwa"])}</h1>',
+             f'<p class="sz-a">{ic("mapa")}<span>{esc(self.adres(s))}'
+             + (f', {esc(s["dz"])}' if s.get("dz") else "") + f', {esc(g_nazwa)}</span></p>',
+             f'<p class="rk-t">{self.flagi(s)}' + (f'<span class="bd">organ: {esc(s["organ"])}</span>' if s.get("organ") else "")
+             + ('<span class="bd">w zespole szkół</span>' if s.get("zespol") == "zespol" else "") + "</p>", "</header>"]
+        # ocena i miejsca
+        mp = []
+        if oc["t"] is not None:
+            for nazwa, mm, url in ((esc(g_nazwa), self.m_g[t7].get(s["rspo"]), self.g_url(t7)),
+                                   (f"woj. {esc(self.woj_nazwa(w))}", self.m_woj[w].get(s["rspo"]), f"/ranking/{self.woj_slug[w]}/"),
+                                   ("Polska", self.m_pl.get(s["rspo"]), "/ranking/")):
+                if mm:
+                    mp.append(f'<li><b>{liczba(mm[0])}.</b> <span>z {liczba(mm[1])}</span><a href="{url}">{nazwa}</a></li>')
+            uw = []
+            if oc["malo"]:
+                uw.append(f'Średnio mniej niż {O.MALO} zdających na rok: przy małej liczbie uczniów wynik mocno zmienia się z roku na rok, '
+                          'dlatego w ocenie przyciągamy go do średniej krajowej.')
+            if oc["jeden_rok"]:
+                uw.append("Ocena z wyników jednego roku. Pewniejsza będzie po kolejnym egzaminie.")
+            h.append('<section class="sz-oc" aria-labelledby="oc-h"><div class="sz-oc-z">'
+                     f'<h2 id="oc-h" class="sr">Ocena i miejsce w rankingu</h2>{ocena_znak(oc["t"], True)}'
+                     f'<p class="sz-oc-o">Ocena wyników egzaminu z lat {self.lata_txt()} na tle Polski. '
+                     f'<a href="/jak-liczymy-ocene/">Jak liczymy</a></p></div>'
+                     f'<ul class="sz-mp">{"".join(mp)}</ul>'
+                     + ("".join(f'<p class="uwaga-m">{ic("info")}<span>{u}</span></p>' for u in uw)) + "</section>")
+        else:
+            h.append(f'<section class="sz-oc sz-oc0"><h2 class="sr">Ocena</h2>{ocena_znak(None, True)}<p>{esc(oc["powod"])}</p></section>')
+        # wyniki ostatniego roku
+        wr = wy.get(rok) or {}
+        if wr:
+            rows = []
+            for p in [p for p in D.PRZEDMIOTY if p in wr]:
+                n, sr = wr[p]
+                st = self.stanin(rok, p, wr[p])
+                kraj = self.kraj.get(rok, {}).get(p)
+                roz = f'<span class="wy-k">Polska {proc(kraj)}</span>' if kraj is not None else ""
+                lin = linijka(st) if p in D.GLOWNE and n >= O.PROG_PRZEDMIOT else (
+                    '<span class="lin lin-brak">za mało zdających, żeby podać stanin</span>' if n < O.PROG_PRZEDMIOT else
+                    '<span class="lin lin-brak">CKE nie podaje skali staninowej dla tego języka</span>')
+                rows.append(f'<li class="wy"><h3 class="wy-p">{D.PRZEDMIOTY[p][0]}</h3><p class="wy-v"><b>{proc(sr)}</b>{roz}</p>'
+                            f'<div class="wy-lin">{lin}</div><p class="wy-n">{odm(n, "zdający", "zdających", "zdających")}</p></li>')
+            h.append(f'<section class="sec" aria-labelledby="wy-h"><h2 id="wy-h">Wyniki egzaminu ósmoklasisty {rok}</h2>'
+                     f'<p class="note">Średni wynik uczniów szkoły w procentach i <a href="/jak-liczymy-ocene/#staniny">stanin</a>, '
+                     f'czyli miejsce na dziewięciostopniowej skali wyników szkół z tabel CKE (5 to wynik średni).</p>'
+                     f'<ul class="wy-l">{"".join(rows)}</ul></section>')
+            dz = s["dz"] if s.get("dz") and s["dz"] in self.dz_g.get(t7, {}) else None
+            tlo = [(f"Ta szkoła", wy, True)] + [(n_, k_, False) for n_, k_, _ in self.tla_jednostki(t7, dz)]
+            h.append('<section class="sec" aria-labelledby="tlo-h"><h2 id="tlo-h">Na tle gminy, powiatu i województwa</h2>'
+                     + self.tabela_tla(tlo, rok, f"Średnie wyniki egzaminu ósmoklasisty {rok}") + "</section>")
+        # lata
+        if wy:
+            lata = sorted(wy)
+            prz = [p for p in D.GLOWNE if any(p in wy[r] for r in lata)]
+            th = "".join(f'<th scope="col">{D.PRZEDMIOTY[p][1]}</th>' for p in prz)
+            rows = []
+            for r in reversed(lata):
+                cells = []
+                for p in prz:
+                    v = wy[r].get(p)
+                    if not v:
+                        cells.append('<td class="nb">–</td>')
+                        continue
+                    st = self.stanin(r, p, v)
+                    cells.append(f'<td><span class="tt-v">{proc(v[1])}</span>{stanin_chip(st)}<span class="tt-n">{liczba(v[0])} zd.</span></td>')
+                rows.append(f'<tr><th scope="row">{r}</th>{"".join(cells)}</tr>')
+            h.append('<section class="sec" aria-labelledby="lata-h"><h2 id="lata-h">Wyniki w kolejnych latach</h2>'
+                     f'<div class="tt-w"><table class="tt tt-lata"><caption>Średni wynik szkoły, stanin i liczba zdających (zd.)</caption>'
+                     f'<thead><tr><th scope="col">Rok</th>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                     + self.wyliczenie(s) + "</section>")
+        # rejestr
+        dl = [("Numer RSPO", str(s["rspo"])), ("Nazwa w rejestrze", esc(s.get("rejestr") or s["nazwa"])),
+              ("Typ", "szkoła podstawowa" if s["typ"] == "sp" else "liceum ogólnokształcące"),
+              ("Publiczna", "tak" if s["pub"] else "nie (szkoła niepubliczna)")]
+        if s.get("organ"):
+            dl.append(("Organ prowadzący (rodzaj)", esc(s["organ"])))
+        if s.get("uczniowie"):
+            dl.append(("Liczba uczniów", liczba(s["uczniowie"])))
+        if s.get("zal"):
+            dl.append(("Data założenia", esc(s["zal"][:4] if len(s["zal"]) >= 4 else s["zal"])))
+        dl.append(("Adres", esc(self.adres(s))))
+        if s.get("tel"):
+            dl.append(("Telefon", ", ".join(f'<a href="tel:{t["tel"]}">{esc(t["pokaz"])}</a>' for t in s["tel"])))
+        if s.get("email"):
+            dl.append(("E-mail", f'<a href="mailto:{esc(s["email"])}">{esc(s["email"])}</a>'))
+        if s.get("www"):
+            dl.append(("Strona szkoły", f'<a href="{esc(s["www"]["url"])}" rel="nofollow noopener">{esc(s["www"]["pokaz"])}</a>'))
+        h.append('<section class="sec" aria-labelledby="rej-h"><h2 id="rej-h">Dane z rejestru szkół (RSPO)</h2><dl class="rej">'
+                 + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in dl) + "</dl>"
+                 f'<p class="note">Stan rejestru: {R.data_pl(d.stan_rspo) if d.stan_rspo else "brak daty"}. Nie publikujemy imion i nazwisk dyrektorów.</p></section>')
+        # akcje
+        ak = [f'<button type="button" class="btn por-b por-b-d" data-por="{s["rspo"]}" data-por-w="{w}" hidden>Dodaj do porównania</button>']
+        if s.get("lat") is not None:
+            ak.append(f'<a class="btn btn-j" href="/szukaj-najblizej/#p={s["lat"]:.3f},{s["lon"]:.3f}&amp;r=2">{ic("cel")}Szkoły w promieniu 2 km</a>')
+            ak.append(f'<a class="btn btn-j" href="https://www.openstreetmap.org/?mlat={s["lat"]:.5f}&amp;mlon={s["lon"]:.5f}#map=17/{s["lat"]:.5f}/{s["lon"]:.5f}" rel="nofollow noopener">{ic("mapa")}Mapa</a>')
+        else:
+            q = esc(f"{s.get('ul') or ''} {s.get('nr') or ''}, {s['m']}".strip(", "))
+            ak.append(f'<a class="btn btn-j" href="https://www.openstreetmap.org/search?query={q}" rel="nofollow noopener">{ic("mapa")}Mapa</a>')
+        h.append('<p class="akcje">' + "".join(ak) + "</p>")
+        # inne szkoły
+        grupa = self.dz_g[t7][s["dz"]] if s.get("dz") and s["dz"] in self.dz_g.get(t7, {}) else self.by_g[t7]
+        miejsce_g = s.get("dz") and s["dz"] in self.dz_g.get(t7, {})
+        kl = (t7, s["dz"] if miejsce_g else None)
+        if kl not in self._rk:
+            self._rk[kl] = O.ranking(grupa)[:6]
+        inne = [(m_, x) for m_, x in self._rk[kl] if x["rspo"] != s["rspo"]][:5]
+        if inne:
+            gdzie = f"w dzielnicy {esc(s['dz'])}" if miejsce_g else f"– {esc(g_nazwa)}"
+            url = self.dz_url(t7, s["dz"]) if miejsce_g else self.g_url(t7)
+            h.append(f'<section class="sec" aria-labelledby="inne-h"><h2 id="inne-h">Inne szkoły {gdzie}</h2>'
+                     '<ol class="rk-l rk-l-m">' + "".join(self.wiersz(x, m_) for m_, x in inne) + "</ol>"
+                     f'<p><a class="btn btn-j" href="{url}">{ic("lista")}Cały ranking ({szk(len(grupa))})</a></p></section>')
+        h.append("</div>")
+        # meta
+        tytul_s = self.tytul_szkoly(s)
+        wr_txt = ", ".join(f"{D.PRZEDMIOTY[p][1]} {proc(wr[p][1])}" for p in D.GLOWNE if p in wr)
+        mg = self.m_g[t7].get(s["rspo"])
+        opis_s = opis(f"{s['nazwa']}, {s['m']}.",
+                      f"Wyniki egzaminu ósmoklasisty {rok}: {wr_txt}." if wr_txt else "",
+                      f"Ocena {O.fmt(oc['t'])}/10, {mg[0]}. miejsce z {mg[1]} w gminie." if oc["t"] is not None and mg else "",
+                      "Porównanie z gminą, powiatem i województwem.")
+        ld = {"@context": "https://schema.org", "@type": "ElementarySchool" if s["typ"] == "sp" else "HighSchool",
+              "name": s["nazwa"], "identifier": f"RSPO {s['rspo']}",
+              "address": {"@type": "PostalAddress", "streetAddress": " ".join(x for x in (s.get("ul"), s.get("nr")) if x) or None,
+                          "postalCode": s.get("kod") or None, "addressLocality": s["m"], "addressCountry": "PL"}}
+        ld["address"] = {k: v for k, v in ld["address"].items() if v}
+        if s.get("tel"):
+            ld["telephone"] = s["tel"][0]["tel"]
+        if s.get("www"):
+            ld["sameAs"] = s["www"]["url"]
+        if s.get("lat") is not None:
+            ld["geo"] = {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lon"]}
+        return {"path": self.sciezka[s["rspo"]], "title": tytul_s, "description": opis_s, "crumbs": crumbs, "kind": "szkola",
+                "content": "\n".join(h), "jsonld": [ld], "scripts": ["porownaj.js"], "dzial": ""}
+
+    def wyliczenie(self, s):
+        oc = s["oc"]
+        if oc["W"] is None or not oc["lata"]:
+            return ""
+        rows = []
+        for y in oc["lata"]:
+            for i, x in enumerate(y["przedmioty"]):
+                rok_c = f'<th scope="rowgroup" rowspan="{len(y["przedmioty"])}">{y["rok"]}<span class="tt-n">waga {y["waga"]}</span></th>' if i == 0 else ""
+                wyn_c = f'<td rowspan="{len(y["przedmioty"])}" class="wl-r"><b>{O.pp(y["wynik"])}</b></td>' if i == 0 else ""
+                rows.append(f'<tr>{rok_c}<td>{D.PRZEDMIOTY[x["p"]][1]}</td><td>{proc(x["sr"])}</td><td>{proc(x["P"])}</td>'
+                            f'<td>{O.pp(x["d"])}</td><td>{liczba(x["n"])}</td><td>{O.pp(x["dk"])}</td>{wyn_c}</tr>')
+        return ('<details class="wl"><summary>Jak policzyliśmy ocenę tej szkoły</summary>'
+                '<p>Różnicę od średniej krajowej mnożymy przez n / (n + 10), gdzie n to liczba zdających. Wynik roku to średnia z przedmiotów, '
+                'a wskaźnik szkoły to średnia lat z wagami 1, 2 i 3 (najnowszy rok liczy się najbardziej).</p>'
+                '<div class="tt-w"><table class="tt tt-wl"><caption>Wyliczenie wskaźnika (punkty procentowe)</caption><thead><tr>'
+                '<th scope="col">Rok</th><th scope="col">Przedmiot</th><th scope="col">Szkoła</th><th scope="col">Polska</th>'
+                '<th scope="col">Różnica</th><th scope="col">Zdający</th><th scope="col">Po korekcie</th><th scope="col">Wynik roku</th>'
+                f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                f'<p>Wskaźnik szkoły: <b>{O.pp(oc["W"])} pkt proc.</b> Ocena {O.fmt(oc["t"])}/10 to miejsce tego wskaźnika wśród '
+                f'{liczba(self.n_ocen)} ocenianych szkół w Polsce (1 + 9 × odsetek szkół z niższym wskaźnikiem).</p></details>')
+
+    def tytul_szkoly(self, s):
+        n = s["nazwa"]
+        rdzen = n.split(" im. ")[0].split(" imienia ")[0].strip()
+        m = s["m"]
+        z_m = R.fold(m) in R.fold(n) or (s.get("dz") and R.fold(s["dz"]) in R.fold(n))
+        miejsce = "" if z_m else f", {m}"
+        krot = rdzen.replace("Szkoła Podstawowa", "SP").replace("Publiczna SP", "PSP")
+        kand = [f"{n}{miejsce} – wyniki egzaminu", f"{n}{miejsce}", f"{rdzen}{miejsce} – wyniki egzaminu",
+                f"{rdzen}{miejsce} – wyniki", f"{rdzen}{miejsce}", f"{krot}{miejsce} – wyniki egzaminu", f"{krot}{miejsce}"]
+        for t in kand:
+            if len(t) <= 60 and t not in self._tytuly:
+                self._tytuly.add(t)
+                return t
+        for t in kand:
+            t2 = f"{t} (RSPO {s['rspo']})"
+            if len(t2) <= 60 and t2 not in self._tytuly:
+                self._tytuly.add(t2)
+                return t2
+        t = f"{krot[:60 - len(miejsce) - 14].rstrip()}…{miejsce} RSPO {s['rspo']}"
+        self._tytuly.add(t)
+        return t
+
+    _tytuly = set()
+
+    # ------------------------------------------------------------- gmina i dzielnica
+    def podsumowanie(self, szkoly, klucz, nazwa):
+        rok = self.rok
+        n = len(szkoly)
+        pub = sum(1 for s in szkoly if s["pub"])
+        z_oc = sum(1 for s in szkoly if s["oc"]["t"] is not None)
+        kafle = [f'<li><b>{liczba(n)}</b><span>{R.odmiana(n, "szkoła podstawowa", "szkoły podstawowe", "szkół podstawowych")}</span></li>',
+                 f'<li><b>{liczba(pub)}</b><span>{R.odmiana(pub, "publiczna", "publiczne", "publicznych")}, {liczba(n - pub)} niepubl.</span></li>',
+                 f'<li><b>{liczba(z_oc)}</b><span>z oceną z lat {self.lata_txt()}</span></li>']
+        for p in ("pol", "mat"):
+            v = self.jedn_w(klucz, rok, p)
+            k = self.kraj.get(rok, {}).get(p)
+            if v:
+                kafle.append(f'<li><b>{proc(v["sr"])}</b><span>{D.PRZEDMIOTY[p][1]} {rok}'
+                             + (f", Polska {proc(k)}" if k is not None else "") + "</span></li>")
+        return f'<ul class="kafle-l" aria-label="{esc(nazwa)} w liczbach">{"".join(kafle)}</ul>'
+
+    def faq_gminy(self, szkoly, nazwa_w):
+        rk = O.ranking(szkoly)
+        if not rk:
+            return ""
+        best = rk[0][1]
+        q = []
+        lid = ", ".join(f"{x['nazwa']} ({O.fmt(x['oc']['t'])})" for _, x in rk[1:3])
+        q.append((f"Która szkoła podstawowa {nazwa_w} ma najlepsze wyniki egzaminu?",
+                  f"Najwyższą ocenę wyników z lat {self.lata_txt()} ma {best['nazwa']}: {O.fmt(best['oc']['t'])}/10."
+                  + (f" Dalej: {lid}." if lid else "") + " Ocena porównuje wyniki szkoły ze średnią krajową, z ostrożnością przy małej liczbie zdających."))
+        npub = [x for _, x in rk if not x["pub"]]
+        q.append((f"Ile jest szkół podstawowych {nazwa_w}?",
+                  f"W rejestrze RSPO jest {szk(len(szkoly))}, w tym {liczba(sum(1 for s in szkoly if s['pub']))} publicznych. "
+                  f"Ocenę ma {liczba(len(rk))}" + (f", w tym {liczba(len(npub))} niepublicznych." if npub else ".")))
+        q.append(("Skąd są wyniki egzaminu ósmoklasisty?",
+                  "Z oficjalnych danych Centralnej Komisji Egzaminacyjnej i okręgowych komisji egzaminacyjnych. Wykaz szkół pochodzi "
+                  "z Rejestru Szkół i Placówek Oświatowych (RSPO)."))
+        return ('<section class="sec faq-s" aria-labelledby="faq-h"><h2 id="faq-h">Pytania</h2>'
+                + "".join(f'<details class="faq"><summary>{esc(a)}</summary><p>{esc(b)}</p></details>' for a, b in q) + "</section>")
+
+    def strona_gminy(self, t7):
+        szkoly = self.by_g[t7]
+        g = self.gm.g[t7]
+        forma = self.g_forma(t7)
+        w = t7[:2]
+        miasto = g["typ"] == "gmina miejska"
+        h1 = f"Szkoły podstawowe – {forma}"
+        dz = self.dz_g.get(t7, {})
+        h = ['<div class="wrap">', '<header class="ph">', f"<h1>{esc(h1)}</h1>",
+             f'<p class="lead">Ranking {szk(len(szkoly))} według wyników egzaminu ósmoklasisty z lat {self.lata_txt()} na tle Polski. '
+             f'Przy każdej szkole: wyniki z {self.rok}, stanin i liczba zdających.</p></header>',
+             self.podsumowanie(szkoly, "g" + t7, forma)]
+        if dz:
+            h.append('<nav class="chipy" aria-label="Dzielnice"><p>Dzielnice:</p><ul>' + "".join(
+                f'<li><a href="{self.dz_url(t7, n)}">{esc(n)} <span>{len(l)}</span></a></li>'
+                for n, l in sorted(dz.items(), key=lambda x: R.pl_key(x[0]))) + "</ul></nav>")
+        h.append(f'<p class="najb-cta"><a class="btn" href="/szukaj-najblizej/">{ic("cel")}Szukaj najbliżej adresu</a>'
+                 '<span>Pięć szkół z najlepszymi wynikami w promieniu od Twojego domu.</span></p>')
+        h.append('<section class="sec" aria-labelledby="rk-h"><h2 id="rk-h">Ranking szkół</h2>'
+                 + self.tabela_tla(self.tla_jednostki(t7), self.rok,
+                                   f"Średnie wyniki egzaminu {self.rok}") + self.lista_rankingu(szkoly, self.m_g[t7]) + "</section>")
+        h.append(self.lista_bez_oceny(szkoly))
+        h.append(self.faq_gminy(szkoly, "– " + forma if not miasto else f"w mieście {g['name']}"))
+        sas = [t for t in self.by_g if t[:4] == t7[:4] and t != t7]
+        if sas:
+            h.append('<nav class="chipy" aria-label="Inne gminy w powiecie"><p>Inne gminy w powiecie '
+                     f'{esc(self.gm.pow.get(t7[:4], ""))}:</p><ul>' + "".join(
+                         f'<li><a href="{self.g_url(t)}">{esc(self.g_forma(t))} <span>{len(self.by_g[t])}</span></a></li>'
+                         for t in sorted(sas, key=lambda t: R.pl_key(self.g_nazwa(t)))) + "</ul></nav>")
+        h.append("</div>")
+        name = g["name"]
+        rok = self.rok
+        if miasto and not g["dup"]:
+            kand = [f"Ranking szkół podstawowych {name} {rok} – wyniki E8", f"Ranking szkół podstawowych {name} {rok}",
+                    f"Szkoły podstawowe {name}: ranking {rok}", f"Szkoły podstawowe {name}"]
+        else:
+            kand = [f"Szkoły podstawowe – {forma}: ranking {rok}", f"Szkoły podstawowe – {forma}", f"Szkoły podst. – {forma}"]
+        rk = O.ranking(szkoly)
+        best = f"Najwyższa ocena: {rk[0][1]['nazwa']}." if rk else ""
+        o = opis(f"Szkoły podstawowe – {forma}: ranking według wyników egzaminu ósmoklasisty {self.lata_txt()}.",
+                 f"{szk(len(szkoly))}, wyniki z polskiego, matematyki i angielskiego, staniny." , best if len(best) < 70 else "")
+        return {"path": self.g_url(t7), "title": tytul(*kand), "description": o, "kind": "gmina", "faq": True,
+                "crumbs": [["Szkoły podstawowe", "/szkoly/"], [f"woj. {self.woj_nazwa(w)}", self.woj_url(w)], [name, self.g_url(t7)]],
+                "content": "\n".join(h), "scripts": ["porownaj.js"], "dzial": ""}
+
+    def strona_dzielnicy(self, t7, dz):
+        szkoly = self.dz_g[t7][dz]
+        miasto = self.g_nazwa(t7)
+        w = t7[:2]
+        h = ['<div class="wrap">', '<header class="ph">', f"<h1>Szkoły podstawowe – {esc(dz)} ({esc(miasto)})</h1>",
+             f'<p class="lead">Ranking {szk(len(szkoly))} w dzielnicy {esc(dz)} według wyników egzaminu ósmoklasisty z lat {self.lata_txt()}. '
+             f'Miejsca w całym mieście są na stronie <a href="{self.g_url(t7)}">{esc(miasto)}</a>.</p></header>',
+             self.podsumowanie(szkoly, f"d{t7}:{dz}", dz)]
+        inne = sorted(self.dz_g[t7], key=R.pl_key)
+        h.append('<nav class="chipy" aria-label="Dzielnice"><p>Dzielnice:</p><ul>' + "".join(
+            f'<li><a href="{self.dz_url(t7, n)}"{AKT if n == dz else ""}>{esc(n)} <span>{len(self.dz_g[t7][n])}</span></a></li>'
+            for n in inne) + "</ul></nav>")
+        h.append(f'<p class="najb-cta"><a class="btn" href="/szukaj-najblizej/">{ic("cel")}Szukaj najbliżej adresu</a>'
+                 '<span>Pięć szkół z najlepszymi wynikami w promieniu od Twojego domu.</span></p>')
+        h.append('<section class="sec" aria-labelledby="rk-h"><h2 id="rk-h">Ranking szkół w dzielnicy</h2>'
+                 + self.tabela_tla(self.tla_jednostki(t7, dz), self.rok, f"Średnie wyniki egzaminu {self.rok}")
+                 + self.lista_rankingu(szkoly, self.m_dz[(t7, dz)], kontekst_dz=True) + "</section>")
+        h.append(self.lista_bez_oceny(szkoly, kontekst_dz=True))
+        h.append(self.faq_gminy(szkoly, f"w dzielnicy {dz}"))
+        h.append("</div>")
+        rok = self.rok
+        kand = [f"Szkoły podstawowe {dz}, {miasto} – ranking {rok}", f"Szkoły podstawowe {dz} ({miasto}): ranking",
+                f"Szkoły podstawowe {dz}, {miasto}"]
+        o = opis(f"Szkoły podstawowe w dzielnicy {dz} ({miasto}): ranking według wyników egzaminu ósmoklasisty {self.lata_txt()}.",
+                 f"{szk(len(szkoly))}, wyniki z polskiego, matematyki i angielskiego.")
+        return {"path": self.dz_url(t7, dz), "title": tytul(*kand), "description": o, "kind": "dzielnica", "faq": True,
+                "crumbs": [["Szkoły podstawowe", "/szkoly/"], [f"woj. {self.woj_nazwa(w)}", self.woj_url(w)],
+                           [miasto, self.g_url(t7)], [dz, self.dz_url(t7, dz)]],
+                "content": "\n".join(h), "scripts": ["porownaj.js"], "dzial": ""}
+
+    # ------------------------------------------------------------- województwo, kraj, rankingi
+    def strona_woj(self, w):
+        szkoly = self.by_woj[w]
+        nazwa = self.woj_nazwa(w)
+        h = ['<div class="wrap">', '<header class="ph">', f"<h1>Szkoły podstawowe – województwo {esc(nazwa)}</h1>",
+             f'<p class="lead">{szk(len(szkoly))} w {liczba(len({s["t7"] for s in szkoly}))} gminach. Wybierz gminę, żeby zobaczyć ranking, '
+             f'albo przejdź do <a href="/ranking/{self.woj_slug[w]}/">rankingu województwa</a>.</p></header>',
+             self.podsumowanie(szkoly, "w" + w, nazwa)]
+        h.append(f'<section class="sec" aria-labelledby="top-h"><h2 id="top-h">Najwyższe oceny w województwie</h2>'
+                 + self.lista_rankingu(szkoly, self.m_woj[w], limit=10)
+                 + f'<p><a class="btn btn-j" href="/ranking/{self.woj_slug[w]}/">{ic("lista")}Ranking województwa: {TOP_WOJ} pierwszych miejsc</a></p></section>')
+        pw = defaultdict(list)
+        for t7 in self.by_g:
+            if t7[:2] == w:
+                pw[t7[:4]].append(t7)
+        bloki = []
+        for p4 in sorted(pw, key=lambda p: R.pl_key(self.gm.pow.get(p, p))):
+            v = self.jedn_w("p" + p4, self.rok, "mat")
+            bloki.append(f'<li><h3>powiat {esc(self.gm.pow.get(p4, p4))}</h3><ul>' + "".join(
+                f'<li><a href="{self.g_url(t)}">{esc(self.g_forma(t))}</a> <span>{len(self.by_g[t])}</span></li>'
+                for t in sorted(pw[p4], key=lambda t: R.pl_key(self.g_nazwa(t)))) + "</ul></li>")
+        h.append('<section class="sec" aria-labelledby="gm-h"><h2 id="gm-h">Gminy</h2><ul class="powiaty">' + "".join(bloki) + "</ul></section>")
+        h.append("</div>")
+        return {"path": self.woj_url(w), "title": tytul(f"Szkoły podstawowe – województwo {nazwa}", f"Szkoły podstawowe – woj. {nazwa}"),
+                "description": opis(f"Szkoły podstawowe w województwie {nazwa}: {szk(len(szkoly))}, gminy i powiaty, najwyższe oceny wyników egzaminu ósmoklasisty {self.lata_txt()}."),
+                "kind": "woj", "crumbs": [["Szkoły podstawowe", "/szkoly/"], [f"woj. {nazwa}", self.woj_url(w)]],
+                "content": "\n".join(h), "scripts": ["porownaj.js"], "dzial": ""}
+
+    def tabela_woj(self):
+        rok = self.rok
+        rows = []
+        for w in sorted(self.by_woj, key=lambda w: R.pl_key(self.woj_nazwa(w))):
+            cells = []
+            for p in D.GLOWNE:
+                v = self.jedn_w("w" + w, rok, p)
+                cells.append(f'<td><span class="tt-v">{proc(v["sr"]) if v else "–"}</span>{bar(v["sr"]) if v else ""}</td>')
+            rows.append(f'<tr><th scope="row"><a href="{self.woj_url(w)}">{esc(self.woj_nazwa(w))}</a></th>'
+                        f'<td class="tt-l">{liczba(len(self.by_woj[w]))}</td>{"".join(cells)}</tr>')
+        kr = [f'<td><span class="tt-v">{proc(self.kraj.get(rok, {}).get(p))}</span>{bar(self.kraj.get(rok, {}).get(p), "bar-w")}</td>' for p in D.GLOWNE]
+        return (f'<div class="tt-w"><table class="tt tt-szer"><caption>Średnie wyniki egzaminu ósmoklasisty {rok} w województwach</caption><thead><tr>'
+                '<th scope="col">Województwo</th><th scope="col">Szkoły</th>' + "".join(f'<th scope="col">{D.PRZEDMIOTY[p][1]}</th>' for p in D.GLOWNE)
+                + f'</tr></thead><tbody>{"".join(rows)}<tr class="tt-wyr"><th scope="row">Polska</th><td class="tt-l">{liczba(len(self.d.szkoly))}</td>{"".join(kr)}</tr></tbody></table></div>')
+
+    def strona_kraj(self):
+        h = ['<div class="wrap">', '<header class="ph">', "<h1>Szkoły podstawowe w Polsce</h1>",
+             f'<p class="lead">{szk(len(self.d.szkoly))} z rejestru RSPO z wynikami egzaminu ósmoklasisty. Wybierz województwo, a potem gminę.</p></header>',
+             '<section class="sec" aria-labelledby="w-h"><h2 id="w-h">Województwa</h2>', self.tabela_woj(), "</section>",
+             '<section class="sec" aria-labelledby="m-h"><h2 id="m-h">Największe miasta</h2>', self.kafle_miast(), "</section>", "</div>"]
+        return {"path": "/szkoly/", "title": "Szkoły podstawowe w Polsce – województwa i gminy",
+                "description": opis(f"Szkoły podstawowe w Polsce: {szk(len(self.d.szkoly))} w 16 województwach, rankingi gmin i miast według wyników egzaminu ósmoklasisty {self.lata_txt()}."),
+                "kind": "kraj", "crumbs": [["Szkoły podstawowe", "/szkoly/"]], "content": "\n".join(h), "dzial": ""}
+
+    def duze_miasta(self, n=DUZE_MIASTA):
+        miasta = [t for t in self.by_g if self.gm.g[t]["typ"] == "gmina miejska"]
+        return sorted(miasta, key=lambda t: -len(self.by_g[t]))[:n]
+
+    def kafle_miast(self):
+        return '<ul class="miasta">' + "".join(
+            f'<li><a href="{self.g_url(t)}"><b>{esc(self.g_nazwa(t))}</b><span>{szk(len(self.by_g[t]))}</span></a></li>'
+            for t in self.duze_miasta()) + "</ul>"
+
+    def strona_ranking(self):
+        h = ['<div class="wrap">', '<header class="ph">', f"<h1>Ranking szkół podstawowych {self.rok} – Polska</h1>",
+             f'<p class="lead">{TOP_WOJ} szkół z najwyższą oceną wyników egzaminu ósmoklasisty z lat {self.lata_txt()} na tle średniej krajowej. '
+             '<a href="/jak-liczymy-ocene/">Jak liczymy ocenę</a></p></header>',
+             '<nav class="chipy" aria-label="Rankingi województw"><p>Województwa:</p><ul>' + "".join(
+                 f'<li><a href="/ranking/{self.woj_slug[w]}/">{esc(self.woj_nazwa(w))}</a></li>'
+                 for w in sorted(self.by_woj, key=lambda w: R.pl_key(self.woj_nazwa(w)))) + "</ul></nav>",
+             '<nav class="chipy" aria-label="Rankingi miast"><p>Miasta:</p><ul>' + "".join(
+                 f'<li><a href="{self.g_url(t)}">{esc(self.g_nazwa(t))}</a></li>' for t in self.duze_miasta()) + "</ul></nav>",
+             '<section class="sec" aria-labelledby="rk-h"><h2 id="rk-h">Polska: pierwsze miejsca</h2>',
+             self.lista_rankingu(self.d.szkoly, self.m_pl, limit=TOP_WOJ), "</section>", "</div>"]
+        return {"path": "/ranking/", "title": f"Ranking szkół podstawowych {self.rok} – Polska",
+                "description": opis(f"Ranking szkół podstawowych w Polsce {self.rok}: {TOP_WOJ} szkół z najlepszymi wynikami egzaminu ósmoklasisty {self.lata_txt()} na tle średniej krajowej.",
+                                    "Rankingi województw i miast."),
+                "kind": "ranking", "crumbs": [["Rankingi", "/ranking/"]], "content": "\n".join(h), "scripts": ["porownaj.js"], "dzial": "ranking"}
+
+    def strona_ranking_woj(self, w):
+        nazwa = self.woj_nazwa(w)
+        szkoly = self.by_woj[w]
+        h = ['<div class="wrap">', '<header class="ph">', f"<h1>Ranking szkół podstawowych {self.rok} – województwo {esc(nazwa)}</h1>",
+             f'<p class="lead">{TOP_WOJ} pierwszych miejsc spośród {liczba(sum(1 for s in szkoly if s["oc"]["t"] is not None))} ocenianych szkół w województwie. '
+             'Pełne rankingi są na stronach gmin.</p></header>',
+             '<nav class="chipy" aria-label="Inne województwa"><p>Inne województwa:</p><ul>' + "".join(
+                 f'<li><a href="/ranking/{self.woj_slug[x]}/"{AKT if x == w else ""}>{esc(self.woj_nazwa(x))}</a></li>'
+                 for x in sorted(self.by_woj, key=lambda x: R.pl_key(self.woj_nazwa(x)))) + "</ul></nav>",
+             '<section class="sec" aria-labelledby="rk-h"><h2 id="rk-h">Pierwsze miejsca</h2>',
+             self.tabela_tla([(f"województwo {esc(nazwa)}", "w" + w, True), ("Polska", "kraj", False)], self.rok, f"Średnie wyniki egzaminu {self.rok}"),
+             self.lista_rankingu(szkoly, self.m_woj[w], limit=TOP_WOJ), "</section>", "</div>"]
+        return {"path": f"/ranking/{self.woj_slug[w]}/",
+                "title": tytul(f"Ranking szkół podstawowych {self.rok} – woj. {nazwa}", f"Ranking szkół podstawowych – {nazwa}"),
+                "description": opis(f"Ranking szkół podstawowych w województwie {nazwa} {self.rok}: {TOP_WOJ} pierwszych miejsc według wyników egzaminu ósmoklasisty {self.lata_txt()}."),
+                "kind": "ranking", "crumbs": [["Rankingi", "/ranking/"], [nazwa, f"/ranking/{self.woj_slug[w]}/"]],
+                "content": "\n".join(h), "scripts": ["porownaj.js"], "dzial": "ranking"}
+
+    def strona_wyniki(self):
+        rok = self.rok
+        lata = self.lata
+        rows = []
+        for r in reversed(lata):
+            cells = "".join(f'<td><span class="tt-v">{proc(self.kraj.get(r, {}).get(p))}</span></td>' for p in D.GLOWNE)
+            rows.append(f'<tr><th scope="row">{r}</th>{cells}</tr>')
+        kraj_t = (f'<div class="tt-w"><table class="tt"><caption>Średnie wyniki egzaminu ósmoklasisty w Polsce</caption><thead><tr><th scope="col">Rok</th>'
+                  + "".join(f'<th scope="col">{D.PRZEDMIOTY[p][1]}</th>' for p in D.GLOWNE) + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+        st = []
+        for r in sorted(self.d.staniny, reverse=True):
+            for p in D.GLOWNE:
+                t = self.d.staniny[r].get(p)
+                if not t or t.get("przyklad"):
+                    continue
+                zr = self.d.staniny_zrodla.get(t.get("zrodlo"), {})
+                st.append(f'<li><h3>{D.PRZEDMIOTY[p][0]}, {r}</h3><ol class="sk">' + "".join(
+                    f'<li class="s{a}"><b>{a}</b><span>{b}–{c}%</span></li>' for a, b, c in t["przedzialy"]) + "</ol>"
+                    + (f'<p class="note">Źródło: <a href="{esc(zr.get("url", ""))}" rel="nofollow">{esc(zr.get("dokument", ""))}</a>, '
+                       f'{R.data_pl(zr["data"]) if zr.get("data") else ""}</p>' if zr else "") + "</li>")
+        h = ['<div class="wrap">', '<header class="ph">', f"<h1>Wyniki egzaminu ósmoklasisty {rok}</h1>",
+             f'<p class="lead">Średnie wyniki w Polsce i w województwach, skale staninowe szkół i rankingi gmin. Wyniki konkretnej szkoły '
+             'znajdziesz w <a href="/szukaj/">wyszukiwarce</a> albo przez <a href="/szukaj-najblizej/">adres</a>.</p></header>',
+             '<section class="sec" aria-labelledby="pl-h"><h2 id="pl-h">Polska</h2>', kraj_t, "</section>",
+             '<section class="sec" aria-labelledby="w-h"><h2 id="w-h">Województwa</h2>', self.tabela_woj(), "</section>"]
+        if st:
+            h.append('<section class="sec" aria-labelledby="st-h"><h2 id="st-h">Skale staninowe wyników szkół (CKE)</h2>'
+                     '<p>Stanin pokazuje, jak średni wynik szkoły wypada na tle innych szkół w tym samym roku: 1 to najniższe wyniki, '
+                     '5 średnie, 9 najwyższe. Przedziały ustala CKE osobno dla każdego roku i przedmiotu.</p>'
+                     '<ul class="sk-l">' + "".join(st) + "</ul></section>")
+        h.append("</div>")
+        return {"path": "/wyniki-egzaminu-osmoklasisty/", "title": f"Wyniki egzaminu ósmoklasisty {rok} – Polska i województwa",
+                "description": opis(f"Wyniki egzaminu ósmoklasisty {rok}: średnie w Polsce i województwach z polskiego, matematyki i angielskiego, skale staninowe CKE, rankingi szkół."),
+                "kind": "strona", "crumbs": [["Wyniki egzaminu ósmoklasisty", "/wyniki-egzaminu-osmoklasisty/"]],
+                "content": "\n".join(h), "dzial": "wyniki"}
+
+    # ------------------------------------------------------------- wszystkie
+    def wszystkie_strony(self):
+        yield self.strona_kraj()
+        yield self.strona_ranking()
+        yield self.strona_wyniki()
+        for w in sorted(self.by_woj):
+            yield self.strona_woj(w)
+            yield self.strona_ranking_woj(w)
+        for t7 in sorted(self.by_g):
+            yield self.strona_gminy(t7)
+            for dz in sorted(self.dz_g.get(t7, {})):
+                yield self.strona_dzielnicy(t7, dz)
+        for s in sorted(self.d.szkoly, key=lambda s: s["rspo"]):
+            yield self.strona_szkoly(s)
+
+    # ------------------------------------------------------------- dane dla skryptów
+    def dane_woj(self, w):
+        """Dane województwa dla /szukaj-najblizej/, /porownaj/ i /szukaj/. Wiersz: 0 rspo, 1 nazwa, 2 cechy, 3 uczniowie,
+        4 indeks gminy, 5 miejscowość, 6 adres, 7 adres strony, 8 dzielnica, 9 telefon, 10 ocena (dziesiąte, 0 = brak),
+        11 miejsce w Polsce, 12 ulica, 13 numer, 14 kod pocztowy, 15 szer., 16 dł. geogr., 17 wyniki {rok: [[n, %, stanin]
+        dla pol, mat, ang albo 0]}, 18 miejsce w gminie, 19 rodzaj organu."""
+        gminy, gi, rows = [], {}, []
+        for t7 in sorted((t for t in self.by_g if t[:2] == w), key=lambda t: R.pl_key(self.g_nazwa(t))):
+            gi[t7] = len(gminy)
+            gminy.append([t7, self.g_forma(t7), self.gm.g[t7]["slug"]])
+            for s in self.by_g[t7]:
+                ce = ["pub" if s["pub"] else "npub"]
+                for k, f in (("spec", s.get("spec")), ("dor", s.get("dorosli")), ("malo", s["oc"]["malo"]), ("jeden", s["oc"]["jeden_rok"])):
+                    if f:
+                        ce.append(k)
+                wyn = {}
+                for rok, prz in (self.d.wyniki.get(s["rspo"]) or {}).items():
+                    wyn[str(rok)] = [[prz[p][0], round(prz[p][1], 1), self.stanin(rok, p, prz[p]) or 0] if p in prz else 0 for p in D.GLOWNE]
+                mg = self.m_g[t7].get(s["rspo"])
+                rows.append([s["rspo"], s["nazwa"], " ".join(ce), s.get("uczniowie") or 0, gi[t7], s["m"], self.adres(s),
+                             self.sciezka[s["rspo"]], s.get("dz") or "", s["tel"][0]["pokaz"] if s.get("tel") else "",
+                             s["oc"]["t"] or 0, (self.m_pl.get(s["rspo"]) or (0,))[0], s.get("ul") or "", s.get("nr") or "",
+                             s.get("kod") or "", s.get("lat"), s.get("lon"), wyn, mg[0] if mg else 0, s.get("organ") or ""])
+        kraj = {str(r): [self.kraj.get(r, {}).get(p) for p in D.GLOWNE] for r in self.lata}
+        return {"g": gminy, "r": rows, "rok": self.rok, "kraj": kraj}
+
+    def indeks_porownaj(self):
+        out = {}
+        for w, l in self.by_woj.items():
+            ids = sorted(s["rspo"] for s in l)
+            out[w] = ids[:1] + [b - a for a, b in zip(ids, ids[1:])]
+        return out
+
+    def indeks(self):
+        """Wyszukiwarka /szukaj/: gminy i dzielnice [nazwa, opis, adres, TERYT gminy], szkoły [nazwa, miejscowość,
+        adres strony bez /szkola/ i końcowego /, ocena]."""
+        g = []
+        for t7 in self.by_g:
+            g.append([self.g_forma(t7), f"woj. {self.woj_nazwa(t7[:2])}, {szk(len(self.by_g[t7]))}", self.g_url(t7), t7])
+            for dz, l in self.dz_g.get(t7, {}).items():
+                g.append([f"{dz} ({self.g_nazwa(t7)})", f"dzielnica, {szk(len(l))}", self.dz_url(t7, dz)])
+        s = [[x["nazwa"], x["m"] + (f", {x['dz']}" if x.get("dz") else ""), self.sciezka[x["rspo"]][8:-1], x["oc"]["t"] or 0]
+             for x in self.d.szkoly]
+        return {"g": g, "s": s}
+
+    def dzielnice_json(self):
+        out = {}
+        for kod, nazwa in R.DZIELNICE.items():
+            miasto = kod[:4] + "011"
+            if nazwa in self.dz_g.get(miasto, {}):
+                out[kod] = nazwa
+        return out
+
+    # ------------------------------------------------------------- tokeny stron stałych
+    def tokeny(self):
+        d = self.d
+        rok = self.rok
+        kraj = self.kraj.get(rok, {})
+        rk = O.ranking(d.szkoly)
+        # przykładowa karta na stronie głównej: najwyżej oceniana szkoła w największym mieście
+        karta = ""
+        mia = self.duze_miasta(1)
+        if mia:
+            rk_m = O.ranking(self.by_g[mia[0]])
+            if rk_m:
+                s = rk_m[0][1]
+                wr = self.wyn(s)
+                wiersze = "".join(
+                    f'<li><span class="hk-p">{D.PRZEDMIOTY[p][1]}</span><b>{proc(wr[p][1])}</b>{linijka(self.stanin(rok, p, wr[p]))}</li>'
+                    for p in D.GLOWNE if p in wr)
+                karta = (f'<figure class="hk"><figcaption>Najwyższa ocena: {esc(self.g_nazwa(mia[0]))}</figcaption>'
+                         f'<div class="hk-g"><a class="hk-n" href="{self.sciezka[s["rspo"]]}">{esc(s["nazwa"])}</a>{ocena_znak(s["oc"]["t"])}</div>'
+                         f'<p class="hk-a">{esc(self.adres(s))}</p><ul class="hk-l">{wiersze}</ul>'
+                         f'<p class="hk-s">Wyniki egzaminu ósmoklasisty {rok} i staniny</p></figure>')
+        staniny = "".join(f'<li class="s{i}"><b>{i}</b><span>{D.STANINY[i]}</span></li>' for i in range(1, 10))
+        zr = []
+        for k, v in sorted(d.staniny_zrodla.items()):
+            zr.append(f'<li><a href="{esc(v["url"])}" rel="nofollow">{esc(v["dokument"])}</a>, {R.data_pl(v["data"])}</li>')
+        prz = O.przedzialy(d.szkoly)
+        mx = max([c for _, c in prz] + [1])
+        rozklad = "".join(f'<li><span class="rz-k">{k}–{k + 1}</span>{bar(100 * c / mx)}<span class="rz-n">{liczba(c)}</span></li>' for k, c in prz)
+        woj_opcje = "".join(f'<option value="{w}">{esc(self.woj_nazwa(w))}</option>'
+                            for w in sorted(self.by_woj, key=lambda w: R.pl_key(self.woj_nazwa(w))))
+        return {
+            "ROK": str(rok), "LATA": self.lata_txt(), "N_SZKOL": liczba(len(d.szkoly)), "N_OCEN": liczba(len(rk)),
+            "N_GMIN": liczba(len(self.by_g)),
+            "N_SZKOL_SLOWO": R.odmiana(len(d.szkoly), "szkoła podstawowa", "szkoły podstawowe", "szkół podstawowych"),
+            "STAN_RSPO": R.data_pl(d.stan_rspo) if d.stan_rspo else "–",
+            "STAN_WYNIKOW": R.data_pl(d.stan_wynikow) if d.stan_wynikow else "–",
+            "ZRODLO_RSPO": esc(d.zrodla.get("rspo", "")), "ZRODLO_WYNIKOW": esc(d.zrodla.get("wyniki", "")),
+            "KRAJ_POL": proc(kraj.get("pol")), "KRAJ_MAT": proc(kraj.get("mat")), "KRAJ_ANG": proc(kraj.get("ang")),
+            "KARTA": karta, "MIASTA": self.kafle_miast(), "STANINY": staniny, "STANINY_ZRODLA": "".join(zr) or "<li>brak</li>",
+            "TABELA_WOJ": self.tabela_woj(), "ROZKLAD": rozklad,
+            "PROG_PRZEDMIOT": str(O.PROG_PRZEDMIOT), "PROG_OCENA": str(O.PROG_OCENA), "MALO": str(O.MALO), "K": str(O.K),
+            "N_MALO": liczba(sum(1 for s in d.szkoly if s["oc"]["malo"])),
+            "WOJ_OPCJE": woj_opcje, "LINIJKA_PRZYKLAD": linijka(7),
+        }

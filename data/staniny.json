@@ -1,0 +1,17 @@
+{
+ "_opis": "Skale staninowe średnich wyników szkół z tabel „Wyniki szkół na skali staninowej” w sprawozdaniach CKE z egzaminu ósmoklasisty (szkoła = placówka z co najmniej 5 zdającymi). Przedziały w procentach, wynik szkoły zaokrąglony do całości. Każdy wpis ma źródło. Odczyt przez WebFetch (streszczenie PDF): przed publikacją porównać z PDF (pole sprawdzone).",
+ "zrodla": {
+  "pol-2025": {"url": "https://www.oke.poznan.pl/files/cms/881/sprawozdanie_kraj_polski_e8_2025.pdf", "dokument": "CKE, Sprawozdanie z egzaminu ósmoklasisty 2025, język polski, s. 10", "data": "2025-09-19", "sprawdzone": false},
+  "mat-2025": {"url": "https://www.oke.poznan.pl/files/cms/881/sprawozdanie_kraj_matematyka_e8_2025.pdf", "dokument": "CKE, Sprawozdanie z egzaminu ósmoklasisty 2025, matematyka, s. 9–10", "data": "2025-09-19", "sprawdzone": false},
+  "mat-2024": {"url": "https://oke.poznan.pl/files/cms/835/sprawozdanie_kraj_matematyka_e8_2024.pdf", "dokument": "CKE, Sprawozdanie z egzaminu ósmoklasisty 2024, matematyka, s. 10", "data": "2024-09-20", "sprawdzone": false}
+ },
+ "lata": {
+  "2024": {
+   "mat": {"przedzialy": [[1, 7, 22], [2, 23, 30], [3, 31, 37], [4, 38, 44], [5, 45, 52], [6, 53, 60], [7, 61, 68], [8, 69, 78], [9, 79, 96]], "zrodlo": "mat-2024"}
+  },
+  "2025": {
+   "pol": {"przedzialy": [[1, 10, 45], [2, 46, 52], [3, 53, 57], [4, 58, 61], [5, 62, 65], [6, 66, 69], [7, 70, 73], [8, 74, 78], [9, 79, 94]], "zrodlo": "pol-2025"},
+   "mat": {"przedzialy": [[1, 9, 24], [2, 25, 31], [3, 32, 37], [4, 38, 44], [5, 45, 50], [6, 51, 57], [7, 58, 65], [8, 66, 75], [9, 76, 97]], "zrodlo": "mat-2025"}
+  }
+ }
+}

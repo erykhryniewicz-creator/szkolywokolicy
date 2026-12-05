@@ -1,0 +1,9856 @@
+{
+"format": "szkolywokolicy-1",
+"przyklad": true,
+"stan_rspo": "2026-12-05",
+"stan_wynikow": "2026-12-05",
+"zrodla": {
+"rspo": "DANE PRZYKŁADOWE (zmyślone)",
+"wyniki": "DANE PRZYKŁADOWE (zmyślone)"
+},
+"szkoly": [
+{
+"rspo": 990001,
+"nazwa": "Szkoła Podstawowa nr 2",
+"rejestr": "SZKOŁA PODSTAWOWA NR 2",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Łąkowa",
+"nr": "54",
+"kod": "73-560",
+"tel": [
+{
+"tel": "+48227973091",
+"pokaz": "22 213 46 22"
+}
+],
+"email": "sekretariat@sp1.przyklad.pl",
+"www": {
+"url": "https://sp1.przyklad.pl",
+"pokaz": "sp1.przyklad.pl"
+},
+"lat": 52.201924,
+"lon": 21.030566,
+"zal": "1958",
+"uczniowie": 925
+},
+{
+"rspo": 990002,
+"nazwa": "Szkoła Podstawowa nr 3 im. Polskich Olimpijczyków",
+"rejestr": "SZKOŁA PODSTAWOWA NR 3 IM. POLSKICH OLIMPIJCZYKÓW",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Sportowa",
+"nr": "112",
+"kod": "14-435",
+"tel": [
+{
+"tel": "+48228976846",
+"pokaz": "22 677 71 75"
+}
+],
+"email": "sekretariat@sp2.przyklad.pl",
+"www": {
+"url": "https://sp2.przyklad.pl",
+"pokaz": "sp2.przyklad.pl"
+},
+"lat": 52.188373,
+"lon": 21.039013,
+"zal": "1985",
+"uczniowie": 773
+},
+{
+"rspo": 990003,
+"nazwa": "Szkoła Podstawowa nr 12 im. Bohaterów Westerplatte",
+"rejestr": "SZKOŁA PODSTAWOWA NR 12 IM. BOHATERÓW WESTERPLATTE",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Długa",
+"nr": "104",
+"kod": "51-443",
+"tel": [
+{
+"tel": "+48223440029",
+"pokaz": "22 569 76 72"
+}
+],
+"email": "sekretariat@sp3.przyklad.pl",
+"www": {
+"url": "https://sp3.przyklad.pl",
+"pokaz": "sp3.przyklad.pl"
+},
+"lat": 52.18958,
+"lon": 21.049728,
+"zal": "2017",
+"uczniowie": 736
+},
+{
+"rspo": 990004,
+"nazwa": "Specjalna Szkoła Podstawowa nr 20",
+"rejestr": "SPECJALNA SZKOŁA PODSTAWOWA NR 20",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": true,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Cicha",
+"nr": "12",
+"kod": "00-462",
+"tel": [
+{
+"tel": "+48229819331",
+"pokaz": "22 735 15 79"
+}
+],
+"email": "sekretariat@sp4.przyklad.pl",
+"www": {
+"url": "https://sp4.przyklad.pl",
+"pokaz": "sp4.przyklad.pl"
+},
+"lat": 52.194742,
+"lon": 21.031414,
+"zal": "1937",
+"uczniowie": 45
+},
+{
+"rspo": 990005,
+"nazwa": "Szkoła Podstawowa nr 25 im. Bohaterów Westerplatte",
+"rejestr": "SZKOŁA PODSTAWOWA NR 25 IM. BOHATERÓW WESTERPLATTE",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Spacerowa",
+"nr": "14",
+"kod": "49-909",
+"tel": [
+{
+"tel": "+48221055008",
+"pokaz": "22 587 51 97"
+}
+],
+"email": "sekretariat@sp5.przyklad.pl",
+"www": {
+"url": "https://sp5.przyklad.pl",
+"pokaz": "sp5.przyklad.pl"
+},
+"lat": 52.181445,
+"lon": 21.032615,
+"zal": "1958",
+"uczniowie": 520
+},
+{
+"rspo": 990006,
+"nazwa": "Szkoła Podstawowa nr 26 im. Mikołaja Kopernika",
+"rejestr": "SZKOŁA PODSTAWOWA NR 26 IM. MIKOŁAJA KOPERNIKA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Kwiatowa",
+"nr": "28",
+"kod": "66-916",
+"tel": [
+{
+"tel": "+48222226468",
+"pokaz": "22 524 20 59"
+}
+],
+"email": "sekretariat@sp6.przyklad.pl",
+"www": {
+"url": "https://sp6.przyklad.pl",
+"pokaz": "sp6.przyklad.pl"
+},
+"lat": 52.189976,
+"lon": 21.024748,
+"zal": "1905",
+"uczniowie": 499
+},
+{
+"rspo": 990007,
+"nazwa": "Szkoła Podstawowa nr 29 im. Polskich Olimpijczyków",
+"rejestr": "SZKOŁA PODSTAWOWA NR 29 IM. POLSKICH OLIMPIJCZYKÓW",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Sportowa",
+"nr": "28",
+"kod": "14-635",
+"tel": [
+{
+"tel": "+48224893949",
+"pokaz": "22 374 95 81"
+}
+],
+"email": "sekretariat@sp7.przyklad.pl",
+"www": {
+"url": "https://sp7.przyklad.pl",
+"pokaz": "sp7.przyklad.pl"
+},
+"lat": 52.185722,
+"lon": 21.050978,
+"zal": "2017",
+"uczniowie": 343
+},
+{
+"rspo": 990008,
+"nazwa": "Szkoła Podstawowa nr 34 im. Marii Konopnickiej",
+"rejestr": "SZKOŁA PODSTAWOWA NR 34 IM. MARII KONOPNICKIEJ",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Słoneczna",
+"nr": "72",
+"kod": "73-958",
+"tel": [
+{
+"tel": "+48225579906",
+"pokaz": "22 423 87 37"
+}
+],
+"email": "sekretariat@sp8.przyklad.pl",
+"www": {
+"url": "https://sp8.przyklad.pl",
+"pokaz": "sp8.przyklad.pl"
+},
+"lat": 52.193077,
+"lon": 21.036342,
+"zal": "1964",
+"uczniowie": 920
+},
+{
+"rspo": 990009,
+"nazwa": "Szkoła Podstawowa nr 40 im. Marii Konopnickiej",
+"rejestr": "SZKOŁA PODSTAWOWA NR 40 IM. MARII KONOPNICKIEJ",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Lipowa",
+"nr": "15",
+"kod": "20-633",
+"tel": [
+{
+"tel": "+48221102859",
+"pokaz": "22 763 93 48"
+}
+],
+"email": "sekretariat@sp9.przyklad.pl",
+"www": {
+"url": "https://sp9.przyklad.pl",
+"pokaz": "sp9.przyklad.pl"
+},
+"lat": 52.18871,
+"lon": 21.045656,
+"zal": "2004",
+"uczniowie": 241
+},
+{
+"rspo": 990010,
+"nazwa": "Szkoła Podstawowa nr 48 im. Kornela Makuszyńskiego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 48 IM. KORNELA MAKUSZYŃSKIEGO",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Polna",
+"nr": "84",
+"kod": "65-839",
+"tel": [
+{
+"tel": "+48224585003",
+"pokaz": "22 581 17 38"
+}
+],
+"email": "sekretariat@sp10.przyklad.pl",
+"www": {
+"url": "https://sp10.przyklad.pl",
+"pokaz": "sp10.przyklad.pl"
+},
+"lat": 52.191603,
+"lon": 21.032669,
+"zal": "1924",
+"uczniowie": 631
+},
+{
+"rspo": 990011,
+"nazwa": "Szkoła Podstawowa nr 55 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 55 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Kwiatowa",
+"nr": "13",
+"kod": "02-546",
+"tel": [
+{
+"tel": "+48223949066",
+"pokaz": "22 651 76 92"
+}
+],
+"email": "sekretariat@sp11.przyklad.pl",
+"www": {
+"url": "https://sp11.przyklad.pl",
+"pokaz": "sp11.przyklad.pl"
+},
+"lat": 52.192154,
+"lon": 21.036419,
+"zal": "1964",
+"uczniowie": 337
+},
+{
+"rspo": 990012,
+"nazwa": "Szkoła Podstawowa nr 62 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 62 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Krótka",
+"nr": "4",
+"kod": "14-527",
+"tel": [
+{
+"tel": "+48220515438",
+"pokaz": "22 257 86 88"
+}
+],
+"email": "sekretariat@sp12.przyklad.pl",
+"www": {
+"url": "https://sp12.przyklad.pl",
+"pokaz": "sp12.przyklad.pl"
+},
+"lat": 52.203229,
+"lon": 21.03813,
+"zal": "1972",
+"uczniowie": 477
+},
+{
+"rspo": 990013,
+"nazwa": "Szkoła Podstawowa nr 64 im. Juliana Tuwima",
+"rejestr": "SZKOŁA PODSTAWOWA NR 64 IM. JULIANA TUWIMA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Brzozowa",
+"nr": "72",
+"kod": "42-330",
+"tel": [
+{
+"tel": "+48227652373",
+"pokaz": "22 986 98 54"
+}
+],
+"email": "sekretariat@sp13.przyklad.pl",
+"www": {
+"url": "https://sp13.przyklad.pl",
+"pokaz": "sp13.przyklad.pl"
+},
+"lat": 52.190994,
+"lon": 21.029689,
+"zal": "1937",
+"uczniowie": 818
+},
+{
+"rspo": 990014,
+"nazwa": "Szkoła Podstawowa nr 72 im. Bohaterów Westerplatte",
+"rejestr": "SZKOŁA PODSTAWOWA NR 72 IM. BOHATERÓW WESTERPLATTE",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Mokotów",
+"m": "Warszawa",
+"ul": "ul. Wiosenna",
+"nr": "87",
+"kod": "98-945",
+"tel": [
+{
+"tel": "+48227883655",
+"pokaz": "22 161 61 32"
+}
+],
+"email": "sekretariat@sp14.przyklad.pl",
+"www": {
+"url": "https://sp14.przyklad.pl",
+"pokaz": "sp14.przyklad.pl"
+},
+"lat": 52.192935,
+"lon": 21.034501,
+"zal": "2017",
+"uczniowie": 233
+},
+{
+"rspo": 990015,
+"nazwa": "Szkoła Podstawowa nr 81 im. Polskich Olimpijczyków",
+"rejestr": "SZKOŁA PODSTAWOWA NR 81 IM. POLSKICH OLIMPIJCZYKÓW",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Ursynów",
+"m": "Warszawa",
+"ul": "ul. Szkolna",
+"nr": "20",
+"kod": "42-995",
+"tel": [
+{
+"tel": "+48223739241",
+"pokaz": "22 681 63 76"
+}
+],
+"email": "sekretariat@sp15.przyklad.pl",
+"www": {
+"url": "https://sp15.przyklad.pl",
+"pokaz": "sp15.przyklad.pl"
+},
+"lat": 52.141597,
+"lon": 21.046265,
+"zal": "2023-09-01",
+"uczniowie": 127
+},
+{
+"rspo": 990016,
+"nazwa": "Niepubliczna Szkoła Podstawowa „Odkrywcy”",
+"rejestr": "NIEPUBLICZNA SZKOŁA PODSTAWOWA „ODKRYWCY”",
+"typ": "sp",
+"pub": false,
+"organ": "fundacja",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Ursynów",
+"m": "Warszawa",
+"ul": "ul. Długa",
+"nr": "117",
+"kod": "60-673",
+"tel": [
+{
+"tel": "+48225555974",
+"pokaz": "22 600 51 42"
+}
+],
+"email": "sekretariat@sp16.przyklad.pl",
+"www": {
+"url": "https://sp16.przyklad.pl",
+"pokaz": "sp16.przyklad.pl"
+},
+"lat": 52.15501,
+"lon": 21.054084,
+"zal": "2004",
+"uczniowie": 206
+},
+{
+"rspo": 990017,
+"nazwa": "Szkoła Podstawowa nr 99 im. Kornela Makuszyńskiego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 99 IM. KORNELA MAKUSZYŃSKIEGO",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Ursynów",
+"m": "Warszawa",
+"ul": "ul. Polna",
+"nr": "72",
+"kod": "22-777",
+"tel": [
+{
+"tel": "+48224886193",
+"pokaz": "22 129 69 40"
+}
+],
+"email": "sekretariat@sp17.przyklad.pl",
+"www": {
+"url": "https://sp17.przyklad.pl",
+"pokaz": "sp17.przyklad.pl"
+},
+"lat": 52.138242,
+"lon": 21.038276,
+"zal": "1972",
+"uczniowie": 450
+},
+{
+"rspo": 990018,
+"nazwa": "Szkoła Podstawowa nr 100 im. Adama Mickiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 100 IM. ADAMA MICKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Ursynów",
+"m": "Warszawa",
+"ul": "ul. Kwiatowa",
+"nr": "70",
+"kod": "88-365",
+"tel": [
+{
+"tel": "+48222722022",
+"pokaz": "22 523 92 89"
+}
+],
+"email": "sekretariat@sp18.przyklad.pl",
+"www": {
+"url": "https://sp18.przyklad.pl",
+"pokaz": "sp18.przyklad.pl"
+},
+"lat": 52.140767,
+"lon": 21.054271,
+"zal": "1937",
+"uczniowie": 706
+},
+{
+"rspo": 990019,
+"nazwa": "Szkoła Podstawowa nr 106 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 106 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Ursynów",
+"m": "Warszawa",
+"ul": "ul. Wiosenna",
+"nr": "26",
+"kod": "21-246",
+"tel": [
+{
+"tel": "+48223735286",
+"pokaz": "22 838 64 68"
+}
+],
+"email": "sekretariat@sp19.przyklad.pl",
+"www": {
+"url": "https://sp19.przyklad.pl",
+"pokaz": "sp19.przyklad.pl"
+},
+"lat": 52.146935,
+"lon": 21.039337,
+"zal": "1924",
+"uczniowie": 549
+},
+{
+"rspo": 990020,
+"nazwa": "Społeczna Szkoła Podstawowa nr 5 STO",
+"rejestr": "SPOŁECZNA SZKOŁA PODSTAWOWA NR 5 STO",
+"typ": "sp",
+"pub": false,
+"organ": "organizacja wyznaniowa",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Ursynów",
+"m": "Warszawa",
+"ul": "ul. Zielona",
+"nr": "108",
+"kod": "45-499",
+"tel": [
+{
+"tel": "+48222128357",
+"pokaz": "22 486 87 91"
+}
+],
+"email": "sekretariat@sp20.przyklad.pl",
+"www": {
+"url": "https://sp20.przyklad.pl",
+"pokaz": "sp20.przyklad.pl"
+},
+"lat": 52.139259,
+"lon": 21.053052,
+"zal": "1905",
+"uczniowie": 225
+},
+{
+"rspo": 990021,
+"nazwa": "Szkoła Podstawowa nr 121 im. Marii Konopnickiej",
+"rejestr": "SZKOŁA PODSTAWOWA NR 121 IM. MARII KONOPNICKIEJ",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Ursynów",
+"m": "Warszawa",
+"ul": "ul. Słoneczna",
+"nr": "22",
+"kod": "68-881",
+"tel": [
+{
+"tel": "+48224001981",
+"pokaz": "22 850 52 29"
+}
+],
+"email": "sekretariat@sp21.przyklad.pl",
+"www": {
+"url": "https://sp21.przyklad.pl",
+"pokaz": "sp21.przyklad.pl"
+},
+"lat": 52.14108,
+"lon": 21.051269,
+"zal": "1905",
+"uczniowie": 552
+},
+{
+"rspo": 990022,
+"nazwa": "Szkoła Podstawowa nr 129 im. Juliana Tuwima",
+"rejestr": "SZKOŁA PODSTAWOWA NR 129 IM. JULIANA TUWIMA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Ursynów",
+"m": "Warszawa",
+"ul": "ul. Wiosenna",
+"nr": "75",
+"kod": "03-361",
+"tel": [
+{
+"tel": "+48229828195",
+"pokaz": "22 925 37 85"
+}
+],
+"email": "sekretariat@sp22.przyklad.pl",
+"www": {
+"url": "https://sp22.przyklad.pl",
+"pokaz": "sp22.przyklad.pl"
+},
+"lat": 52.138557,
+"lon": 21.047243,
+"zal": "1964",
+"uczniowie": 310
+},
+{
+"rspo": 990023,
+"nazwa": "Prywatna Szkoła Podstawowa „Akademia Młodych”",
+"rejestr": "PRYWATNA SZKOŁA PODSTAWOWA „AKADEMIA MŁODYCH”",
+"typ": "sp",
+"pub": false,
+"organ": "stowarzyszenie",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Ursynów",
+"m": "Warszawa",
+"ul": "ul. Długa",
+"nr": "116",
+"kod": "24-666",
+"tel": [
+{
+"tel": "+48227041214",
+"pokaz": "22 309 10 46"
+}
+],
+"email": "sekretariat@sp23.przyklad.pl",
+"www": {
+"url": "https://sp23.przyklad.pl",
+"pokaz": "sp23.przyklad.pl"
+},
+"lat": 52.136075,
+"lon": 21.060338,
+"zal": "1999",
+"uczniowie": 164
+},
+{
+"rspo": 990024,
+"nazwa": "Szkoła Podstawowa nr 142 im. Kornela Makuszyńskiego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 142 IM. KORNELA MAKUSZYŃSKIEGO",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Ursynów",
+"m": "Warszawa",
+"ul": "ul. Polna",
+"nr": "3",
+"kod": "44-076",
+"tel": [
+{
+"tel": "+48222983725",
+"pokaz": "22 279 73 80"
+}
+],
+"email": "sekretariat@sp24.przyklad.pl",
+"www": {
+"url": "https://sp24.przyklad.pl",
+"pokaz": "sp24.przyklad.pl"
+},
+"lat": 52.147733,
+"lon": 21.047032,
+"zal": "2017",
+"uczniowie": 345
+},
+{
+"rspo": 990025,
+"nazwa": "Szkoła Podstawowa nr 143 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 143 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Wola",
+"m": "Warszawa",
+"ul": "ul. Zielona",
+"nr": "21",
+"kod": "77-977",
+"tel": [
+{
+"tel": "+48228711209",
+"pokaz": "22 640 49 28"
+}
+],
+"email": "sekretariat@sp25.przyklad.pl",
+"www": {
+"url": "https://sp25.przyklad.pl",
+"pokaz": "sp25.przyklad.pl"
+},
+"lat": 52.227302,
+"lon": 20.960998,
+"zal": "1958",
+"uczniowie": 626
+},
+{
+"rspo": 990026,
+"nazwa": "Szkoła Podstawowa nr 148 im. Orła Białego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 148 IM. ORŁA BIAŁEGO",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Wola",
+"m": "Warszawa",
+"ul": "ul. Słoneczna",
+"nr": "4",
+"kod": "26-218",
+"tel": [
+{
+"tel": "+48224635213",
+"pokaz": "22 494 26 86"
+}
+],
+"email": "sekretariat@sp26.przyklad.pl",
+"www": {
+"url": "https://sp26.przyklad.pl",
+"pokaz": "sp26.przyklad.pl"
+},
+"lat": 52.240314,
+"lon": 20.961486,
+"zal": "1937",
+"uczniowie": 436
+},
+{
+"rspo": 990027,
+"nazwa": "Szkoła Podstawowa dla Dorosłych nr 156",
+"rejestr": "SZKOŁA PODSTAWOWA DLA DOROSŁYCH NR 156",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": true,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Wola",
+"m": "Warszawa",
+"ul": "ul. Długa",
+"nr": "39",
+"kod": "52-231",
+"tel": [
+{
+"tel": "+48228849855",
+"pokaz": "22 869 59 77"
+}
+],
+"email": "sekretariat@sp27.przyklad.pl",
+"www": {
+"url": "https://sp27.przyklad.pl",
+"pokaz": "sp27.przyklad.pl"
+},
+"lat": 52.23533,
+"lon": 20.955641,
+"zal": "2011",
+"uczniowie": 97
+},
+{
+"rspo": 990028,
+"nazwa": "Szkoła Podstawowa nr 160 im. Janusza Korczaka",
+"rejestr": "SZKOŁA PODSTAWOWA NR 160 IM. JANUSZA KORCZAKA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Wola",
+"m": "Warszawa",
+"ul": "ul. Słoneczna",
+"nr": "45",
+"kod": "81-528",
+"tel": [
+{
+"tel": "+48221635401",
+"pokaz": "22 167 53 94"
+}
+],
+"email": "sekretariat@sp28.przyklad.pl",
+"www": {
+"url": "https://sp28.przyklad.pl",
+"pokaz": "sp28.przyklad.pl"
+},
+"lat": 52.246502,
+"lon": 20.985491,
+"zal": "1985",
+"uczniowie": 317
+},
+{
+"rspo": 990029,
+"nazwa": "Szkoła Podstawowa nr 168 im. Janusza Korczaka",
+"rejestr": "SZKOŁA PODSTAWOWA NR 168 IM. JANUSZA KORCZAKA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Wola",
+"m": "Warszawa",
+"ul": "ul. Jasna",
+"nr": "7",
+"kod": "52-185",
+"tel": [
+{
+"tel": "+48226148836",
+"pokaz": "22 211 54 31"
+}
+],
+"email": "sekretariat@sp29.przyklad.pl",
+"www": {
+"url": "https://sp29.przyklad.pl",
+"pokaz": "sp29.przyklad.pl"
+},
+"lat": 52.241901,
+"lon": 20.973909,
+"zal": "1999",
+"uczniowie": 255
+},
+{
+"rspo": 990030,
+"nazwa": "Szkoła Podstawowa nr 172",
+"rejestr": "SZKOŁA PODSTAWOWA NR 172",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Wola",
+"m": "Warszawa",
+"ul": "ul. Krótka",
+"nr": "68",
+"kod": "58-297",
+"tel": [
+{
+"tel": "+48226439725",
+"pokaz": "22 934 76 49"
+}
+],
+"email": "sekretariat@sp30.przyklad.pl",
+"www": {
+"url": "https://sp30.przyklad.pl",
+"pokaz": "sp30.przyklad.pl"
+},
+"lat": 52.233718,
+"lon": 20.972078,
+"zal": "1905",
+"uczniowie": 837
+},
+{
+"rspo": 990031,
+"nazwa": "Szkoła Podstawowa nr 178 im. Polskich Olimpijczyków",
+"rejestr": "SZKOŁA PODSTAWOWA NR 178 IM. POLSKICH OLIMPIJCZYKÓW",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Wola",
+"m": "Warszawa",
+"ul": "ul. Parkowa",
+"nr": "2",
+"kod": "46-423",
+"tel": [
+{
+"tel": "+48227090488",
+"pokaz": "22 912 16 24"
+}
+],
+"email": "sekretariat@sp31.przyklad.pl",
+"www": {
+"url": "https://sp31.przyklad.pl",
+"pokaz": "sp31.przyklad.pl"
+},
+"lat": 52.235871,
+"lon": 20.970267,
+"zal": "1972",
+"uczniowie": 569
+},
+{
+"rspo": 990032,
+"nazwa": "Szkoła Podstawowa nr 180 im. Janusza Korczaka",
+"rejestr": "SZKOŁA PODSTAWOWA NR 180 IM. JANUSZA KORCZAKA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Wola",
+"m": "Warszawa",
+"ul": "ul. Lipowa",
+"nr": "107",
+"kod": "71-753",
+"tel": [
+{
+"tel": "+48220465873",
+"pokaz": "22 152 63 49"
+}
+],
+"email": "sekretariat@sp32.przyklad.pl",
+"www": {
+"url": "https://sp32.przyklad.pl",
+"pokaz": "sp32.przyklad.pl"
+},
+"lat": 52.246142,
+"lon": 20.953312,
+"zal": "1985",
+"uczniowie": 395
+},
+{
+"rspo": 990033,
+"nazwa": "Szkoła Podstawowa nr 189 im. Mikołaja Kopernika",
+"rejestr": "SZKOŁA PODSTAWOWA NR 189 IM. MIKOŁAJA KOPERNIKA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Wola",
+"m": "Warszawa",
+"ul": "ul. Szkolna",
+"nr": "25",
+"kod": "59-395",
+"tel": [
+{
+"tel": "+48221561059",
+"pokaz": "22 786 21 45"
+}
+],
+"email": "sekretariat@sp33.przyklad.pl",
+"www": {
+"url": "https://sp33.przyklad.pl",
+"pokaz": "sp33.przyklad.pl"
+},
+"lat": 52.236377,
+"lon": 20.962461,
+"zal": "1964",
+"uczniowie": 499
+},
+{
+"rspo": 990034,
+"nazwa": "Szkoła Podstawowa nr 192 im. Fryderyka Chopina",
+"rejestr": "SZKOŁA PODSTAWOWA NR 192 IM. FRYDERYKA CHOPINA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Śródmieście",
+"m": "Warszawa",
+"ul": "ul. Łąkowa",
+"nr": "103",
+"kod": "68-050",
+"tel": [
+{
+"tel": "+48228534704",
+"pokaz": "22 255 44 68"
+}
+],
+"email": "sekretariat@sp34.przyklad.pl",
+"www": {
+"url": "https://sp34.przyklad.pl",
+"pokaz": "sp34.przyklad.pl"
+},
+"lat": 52.229405,
+"lon": 21.010831,
+"zal": "1937",
+"uczniowie": 615
+},
+{
+"rspo": 990035,
+"nazwa": "Szkoła Podstawowa Montessori „Mały Świat”",
+"rejestr": "SZKOŁA PODSTAWOWA MONTESSORI „MAŁY ŚWIAT”",
+"typ": "sp",
+"pub": false,
+"organ": "organizacja wyznaniowa",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Śródmieście",
+"m": "Warszawa",
+"ul": "ul. Parkowa",
+"nr": "108",
+"kod": "52-699",
+"tel": [
+{
+"tel": "+48225893059",
+"pokaz": "22 834 73 97"
+}
+],
+"email": "sekretariat@sp35.przyklad.pl",
+"www": {
+"url": "https://sp35.przyklad.pl",
+"pokaz": "sp35.przyklad.pl"
+},
+"lat": 52.230216,
+"lon": 21.011451,
+"zal": "1924",
+"uczniowie": 245
+},
+{
+"rspo": 990036,
+"nazwa": "Szkoła Podstawowa nr 209 im. Polskich Olimpijczyków",
+"rejestr": "SZKOŁA PODSTAWOWA NR 209 IM. POLSKICH OLIMPIJCZYKÓW",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Śródmieście",
+"m": "Warszawa",
+"ul": "ul. Wiosenna",
+"nr": "27",
+"kod": "35-218",
+"tel": [
+{
+"tel": "+48227010875",
+"pokaz": "22 276 60 92"
+}
+],
+"email": "sekretariat@sp36.przyklad.pl",
+"www": {
+"url": "https://sp36.przyklad.pl",
+"pokaz": "sp36.przyklad.pl"
+},
+"lat": 52.228769,
+"lon": 21.034443,
+"zal": "1958",
+"uczniowie": 375
+},
+{
+"rspo": 990037,
+"nazwa": "Szkoła Podstawowa nr 215 im. Tadeusza Kościuszki",
+"rejestr": "SZKOŁA PODSTAWOWA NR 215 IM. TADEUSZA KOŚCIUSZKI",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Śródmieście",
+"m": "Warszawa",
+"ul": "ul. Krótka",
+"nr": "25",
+"kod": "94-274",
+"tel": [
+{
+"tel": "+48222172334",
+"pokaz": "22 737 62 69"
+}
+],
+"email": "sekretariat@sp37.przyklad.pl",
+"www": {
+"url": "https://sp37.przyklad.pl",
+"pokaz": "sp37.przyklad.pl"
+},
+"lat": 52.233716,
+"lon": 20.995888,
+"zal": "1972",
+"uczniowie": 507
+},
+{
+"rspo": 990038,
+"nazwa": "Szkoła Podstawowa nr 224 im. Tadeusza Kościuszki",
+"rejestr": "SZKOŁA PODSTAWOWA NR 224 IM. TADEUSZA KOŚCIUSZKI",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Śródmieście",
+"m": "Warszawa",
+"ul": "ul. Ogrodowa",
+"nr": "87",
+"kod": "34-013",
+"tel": [
+{
+"tel": "+48224294747",
+"pokaz": "22 630 19 80"
+}
+],
+"email": "sekretariat@sp38.przyklad.pl",
+"www": {
+"url": "https://sp38.przyklad.pl",
+"pokaz": "sp38.przyklad.pl"
+},
+"lat": 52.235025,
+"lon": 20.991243,
+"zal": "1972",
+"uczniowie": 362
+},
+{
+"rspo": 990039,
+"nazwa": "Szkoła Podstawowa nr 228 im. Jana Pawła II",
+"rejestr": "SZKOŁA PODSTAWOWA NR 228 IM. JANA PAWŁA II",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Śródmieście",
+"m": "Warszawa",
+"ul": "ul. Jasna",
+"nr": "26",
+"kod": "04-319",
+"tel": [
+{
+"tel": "+48228877816",
+"pokaz": "22 827 61 19"
+}
+],
+"email": "sekretariat@sp39.przyklad.pl",
+"www": {
+"url": "https://sp39.przyklad.pl",
+"pokaz": "sp39.przyklad.pl"
+},
+"lat": 52.236981,
+"lon": 21.009865,
+"zal": "1905",
+"uczniowie": 328
+},
+{
+"rspo": 990040,
+"nazwa": "Szkoła Podstawowa Montessori „Mały Świat”",
+"rejestr": "SZKOŁA PODSTAWOWA MONTESSORI „MAŁY ŚWIAT”",
+"typ": "sp",
+"pub": false,
+"organ": "fundacja",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Śródmieście",
+"m": "Warszawa",
+"ul": "ul. Klonowa",
+"nr": "6",
+"kod": "65-721",
+"tel": [
+{
+"tel": "+48221297705",
+"pokaz": "22 905 73 87"
+}
+],
+"email": "sekretariat@sp40.przyklad.pl",
+"www": {
+"url": "https://sp40.przyklad.pl",
+"pokaz": "sp40.przyklad.pl"
+},
+"lat": 52.230382,
+"lon": 21.031152,
+"zal": "1905",
+"uczniowie": 309
+},
+{
+"rspo": 990041,
+"nazwa": "Szkoła Podstawowa nr 241 im. Marii Konopnickiej",
+"rejestr": "SZKOŁA PODSTAWOWA NR 241 IM. MARII KONOPNICKIEJ",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Bemowo",
+"m": "Warszawa",
+"ul": "ul. Brzozowa",
+"nr": "116",
+"kod": "40-057",
+"tel": [
+{
+"tel": "+48226635167",
+"pokaz": "22 524 76 28"
+}
+],
+"email": "sekretariat@sp41.przyklad.pl",
+"www": {
+"url": "https://sp41.przyklad.pl",
+"pokaz": "sp41.przyklad.pl"
+},
+"lat": 52.242573,
+"lon": 20.914857,
+"zal": "1972",
+"uczniowie": 541
+},
+{
+"rspo": 990042,
+"nazwa": "Szkoła Podstawowa nr 242 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 242 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Bemowo",
+"m": "Warszawa",
+"ul": "ul. Akacjowa",
+"nr": "20",
+"kod": "03-764",
+"tel": [
+{
+"tel": "+48224262837",
+"pokaz": "22 808 13 97"
+}
+],
+"email": "sekretariat@sp42.przyklad.pl",
+"www": {
+"url": "https://sp42.przyklad.pl",
+"pokaz": "sp42.przyklad.pl"
+},
+"lat": 52.251974,
+"lon": 20.911653,
+"zal": "1937",
+"uczniowie": 580
+},
+{
+"rspo": 990043,
+"nazwa": "Szkoła Podstawowa nr 249 im. Orła Białego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 249 IM. ORŁA BIAŁEGO",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Bemowo",
+"m": "Warszawa",
+"ul": "ul. Zielona",
+"nr": "106",
+"kod": "17-937",
+"tel": [
+{
+"tel": "+48227608219",
+"pokaz": "22 512 90 23"
+}
+],
+"email": "sekretariat@sp43.przyklad.pl",
+"www": {
+"url": "https://sp43.przyklad.pl",
+"pokaz": "sp43.przyklad.pl"
+},
+"lat": 52.255587,
+"lon": 20.928144,
+"zal": "2017",
+"uczniowie": 418
+},
+{
+"rspo": 990044,
+"nazwa": "Społeczna Szkoła Podstawowa nr 6 STO",
+"rejestr": "SPOŁECZNA SZKOŁA PODSTAWOWA NR 6 STO",
+"typ": "sp",
+"pub": false,
+"organ": "fundacja",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Bemowo",
+"m": "Warszawa",
+"ul": "ul. Wiosenna",
+"nr": "93",
+"kod": "62-989",
+"tel": [
+{
+"tel": "+48221711243",
+"pokaz": "22 341 90 56"
+}
+],
+"email": "sekretariat@sp44.przyklad.pl",
+"www": {
+"url": "https://sp44.przyklad.pl",
+"pokaz": "sp44.przyklad.pl"
+},
+"lat": 52.25179,
+"lon": 20.909215,
+"zal": "2023-09-01",
+"uczniowie": 291
+},
+{
+"rspo": 990045,
+"nazwa": "Szkoła Podstawowa nr 259 im. Marii Konopnickiej",
+"rejestr": "SZKOŁA PODSTAWOWA NR 259 IM. MARII KONOPNICKIEJ",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Bemowo",
+"m": "Warszawa",
+"ul": "ul. Słoneczna",
+"nr": "21",
+"kod": "00-376",
+"tel": [
+{
+"tel": "+48221148294",
+"pokaz": "22 940 24 75"
+}
+],
+"email": "sekretariat@sp45.przyklad.pl",
+"www": {
+"url": "https://sp45.przyklad.pl",
+"pokaz": "sp45.przyklad.pl"
+},
+"lat": 52.250766,
+"lon": 20.914746,
+"zal": "1937",
+"uczniowie": 461
+},
+{
+"rspo": 990046,
+"nazwa": "Szkoła Podstawowa nr 268 im. Bohaterów Westerplatte",
+"rejestr": "SZKOŁA PODSTAWOWA NR 268 IM. BOHATERÓW WESTERPLATTE",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1465011",
+"dz": "Bemowo",
+"m": "Warszawa",
+"ul": "ul. Akacjowa",
+"nr": "37",
+"kod": "49-532",
+"tel": [
+{
+"tel": "+48225424276",
+"pokaz": "22 375 19 91"
+}
+],
+"email": "sekretariat@sp46.przyklad.pl",
+"www": {
+"url": "https://sp46.przyklad.pl",
+"pokaz": "sp46.przyklad.pl"
+},
+"lat": 52.251848,
+"lon": 20.910944,
+"zal": "1972",
+"uczniowie": 400
+},
+{
+"rspo": 990047,
+"nazwa": "Prywatna Szkoła Podstawowa „Akademia Młodych”",
+"rejestr": "PRYWATNA SZKOŁA PODSTAWOWA „AKADEMIA MŁODYCH”",
+"typ": "sp",
+"pub": false,
+"organ": "fundacja",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Krowodrza",
+"m": "Kraków",
+"ul": "ul. Ogrodowa",
+"nr": "119",
+"kod": "86-616",
+"tel": [
+{
+"tel": "+48222687710",
+"pokaz": "22 738 86 61"
+}
+],
+"email": "sekretariat@sp47.przyklad.pl",
+"www": {
+"url": "https://sp47.przyklad.pl",
+"pokaz": "sp47.przyklad.pl"
+},
+"lat": 50.079543,
+"lon": 19.917554,
+"zal": "1958",
+"uczniowie": 198
+},
+{
+"rspo": 990048,
+"nazwa": "Szkoła Podstawowa nr 9",
+"rejestr": "SZKOŁA PODSTAWOWA NR 9",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Krowodrza",
+"m": "Kraków",
+"ul": "ul. Sportowa",
+"nr": "104",
+"kod": "23-034",
+"tel": [
+{
+"tel": "+48229876953",
+"pokaz": "22 843 88 73"
+}
+],
+"email": "sekretariat@sp48.przyklad.pl",
+"www": {
+"url": "https://sp48.przyklad.pl",
+"pokaz": "sp48.przyklad.pl"
+},
+"lat": 50.078668,
+"lon": 19.906664,
+"zal": "1958",
+"uczniowie": 298
+},
+{
+"rspo": 990049,
+"nazwa": "Szkoła Podstawowa nr 18 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 18 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Krowodrza",
+"m": "Kraków",
+"ul": "ul. Spacerowa",
+"nr": "104",
+"kod": "19-283",
+"tel": [
+{
+"tel": "+48224317746",
+"pokaz": "22 922 59 44"
+}
+],
+"email": "sekretariat@sp49.przyklad.pl",
+"www": {
+"url": "https://sp49.przyklad.pl",
+"pokaz": "sp49.przyklad.pl"
+},
+"lat": 50.065817,
+"lon": 19.907704,
+"zal": "1905",
+"uczniowie": 351
+},
+{
+"rspo": 990050,
+"nazwa": "Niepubliczna Szkoła Podstawowa „Kompas”",
+"rejestr": "NIEPUBLICZNA SZKOŁA PODSTAWOWA „KOMPAS”",
+"typ": "sp",
+"pub": false,
+"organ": "organizacja wyznaniowa",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Krowodrza",
+"m": "Kraków",
+"ul": "ul. Kwiatowa",
+"nr": "66",
+"kod": "53-967",
+"tel": [
+{
+"tel": "+48229227138",
+"pokaz": "22 293 25 32"
+}
+],
+"email": "sekretariat@sp50.przyklad.pl",
+"www": {
+"url": "https://sp50.przyklad.pl",
+"pokaz": "sp50.przyklad.pl"
+},
+"lat": 50.082405,
+"lon": 19.92752,
+"zal": "1924",
+"uczniowie": 302
+},
+{
+"rspo": 990051,
+"nazwa": "Szkoła Podstawowa nr 28 im. Kornela Makuszyńskiego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 28 IM. KORNELA MAKUSZYŃSKIEGO",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Krowodrza",
+"m": "Kraków",
+"ul": "ul. Wiosenna",
+"nr": "34",
+"kod": "40-003",
+"tel": [
+{
+"tel": "+48221145946",
+"pokaz": "22 133 83 65"
+}
+],
+"email": "sekretariat@sp51.przyklad.pl",
+"www": {
+"url": "https://sp51.przyklad.pl",
+"pokaz": "sp51.przyklad.pl"
+},
+"lat": 50.081382,
+"lon": 19.907395,
+"zal": "1905",
+"uczniowie": 755
+},
+{
+"rspo": 990052,
+"nazwa": "Szkoła Podstawowa nr 32",
+"rejestr": "SZKOŁA PODSTAWOWA NR 32",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Krowodrza",
+"m": "Kraków",
+"ul": "ul. Łąkowa",
+"nr": "118",
+"kod": "01-072",
+"tel": [
+{
+"tel": "+48220195444",
+"pokaz": "22 487 18 56"
+}
+],
+"email": "sekretariat@sp52.przyklad.pl",
+"www": {
+"url": "https://sp52.przyklad.pl",
+"pokaz": "sp52.przyklad.pl"
+},
+"lat": 50.08946,
+"lon": 19.917126,
+"zal": "1972",
+"uczniowie": 335
+},
+{
+"rspo": 990053,
+"nazwa": "Szkoła Podstawowa nr 38 im. Janusza Korczaka",
+"rejestr": "SZKOŁA PODSTAWOWA NR 38 IM. JANUSZA KORCZAKA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Nowa Huta",
+"m": "Kraków",
+"ul": "ul. Ogrodowa",
+"nr": "49",
+"kod": "82-579",
+"tel": [
+{
+"tel": "+48227951685",
+"pokaz": "22 395 28 44"
+}
+],
+"email": "sekretariat@sp53.przyklad.pl",
+"www": {
+"url": "https://sp53.przyklad.pl",
+"pokaz": "sp53.przyklad.pl"
+},
+"lat": 50.076918,
+"lon": 20.056002,
+"zal": "1999",
+"uczniowie": 713
+},
+{
+"rspo": 990054,
+"nazwa": "Szkoła Podstawowa nr 40 im. Orła Białego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 40 IM. ORŁA BIAŁEGO",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Nowa Huta",
+"m": "Kraków",
+"ul": "ul. Jasna",
+"nr": "28",
+"kod": "47-506",
+"tel": [
+{
+"tel": "+48225069426",
+"pokaz": "22 764 59 92"
+}
+],
+"email": "sekretariat@sp54.przyklad.pl",
+"www": {
+"url": "https://sp54.przyklad.pl",
+"pokaz": "sp54.przyklad.pl"
+},
+"lat": 50.071253,
+"lon": 20.055794,
+"zal": "2017",
+"uczniowie": 878
+},
+{
+"rspo": 990055,
+"nazwa": "Szkoła Podstawowa nr 41 im. Jana Brzechwy",
+"rejestr": "SZKOŁA PODSTAWOWA NR 41 IM. JANA BRZECHWY",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Nowa Huta",
+"m": "Kraków",
+"ul": "ul. Ogrodowa",
+"nr": "84",
+"kod": "32-046",
+"tel": [
+{
+"tel": "+48226956314",
+"pokaz": "22 292 84 97"
+}
+],
+"email": "sekretariat@sp55.przyklad.pl",
+"www": {
+"url": "https://sp55.przyklad.pl",
+"pokaz": "sp55.przyklad.pl"
+},
+"lat": 50.071018,
+"lon": 20.040708,
+"zal": "1924",
+"uczniowie": 602
+},
+{
+"rspo": 990056,
+"nazwa": "Szkoła Podstawowa „Dwujęzyczna Przystań”",
+"rejestr": "SZKOŁA PODSTAWOWA „DWUJĘZYCZNA PRZYSTAŃ”",
+"typ": "sp",
+"pub": false,
+"organ": "stowarzyszenie",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Nowa Huta",
+"m": "Kraków",
+"ul": "ul. Krótka",
+"nr": "87",
+"kod": "47-912",
+"tel": [
+{
+"tel": "+48227978176",
+"pokaz": "22 629 75 73"
+}
+],
+"email": "sekretariat@sp56.przyklad.pl",
+"www": {
+"url": "https://sp56.przyklad.pl",
+"pokaz": "sp56.przyklad.pl"
+},
+"lat": 50.077467,
+"lon": 20.048881,
+"zal": "1972",
+"uczniowie": 136
+},
+{
+"rspo": 990057,
+"nazwa": "Szkoła Podstawowa nr 49 im. Fryderyka Chopina",
+"rejestr": "SZKOŁA PODSTAWOWA NR 49 IM. FRYDERYKA CHOPINA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Nowa Huta",
+"m": "Kraków",
+"ul": "ul. Polna",
+"nr": "39",
+"kod": "66-466",
+"tel": [
+{
+"tel": "+48221774836",
+"pokaz": "22 748 45 15"
+}
+],
+"email": "sekretariat@sp57.przyklad.pl",
+"www": {
+"url": "https://sp57.przyklad.pl",
+"pokaz": "sp57.przyklad.pl"
+},
+"lat": 50.074752,
+"lon": 20.050433,
+"zal": "1985",
+"uczniowie": 413
+},
+{
+"rspo": 990058,
+"nazwa": "Szkoła Podstawowa „Dwujęzyczna Przystań”",
+"rejestr": "SZKOŁA PODSTAWOWA „DWUJĘZYCZNA PRZYSTAŃ”",
+"typ": "sp",
+"pub": false,
+"organ": "fundacja",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Nowa Huta",
+"m": "Kraków",
+"ul": "ul. Leśna",
+"nr": "12",
+"kod": "61-893",
+"tel": [
+{
+"tel": "+48224514351",
+"pokaz": "22 221 51 83"
+}
+],
+"email": "sekretariat@sp58.przyklad.pl",
+"www": {
+"url": "https://sp58.przyklad.pl",
+"pokaz": "sp58.przyklad.pl"
+},
+"lat": 50.064543,
+"lon": 20.033991,
+"zal": "2011",
+"uczniowie": 279
+},
+{
+"rspo": 990059,
+"nazwa": "Społeczna Szkoła Podstawowa nr 8 STO",
+"rejestr": "SPOŁECZNA SZKOŁA PODSTAWOWA NR 8 STO",
+"typ": "sp",
+"pub": false,
+"organ": "fundacja",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Podgórze",
+"m": "Kraków",
+"ul": "ul. Akacjowa",
+"nr": "74",
+"kod": "99-425",
+"tel": [
+{
+"tel": "+48224282431",
+"pokaz": "22 407 37 35"
+}
+],
+"email": "sekretariat@sp59.przyklad.pl",
+"www": {
+"url": "https://sp59.przyklad.pl",
+"pokaz": "sp59.przyklad.pl"
+},
+"lat": 50.03275,
+"lon": 19.955694,
+"zal": "1905",
+"uczniowie": 318
+},
+{
+"rspo": 990060,
+"nazwa": "Szkoła Podstawowa nr 64 im. Bohaterów Westerplatte",
+"rejestr": "SZKOŁA PODSTAWOWA NR 64 IM. BOHATERÓW WESTERPLATTE",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Podgórze",
+"m": "Kraków",
+"ul": "ul. Spacerowa",
+"nr": "116",
+"kod": "79-347",
+"tel": [
+{
+"tel": "+48228359027",
+"pokaz": "22 928 19 16"
+}
+],
+"email": "sekretariat@sp60.przyklad.pl",
+"www": {
+"url": "https://sp60.przyklad.pl",
+"pokaz": "sp60.przyklad.pl"
+},
+"lat": 50.03482,
+"lon": 19.963494,
+"zal": "2017",
+"uczniowie": 602
+},
+{
+"rspo": 990061,
+"nazwa": "Specjalna Szkoła Podstawowa nr 72",
+"rejestr": "SPECJALNA SZKOŁA PODSTAWOWA NR 72",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": true,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Podgórze",
+"m": "Kraków",
+"ul": "ul. Długa",
+"nr": "120",
+"kod": "29-049",
+"tel": [
+{
+"tel": "+48222265490",
+"pokaz": "22 631 85 76"
+}
+],
+"email": "sekretariat@sp61.przyklad.pl",
+"www": {
+"url": "https://sp61.przyklad.pl",
+"pokaz": "sp61.przyklad.pl"
+},
+"lat": 50.032791,
+"lon": 19.975141,
+"zal": "1964",
+"uczniowie": 102
+},
+{
+"rspo": 990062,
+"nazwa": "Szkoła Podstawowa nr 78 im. Polskich Olimpijczyków",
+"rejestr": "SZKOŁA PODSTAWOWA NR 78 IM. POLSKICH OLIMPIJCZYKÓW",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Podgórze",
+"m": "Kraków",
+"ul": "ul. Polna",
+"nr": "70",
+"kod": "11-475",
+"tel": [
+{
+"tel": "+48220361387",
+"pokaz": "22 316 11 93"
+}
+],
+"email": "sekretariat@sp62.przyklad.pl",
+"www": {
+"url": "https://sp62.przyklad.pl",
+"pokaz": "sp62.przyklad.pl"
+},
+"lat": 50.033282,
+"lon": 19.972958,
+"zal": "2011",
+"uczniowie": 466
+},
+{
+"rspo": 990063,
+"nazwa": "Szkoła Podstawowa nr 82 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 82 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Podgórze",
+"m": "Kraków",
+"ul": "ul. Cicha",
+"nr": "95",
+"kod": "60-196",
+"tel": [
+{
+"tel": "+48220809086",
+"pokaz": "22 260 67 69"
+}
+],
+"email": "sekretariat@sp63.przyklad.pl",
+"www": {
+"url": "https://sp63.przyklad.pl",
+"pokaz": "sp63.przyklad.pl"
+},
+"lat": 50.018671,
+"lon": 19.963009,
+"zal": "1958",
+"uczniowie": 520
+},
+{
+"rspo": 990064,
+"nazwa": "Niepubliczna Szkoła Podstawowa „Odkrywcy”",
+"rejestr": "NIEPUBLICZNA SZKOŁA PODSTAWOWA „ODKRYWCY”",
+"typ": "sp",
+"pub": false,
+"organ": "spółka",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Podgórze",
+"m": "Kraków",
+"ul": "ul. Cicha",
+"nr": "104",
+"kod": "19-981",
+"tel": [
+{
+"tel": "+48226058188",
+"pokaz": "22 858 54 79"
+}
+],
+"email": "sekretariat@sp64.przyklad.pl",
+"www": {
+"url": "https://sp64.przyklad.pl",
+"pokaz": "sp64.przyklad.pl"
+},
+"lat": 50.022459,
+"lon": 19.978898,
+"zal": "1985",
+"uczniowie": 171
+},
+{
+"rspo": 990065,
+"nazwa": "Szkoła Podstawowa nr 95 im. Jana Brzechwy",
+"rejestr": "SZKOŁA PODSTAWOWA NR 95 IM. JANA BRZECHWY",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Podgórze",
+"m": "Kraków",
+"ul": "ul. Ogrodowa",
+"nr": "65",
+"kod": "74-681",
+"tel": [
+{
+"tel": "+48221776034",
+"pokaz": "22 228 34 59"
+}
+],
+"email": "sekretariat@sp65.przyklad.pl",
+"www": {
+"url": "https://sp65.przyklad.pl",
+"pokaz": "sp65.przyklad.pl"
+},
+"lat": 50.018931,
+"lon": 19.948345,
+"zal": "2004",
+"uczniowie": 635
+},
+{
+"rspo": 990066,
+"nazwa": "Szkoła Podstawowa nr 102 im. Mikołaja Kopernika",
+"rejestr": "SZKOŁA PODSTAWOWA NR 102 IM. MIKOŁAJA KOPERNIKA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Śródmieście",
+"m": "Kraków",
+"ul": "ul. Parkowa",
+"nr": "72",
+"kod": "11-123",
+"tel": [
+{
+"tel": "+48228331782",
+"pokaz": "22 153 50 49"
+}
+],
+"email": "sekretariat@sp66.przyklad.pl",
+"www": {
+"url": "https://sp66.przyklad.pl",
+"pokaz": "sp66.przyklad.pl"
+},
+"lat": 50.06608,
+"lon": 19.945717,
+"zal": "1964",
+"uczniowie": 249
+},
+{
+"rspo": 990067,
+"nazwa": "Szkoła Podstawowa nr 110 im. Polskich Olimpijczyków",
+"rejestr": "SZKOŁA PODSTAWOWA NR 110 IM. POLSKICH OLIMPIJCZYKÓW",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Śródmieście",
+"m": "Kraków",
+"ul": "ul. Wiosenna",
+"nr": "57",
+"kod": "39-770",
+"tel": [
+{
+"tel": "+48227260012",
+"pokaz": "22 160 94 32"
+}
+],
+"email": "sekretariat@sp67.przyklad.pl",
+"www": {
+"url": "https://sp67.przyklad.pl",
+"pokaz": "sp67.przyklad.pl"
+},
+"lat": 50.063777,
+"lon": 19.953051,
+"zal": "2017",
+"uczniowie": 629
+},
+{
+"rspo": 990068,
+"nazwa": "Szkoła Podstawowa nr 115 im. Marii Konopnickiej",
+"rejestr": "SZKOŁA PODSTAWOWA NR 115 IM. MARII KONOPNICKIEJ",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Śródmieście",
+"m": "Kraków",
+"ul": "ul. Sportowa",
+"nr": "118",
+"kod": "59-296",
+"tel": [
+{
+"tel": "+48229622459",
+"pokaz": "22 110 15 42"
+}
+],
+"email": "sekretariat@sp68.przyklad.pl",
+"www": {
+"url": "https://sp68.przyklad.pl",
+"pokaz": "sp68.przyklad.pl"
+},
+"lat": 50.058695,
+"lon": 19.938046,
+"zal": "1999",
+"uczniowie": 804
+},
+{
+"rspo": 990069,
+"nazwa": "Szkoła Podstawowa nr 117 im. Adama Mickiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 117 IM. ADAMA MICKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Śródmieście",
+"m": "Kraków",
+"ul": "ul. Wiosenna",
+"nr": "45",
+"kod": "14-708",
+"tel": [
+{
+"tel": "+48229047087",
+"pokaz": "22 518 21 40"
+}
+],
+"email": "sekretariat@sp69.przyklad.pl",
+"www": {
+"url": "https://sp69.przyklad.pl",
+"pokaz": "sp69.przyklad.pl"
+},
+"lat": 50.072376,
+"lon": 19.941929,
+"zal": "2004",
+"uczniowie": 713
+},
+{
+"rspo": 990070,
+"nazwa": "Szkoła Podstawowa nr 126 im. Juliana Tuwima",
+"rejestr": "SZKOŁA PODSTAWOWA NR 126 IM. JULIANA TUWIMA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1261011",
+"dz": "Śródmieście",
+"m": "Kraków",
+"ul": "ul. Kwiatowa",
+"nr": "96",
+"kod": "80-824",
+"tel": [
+{
+"tel": "+48224522250",
+"pokaz": "22 743 42 39"
+}
+],
+"email": "sekretariat@sp70.przyklad.pl",
+"www": {
+"url": "https://sp70.przyklad.pl",
+"pokaz": "sp70.przyklad.pl"
+},
+"lat": 50.065584,
+"lon": 19.953564,
+"zal": "2017",
+"uczniowie": 795
+},
+{
+"rspo": 990071,
+"nazwa": "Szkoła Podstawowa nr 2 im. Jana Brzechwy",
+"rejestr": "SZKOŁA PODSTAWOWA NR 2 IM. JANA BRZECHWY",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418043",
+"dz": "",
+"m": "Piaseczno",
+"ul": "ul. Polna",
+"nr": "66",
+"kod": "57-375",
+"tel": [
+{
+"tel": "+48223005029",
+"pokaz": "22 602 90 68"
+}
+],
+"email": "sekretariat@sp71.przyklad.pl",
+"www": {
+"url": "https://sp71.przyklad.pl",
+"pokaz": "sp71.przyklad.pl"
+},
+"lat": 52.091281,
+"lon": 21.030137,
+"zal": "1972",
+"uczniowie": 401
+},
+{
+"rspo": 990072,
+"nazwa": "Szkoła Podstawowa nr 10 im. Tadeusza Kościuszki",
+"rejestr": "SZKOŁA PODSTAWOWA NR 10 IM. TADEUSZA KOŚCIUSZKI",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418043",
+"dz": "",
+"m": "Piaseczno",
+"ul": "ul. Zielona",
+"nr": "119",
+"kod": "22-037",
+"tel": [
+{
+"tel": "+48224533161",
+"pokaz": "22 641 80 22"
+}
+],
+"email": "sekretariat@sp72.przyklad.pl",
+"www": {
+"url": "https://sp72.przyklad.pl",
+"pokaz": "sp72.przyklad.pl"
+},
+"lat": 52.071323,
+"lon": 21.031587,
+"zal": "2004",
+"uczniowie": 266
+},
+{
+"rspo": 990073,
+"nazwa": "Szkoła Podstawowa nr 14 im. Jana Pawła II",
+"rejestr": "SZKOŁA PODSTAWOWA NR 14 IM. JANA PAWŁA II",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1418043",
+"dz": "",
+"m": "Piaseczno",
+"ul": "ul. Lipowa",
+"nr": "53",
+"kod": "46-456",
+"tel": [
+{
+"tel": "+48226126524",
+"pokaz": "22 687 21 35"
+}
+],
+"email": "sekretariat@sp73.przyklad.pl",
+"www": {
+"url": "https://sp73.przyklad.pl",
+"pokaz": "sp73.przyklad.pl"
+},
+"lat": 52.084312,
+"lon": 21.013687,
+"zal": "1999",
+"uczniowie": 479
+},
+{
+"rspo": 990074,
+"nazwa": "Szkoła Podstawowa nr 23 im. Adama Mickiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 23 IM. ADAMA MICKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1418043",
+"dz": "",
+"m": "Piaseczno",
+"ul": "ul. Łąkowa",
+"nr": "37",
+"kod": "38-163",
+"tel": [
+{
+"tel": "+48221431357",
+"pokaz": "22 847 70 29"
+}
+],
+"email": "sekretariat@sp74.przyklad.pl",
+"www": {
+"url": "https://sp74.przyklad.pl",
+"pokaz": "sp74.przyklad.pl"
+},
+"lat": 52.0911,
+"lon": 21.053722,
+"zal": "1964",
+"uczniowie": 160
+},
+{
+"rspo": 990075,
+"nazwa": "Szkoła Podstawowa nr 25 im. Marii Skłodowskiej-Curie",
+"rejestr": "SZKOŁA PODSTAWOWA NR 25 IM. MARII SKŁODOWSKIEJ-CURIE",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418043",
+"dz": "",
+"m": "Piaseczno",
+"ul": "ul. Krótka",
+"nr": "34",
+"kod": "04-109",
+"tel": [
+{
+"tel": "+48225672161",
+"pokaz": "22 174 33 96"
+}
+],
+"email": "sekretariat@sp75.przyklad.pl",
+"www": {
+"url": "https://sp75.przyklad.pl",
+"pokaz": "sp75.przyklad.pl"
+},
+"lat": 52.072153,
+"lon": 21.025239,
+"zal": "1937",
+"uczniowie": 636
+},
+{
+"rspo": 990076,
+"nazwa": "Szkoła Podstawowa nr 30 im. Juliana Tuwima",
+"rejestr": "SZKOŁA PODSTAWOWA NR 30 IM. JULIANA TUWIMA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418043",
+"dz": "",
+"m": "Piaseczno",
+"ul": "ul. Słoneczna",
+"nr": "63",
+"kod": "03-069",
+"tel": [
+{
+"tel": "+48224784992",
+"pokaz": "22 134 47 13"
+}
+],
+"email": "sekretariat@sp76.przyklad.pl",
+"www": {
+"url": "https://sp76.przyklad.pl",
+"pokaz": "sp76.przyklad.pl"
+},
+"lat": 52.099594,
+"lon": 21.036907,
+"zal": "2017",
+"uczniowie": 550
+},
+{
+"rspo": 990077,
+"nazwa": "Szkoła Podstawowa nr 31 im. Juliana Tuwima",
+"rejestr": "SZKOŁA PODSTAWOWA NR 31 IM. JULIANA TUWIMA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418043",
+"dz": "",
+"m": "Piaseczno",
+"ul": "ul. Słoneczna",
+"nr": "39",
+"kod": "74-485",
+"tel": [
+{
+"tel": "+48227053365",
+"pokaz": "22 487 28 97"
+}
+],
+"email": "sekretariat@sp77.przyklad.pl",
+"www": {
+"url": "https://sp77.przyklad.pl",
+"pokaz": "sp77.przyklad.pl"
+},
+"lat": 52.080316,
+"lon": 21.024285,
+"zal": "1964",
+"uczniowie": 228
+},
+{
+"rspo": 990078,
+"nazwa": "Szkoła Podstawowa nr 39 im. Ireny Sendlerowej",
+"rejestr": "SZKOŁA PODSTAWOWA NR 39 IM. IRENY SENDLEROWEJ",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418043",
+"dz": "",
+"m": "Piaseczno",
+"ul": "ul. Sportowa",
+"nr": "37",
+"kod": "72-894",
+"tel": [
+{
+"tel": "+48220452931",
+"pokaz": "22 904 34 21"
+}
+],
+"email": "sekretariat@sp78.przyklad.pl",
+"www": {
+"url": "https://sp78.przyklad.pl",
+"pokaz": "sp78.przyklad.pl"
+},
+"lat": 52.079817,
+"lon": 21.029613,
+"zal": "1972",
+"uczniowie": 433
+},
+{
+"rspo": 990079,
+"nazwa": "Szkoła Podstawowa nr 44 im. Bohaterów Westerplatte",
+"rejestr": "SZKOŁA PODSTAWOWA NR 44 IM. BOHATERÓW WESTERPLATTE",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418043",
+"dz": "",
+"m": "Piaseczno",
+"ul": "ul. Zielona",
+"nr": "47",
+"kod": "80-101",
+"tel": [
+{
+"tel": "+48227946432",
+"pokaz": "22 213 15 73"
+}
+],
+"email": "sekretariat@sp79.przyklad.pl",
+"www": {
+"url": "https://sp79.przyklad.pl",
+"pokaz": "sp79.przyklad.pl"
+},
+"lat": 52.091603,
+"lon": 21.010075,
+"zal": "1985",
+"uczniowie": 528
+},
+{
+"rspo": 990080,
+"nazwa": "Szkoła Podstawowa nr 52 im. Mikołaja Kopernika",
+"rejestr": "SZKOŁA PODSTAWOWA NR 52 IM. MIKOŁAJA KOPERNIKA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1418043",
+"dz": "",
+"m": "Piaseczno",
+"ul": "ul. Jasna",
+"nr": "95",
+"kod": "27-525",
+"tel": [
+{
+"tel": "+48221596410",
+"pokaz": "22 292 44 14"
+}
+],
+"email": "sekretariat@sp80.przyklad.pl",
+"www": {
+"url": "https://sp80.przyklad.pl",
+"pokaz": "sp80.przyklad.pl"
+},
+"lat": 52.078319,
+"lon": 21.05705,
+"zal": "1905",
+"uczniowie": 323
+},
+{
+"rspo": 990081,
+"nazwa": "Szkoła Podstawowa nr 8 im. Mikołaja Kopernika",
+"rejestr": "SZKOŁA PODSTAWOWA NR 8 IM. MIKOŁAJA KOPERNIKA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418032",
+"dz": "",
+"m": "Lesznowola",
+"ul": "ul. Słoneczna",
+"nr": "49",
+"kod": "43-006",
+"tel": [
+{
+"tel": "+48225265170",
+"pokaz": "22 328 40 93"
+}
+],
+"email": "sekretariat@sp81.przyklad.pl",
+"www": {
+"url": "https://sp81.przyklad.pl",
+"pokaz": "sp81.przyklad.pl"
+},
+"lat": 52.06989,
+"lon": 20.926142,
+"zal": "2017",
+"uczniowie": 399
+},
+{
+"rspo": 990082,
+"nazwa": "Szkoła Podstawowa nr 9 im. Mikołaja Kopernika",
+"rejestr": "SZKOŁA PODSTAWOWA NR 9 IM. MIKOŁAJA KOPERNIKA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418032",
+"dz": "",
+"m": "Mysiadło",
+"ul": "ul. Lipowa",
+"nr": "21",
+"kod": "27-503",
+"tel": [
+{
+"tel": "+48222961317",
+"pokaz": "22 649 50 91"
+}
+],
+"email": "sekretariat@sp82.przyklad.pl",
+"www": {
+"url": "https://sp82.przyklad.pl",
+"pokaz": "sp82.przyklad.pl"
+},
+"lat": 52.068634,
+"lon": 20.952165,
+"zal": "1985",
+"uczniowie": 264
+},
+{
+"rspo": 990083,
+"nazwa": "Szkoła Podstawowa nr 13 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 13 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1418032",
+"dz": "",
+"m": "Magdalenka",
+"ul": "ul. Słoneczna",
+"nr": "44",
+"kod": "12-677",
+"tel": [
+{
+"tel": "+48221790277",
+"pokaz": "22 977 54 28"
+}
+],
+"email": "sekretariat@sp83.przyklad.pl",
+"www": {
+"url": "https://sp83.przyklad.pl",
+"pokaz": "sp83.przyklad.pl"
+},
+"lat": 52.066822,
+"lon": 20.928447,
+"zal": "1958",
+"uczniowie": 619
+},
+{
+"rspo": 990084,
+"nazwa": "Szkoła Podstawowa nr 19 im. Orła Białego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 19 IM. ORŁA BIAŁEGO",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418032",
+"dz": "",
+"m": "Łazy",
+"ul": "ul. Brzozowa",
+"nr": "71",
+"kod": "75-331",
+"tel": [
+{
+"tel": "+48228642238",
+"pokaz": "22 497 22 62"
+}
+],
+"email": "sekretariat@sp84.przyklad.pl",
+"www": {
+"url": "https://sp84.przyklad.pl",
+"pokaz": "sp84.przyklad.pl"
+},
+"lat": 52.072217,
+"lon": 20.923937,
+"zal": "1972",
+"uczniowie": 457
+},
+{
+"rspo": 990085,
+"nazwa": "Szkoła Podstawowa nr 27 im. Adama Mickiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 27 IM. ADAMA MICKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418032",
+"dz": "",
+"m": "Nowa Iwiczna",
+"ul": "ul. Ogrodowa",
+"nr": "46",
+"kod": "72-440",
+"tel": [
+{
+"tel": "+48224852681",
+"pokaz": "22 793 74 80"
+}
+],
+"email": "sekretariat@sp85.przyklad.pl",
+"www": {
+"url": "https://sp85.przyklad.pl",
+"pokaz": "sp85.przyklad.pl"
+},
+"lat": 52.06859,
+"lon": 20.926654,
+"zal": "1999",
+"uczniowie": 236
+},
+{
+"rspo": 990086,
+"nazwa": "Szkoła Podstawowa nr 28 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 28 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418032",
+"dz": "",
+"m": "Wólka Kosowska",
+"ul": "ul. Szkolna",
+"nr": "42",
+"kod": "62-773",
+"tel": [
+{
+"tel": "+48224448607",
+"pokaz": "22 180 84 59"
+}
+],
+"email": "sekretariat@sp86.przyklad.pl",
+"www": {
+"url": "https://sp86.przyklad.pl",
+"pokaz": "sp86.przyklad.pl"
+},
+"lat": 52.085404,
+"lon": 20.941591,
+"zal": "2004",
+"uczniowie": 543
+},
+{
+"rspo": 990087,
+"nazwa": "Szkoła Podstawowa nr 6 im. Kornela Makuszyńskiego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 6 IM. KORNELA MAKUSZYŃSKIEGO",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1418023",
+"dz": "",
+"m": "Konstancin-Jeziorna",
+"ul": "ul. Akacjowa",
+"nr": "6",
+"kod": "34-430",
+"tel": [
+{
+"tel": "+48228790112",
+"pokaz": "22 422 23 97"
+}
+],
+"email": "sekretariat@sp87.przyklad.pl",
+"www": {
+"url": "https://sp87.przyklad.pl",
+"pokaz": "sp87.przyklad.pl"
+},
+"lat": 52.099435,
+"lon": 21.132497,
+"zal": "1905",
+"uczniowie": 424
+},
+{
+"rspo": 990088,
+"nazwa": "Szkoła Podstawowa nr 7 im. Ireny Sendlerowej",
+"rejestr": "SZKOŁA PODSTAWOWA NR 7 IM. IRENY SENDLEROWEJ",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418023",
+"dz": "",
+"m": "Konstancin-Jeziorna",
+"ul": "ul. Łąkowa",
+"nr": "44",
+"kod": "11-041",
+"tel": [
+{
+"tel": "+48220546598",
+"pokaz": "22 926 61 52"
+}
+],
+"email": "sekretariat@sp88.przyklad.pl",
+"www": {
+"url": "https://sp88.przyklad.pl",
+"pokaz": "sp88.przyklad.pl"
+},
+"lat": 52.088692,
+"lon": 21.110023,
+"zal": "1924",
+"uczniowie": 322
+},
+{
+"rspo": 990089,
+"nazwa": "Niepubliczna Szkoła Podstawowa „Odkrywcy”",
+"rejestr": "NIEPUBLICZNA SZKOŁA PODSTAWOWA „ODKRYWCY”",
+"typ": "sp",
+"pub": false,
+"organ": "stowarzyszenie",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418023",
+"dz": "",
+"m": "Słomczyn",
+"ul": "ul. Wiosenna",
+"nr": "24",
+"kod": "34-780",
+"tel": [
+{
+"tel": "+48221574389",
+"pokaz": "22 132 37 33"
+}
+],
+"email": "sekretariat@sp89.przyklad.pl",
+"www": {
+"url": "https://sp89.przyklad.pl",
+"pokaz": "sp89.przyklad.pl"
+},
+"lat": 52.099267,
+"lon": 21.09006,
+"zal": "2004",
+"uczniowie": 178
+},
+{
+"rspo": 990090,
+"nazwa": "Szkoła Podstawowa nr 21",
+"rejestr": "SZKOŁA PODSTAWOWA NR 21",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1418023",
+"dz": "",
+"m": "Czarnów",
+"ul": "ul. Spacerowa",
+"nr": "93",
+"kod": "61-037",
+"tel": [
+{
+"tel": "+48225755408",
+"pokaz": "22 189 88 98"
+}
+],
+"email": "sekretariat@sp90.przyklad.pl",
+"www": {
+"url": "https://sp90.przyklad.pl",
+"pokaz": "sp90.przyklad.pl"
+},
+"lat": 52.101842,
+"lon": 21.120254,
+"zal": "2023-09-01",
+"uczniowie": 83
+},
+{
+"rspo": 990091,
+"nazwa": "Szkoła Podstawowa nr 22 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 22 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1418023",
+"dz": "",
+"m": "Konstancin-Jeziorna",
+"ul": "ul. Sportowa",
+"nr": "27",
+"kod": "09-511",
+"tel": [
+{
+"tel": "+48220905747",
+"pokaz": "22 982 23 83"
+}
+],
+"email": "sekretariat@sp91.przyklad.pl",
+"www": {
+"url": "https://sp91.przyklad.pl",
+"pokaz": "sp91.przyklad.pl"
+},
+"lat": 52.10456,
+"lon": 21.110173,
+"zal": "1958",
+"uczniowie": 516
+},
+{
+"rspo": 990092,
+"nazwa": "Szkoła Podstawowa nr 6 im. Juliana Tuwima",
+"rejestr": "SZKOŁA PODSTAWOWA NR 6 IM. JULIANA TUWIMA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Kwiatowa",
+"nr": "99",
+"kod": "61-600",
+"tel": [
+{
+"tel": "+48222627011",
+"pokaz": "22 602 70 98"
+}
+],
+"email": "sekretariat@sp92.przyklad.pl",
+"www": {
+"url": "https://sp92.przyklad.pl",
+"pokaz": "sp92.przyklad.pl"
+},
+"lat": 54.195316,
+"lon": 16.177023,
+"zal": "1924",
+"uczniowie": 512
+},
+{
+"rspo": 990093,
+"nazwa": "Szkoła Podstawowa nr 12 im. Orła Białego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 12 IM. ORŁA BIAŁEGO",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Kwiatowa",
+"nr": "101",
+"kod": "93-661",
+"tel": [
+{
+"tel": "+48222324565",
+"pokaz": "22 103 50 43"
+}
+],
+"email": "sekretariat@sp93.przyklad.pl",
+"www": {
+"url": "https://sp93.przyklad.pl",
+"pokaz": "sp93.przyklad.pl"
+},
+"lat": 54.189637,
+"lon": 16.171859,
+"zal": "2017",
+"uczniowie": 452
+},
+{
+"rspo": 990094,
+"nazwa": "Szkoła Podstawowa nr 16 im. Mikołaja Kopernika",
+"rejestr": "SZKOŁA PODSTAWOWA NR 16 IM. MIKOŁAJA KOPERNIKA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Leśna",
+"nr": "95",
+"kod": "20-527",
+"tel": [
+{
+"tel": "+48223774850",
+"pokaz": "22 954 20 32"
+}
+],
+"email": "sekretariat@sp94.przyklad.pl",
+"www": {
+"url": "https://sp94.przyklad.pl",
+"pokaz": "sp94.przyklad.pl"
+},
+"lat": 54.176413,
+"lon": 16.167439,
+"zal": "1937",
+"uczniowie": 395
+},
+{
+"rspo": 990095,
+"nazwa": "Szkoła Podstawowa nr 21 im. Tadeusza Kościuszki",
+"rejestr": "SZKOŁA PODSTAWOWA NR 21 IM. TADEUSZA KOŚCIUSZKI",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Sportowa",
+"nr": "66",
+"kod": "39-101",
+"tel": [
+{
+"tel": "+48226441320",
+"pokaz": "22 555 64 57"
+}
+],
+"email": "sekretariat@sp95.przyklad.pl",
+"www": {
+"url": "https://sp95.przyklad.pl",
+"pokaz": "sp95.przyklad.pl"
+},
+"lat": 54.187829,
+"lon": 16.168275,
+"zal": "2011",
+"uczniowie": 642
+},
+{
+"rspo": 990096,
+"nazwa": "Społeczna Szkoła Podstawowa nr 2 STO",
+"rejestr": "SPOŁECZNA SZKOŁA PODSTAWOWA NR 2 STO",
+"typ": "sp",
+"pub": false,
+"organ": "stowarzyszenie",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Brzozowa",
+"nr": "97",
+"kod": "43-053",
+"tel": [
+{
+"tel": "+48226021331",
+"pokaz": "22 165 23 43"
+}
+],
+"email": "sekretariat@sp96.przyklad.pl",
+"www": {
+"url": "https://sp96.przyklad.pl",
+"pokaz": "sp96.przyklad.pl"
+},
+"lat": 54.190041,
+"lon": 16.152575,
+"zal": "1999",
+"uczniowie": 221
+},
+{
+"rspo": 990097,
+"nazwa": "Szkoła Podstawowa nr 36 im. Tadeusza Kościuszki",
+"rejestr": "SZKOŁA PODSTAWOWA NR 36 IM. TADEUSZA KOŚCIUSZKI",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Spacerowa",
+"nr": "1",
+"kod": "12-210",
+"tel": [
+{
+"tel": "+48229141232",
+"pokaz": "22 755 54 17"
+}
+],
+"email": "sekretariat@sp97.przyklad.pl",
+"www": {
+"url": "https://sp97.przyklad.pl",
+"pokaz": "sp97.przyklad.pl"
+},
+"lat": 54.186569,
+"lon": 16.182409,
+"zal": "1905",
+"uczniowie": 698
+},
+{
+"rspo": 990098,
+"nazwa": "Szkoła Podstawowa nr 43 im. Janusza Korczaka",
+"rejestr": "SZKOŁA PODSTAWOWA NR 43 IM. JANUSZA KORCZAKA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Zielona",
+"nr": "119",
+"kod": "84-830",
+"tel": [
+{
+"tel": "+48229416557",
+"pokaz": "22 232 74 54"
+}
+],
+"email": "sekretariat@sp98.przyklad.pl",
+"www": {
+"url": "https://sp98.przyklad.pl",
+"pokaz": "sp98.przyklad.pl"
+},
+"lat": 54.188717,
+"lon": 16.177674,
+"zal": "1905",
+"uczniowie": 516
+},
+{
+"rspo": 990099,
+"nazwa": "Szkoła Podstawowa nr 47 im. Juliana Tuwima",
+"rejestr": "SZKOŁA PODSTAWOWA NR 47 IM. JULIANA TUWIMA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Leśna",
+"nr": "75",
+"kod": "37-737",
+"tel": [
+{
+"tel": "+48223030494",
+"pokaz": "22 975 25 73"
+}
+],
+"email": "sekretariat@sp99.przyklad.pl",
+"www": {
+"url": "https://sp99.przyklad.pl",
+"pokaz": "sp99.przyklad.pl"
+},
+"lat": 54.18988,
+"lon": 16.17902,
+"zal": "1958",
+"uczniowie": 715
+},
+{
+"rspo": 990100,
+"nazwa": "Szkoła Podstawowa nr 56 im. Juliana Tuwima",
+"rejestr": "SZKOŁA PODSTAWOWA NR 56 IM. JULIANA TUWIMA",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Wiosenna",
+"nr": "105",
+"kod": "94-204",
+"tel": [
+{
+"tel": "+48225492640",
+"pokaz": "22 634 78 61"
+}
+],
+"email": "sekretariat@sp100.przyklad.pl",
+"www": {
+"url": "https://sp100.przyklad.pl",
+"pokaz": "sp100.przyklad.pl"
+},
+"lat": 54.189297,
+"lon": 16.17367,
+"zal": "1958",
+"uczniowie": 397
+},
+{
+"rspo": 990101,
+"nazwa": "Szkoła Podstawowa nr 62",
+"rejestr": "SZKOŁA PODSTAWOWA NR 62",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Długa",
+"nr": "71",
+"kod": "31-153",
+"tel": [
+{
+"tel": "+48225948935",
+"pokaz": "22 400 83 24"
+}
+],
+"email": "sekretariat@sp101.przyklad.pl",
+"www": {
+"url": "https://sp101.przyklad.pl",
+"pokaz": "sp101.przyklad.pl"
+},
+"lat": 54.185064,
+"lon": 16.183453,
+"zal": "1905",
+"uczniowie": 365
+},
+{
+"rspo": 990102,
+"nazwa": "Niepubliczna Szkoła Podstawowa „Kompas”",
+"rejestr": "NIEPUBLICZNA SZKOŁA PODSTAWOWA „KOMPAS”",
+"typ": "sp",
+"pub": false,
+"organ": "organizacja wyznaniowa",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Zielona",
+"nr": "60",
+"kod": "17-637",
+"tel": [
+{
+"tel": "+48224256493",
+"pokaz": "22 295 56 43"
+}
+],
+"email": "sekretariat@sp102.przyklad.pl",
+"www": {
+"url": "https://sp102.przyklad.pl",
+"pokaz": "sp102.przyklad.pl"
+},
+"lat": 54.178834,
+"lon": 16.186345,
+"zal": "2017",
+"uczniowie": 294
+},
+{
+"rspo": 990103,
+"nazwa": "Szkoła Podstawowa nr 75 im. Jana Pawła II",
+"rejestr": "SZKOŁA PODSTAWOWA NR 75 IM. JANA PAWŁA II",
+"typ": "sp",
+"pub": true,
+"organ": "miasto na prawach powiatu",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3261011",
+"dz": "",
+"m": "Koszalin",
+"ul": "ul. Akacjowa",
+"nr": "22",
+"kod": "93-565",
+"tel": [
+{
+"tel": "+48229429873",
+"pokaz": "22 993 41 81"
+}
+],
+"email": "sekretariat@sp103.przyklad.pl",
+"www": {
+"url": "https://sp103.przyklad.pl",
+"pokaz": "sp103.przyklad.pl"
+},
+"lat": 54.189217,
+"lon": 16.184548,
+"zal": "1985",
+"uczniowie": 411
+},
+{
+"rspo": 990104,
+"nazwa": "Szkoła Podstawowa im. Marii Konopnickiej",
+"rejestr": "SZKOŁA PODSTAWOWA IM. MARII KONOPNICKIEJ",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3209073",
+"dz": "",
+"m": "Sianów",
+"ul": "ul. Długa",
+"nr": "110",
+"kod": "60-253",
+"tel": [
+{
+"tel": "+48229271001",
+"pokaz": "22 773 67 25"
+}
+],
+"email": "sekretariat@sp104.przyklad.pl",
+"www": {
+"url": "https://sp104.przyklad.pl",
+"pokaz": "sp104.przyklad.pl"
+},
+"lat": 54.228589,
+"lon": 16.319575,
+"zal": "1999",
+"uczniowie": 106
+},
+{
+"rspo": 990105,
+"nazwa": "Szkoła Podstawowa im. Jana Brzechwy",
+"rejestr": "SZKOŁA PODSTAWOWA IM. JANA BRZECHWY",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3209073",
+"dz": "",
+"m": "Dobrzyca",
+"ul": "ul. Jasna",
+"nr": "100",
+"kod": "10-198",
+"tel": [
+{
+"tel": "+48224170313",
+"pokaz": "22 528 28 47"
+}
+],
+"email": "sekretariat@sp105.przyklad.pl",
+"www": {
+"url": "https://sp105.przyklad.pl",
+"pokaz": "sp105.przyklad.pl"
+},
+"lat": 54.215206,
+"lon": 16.286871,
+"zal": "1905",
+"uczniowie": 57
+},
+{
+"rspo": 990106,
+"nazwa": "Niepubliczna Szkoła Podstawowa „Kompas”",
+"rejestr": "NIEPUBLICZNA SZKOŁA PODSTAWOWA „KOMPAS”",
+"typ": "sp",
+"pub": false,
+"organ": "fundacja",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3209073",
+"dz": "",
+"m": "Węgorzewo Koszalińskie",
+"ul": "ul. Leśna",
+"nr": "35",
+"kod": "64-220",
+"tel": [
+{
+"tel": "+48224078342",
+"pokaz": "22 415 22 54"
+}
+],
+"email": "sekretariat@sp106.przyklad.pl",
+"www": {
+"url": "https://sp106.przyklad.pl",
+"pokaz": "sp106.przyklad.pl"
+},
+"lat": 54.230397,
+"lon": 16.310534,
+"zal": "1924",
+"uczniowie": 160
+},
+{
+"rspo": 990107,
+"nazwa": "Szkoła Podstawowa im. Janusza Korczaka",
+"rejestr": "SZKOŁA PODSTAWOWA IM. JANUSZA KORCZAKA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "3209073",
+"dz": "",
+"m": "Osieki",
+"ul": "ul. Klonowa",
+"nr": "4",
+"kod": "81-323",
+"tel": [
+{
+"tel": "+48220171417",
+"pokaz": "22 518 52 95"
+}
+],
+"email": "sekretariat@sp107.przyklad.pl",
+"www": {
+"url": "https://sp107.przyklad.pl",
+"pokaz": "sp107.przyklad.pl"
+},
+"lat": 54.217752,
+"lon": 16.291626,
+"zal": "1964",
+"uczniowie": 115
+},
+{
+"rspo": 990108,
+"nazwa": "Szkoła Podstawowa im. Jana Pawła II",
+"rejestr": "SZKOŁA PODSTAWOWA IM. JANA PAWŁA II",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "0201032",
+"dz": "",
+"m": "Gromadka",
+"ul": "ul. Cicha",
+"nr": "81",
+"kod": "78-595",
+"tel": [
+{
+"tel": "+48225847026",
+"pokaz": "22 440 48 41"
+}
+],
+"email": "sekretariat@sp108.przyklad.pl",
+"www": {
+"url": "https://sp108.przyklad.pl",
+"pokaz": "sp108.przyklad.pl"
+},
+"lat": 51.378583,
+"lon": 15.82012,
+"zal": "2017",
+"uczniowie": 88
+},
+{
+"rspo": 990109,
+"nazwa": "Szkoła Podstawowa im. Orła Białego",
+"rejestr": "SZKOŁA PODSTAWOWA IM. ORŁA BIAŁEGO",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "0201032",
+"dz": "",
+"m": "Wierzbowa",
+"ul": "ul. Ogrodowa",
+"nr": "108",
+"kod": "94-429",
+"tel": [
+{
+"tel": "+48229518350",
+"pokaz": "22 637 49 70"
+}
+],
+"email": "sekretariat@sp109.przyklad.pl",
+"www": {
+"url": "https://sp109.przyklad.pl",
+"pokaz": "sp109.przyklad.pl"
+},
+"lat": 51.372288,
+"lon": 15.821555,
+"zal": "2011",
+"uczniowie": 96
+},
+{
+"rspo": 990110,
+"nazwa": "Szkoła Podstawowa im. Ireny Sendlerowej",
+"rejestr": "SZKOŁA PODSTAWOWA IM. IRENY SENDLEROWEJ",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "0201032",
+"dz": "",
+"m": "Osła",
+"ul": "ul. Jasna",
+"nr": "38",
+"kod": "58-718",
+"tel": [
+{
+"tel": "+48222256721",
+"pokaz": "22 632 66 76"
+}
+],
+"email": "sekretariat@sp110.przyklad.pl",
+"www": {
+"url": "https://sp110.przyklad.pl",
+"pokaz": "sp110.przyklad.pl"
+},
+"lat": 51.360741,
+"lon": 15.846585,
+"zal": "1985",
+"uczniowie": 82
+},
+{
+"rspo": 990111,
+"nazwa": "Szkoła Podstawowa nr 7 im. Marii Konopnickiej",
+"rejestr": "SZKOŁA PODSTAWOWA NR 7 IM. MARII KONOPNICKIEJ",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1219053",
+"dz": "",
+"m": "Wieliczka",
+"ul": "ul. Sportowa",
+"nr": "78",
+"kod": "94-621",
+"tel": [
+{
+"tel": "+48228119112",
+"pokaz": "22 576 86 85"
+}
+],
+"email": "sekretariat@sp111.przyklad.pl",
+"www": {
+"url": "https://sp111.przyklad.pl",
+"pokaz": "sp111.przyklad.pl"
+},
+"lat": 49.985925,
+"lon": 20.063693,
+"zal": "1958",
+"uczniowie": 206
+},
+{
+"rspo": 990112,
+"nazwa": "Szkoła Podstawowa nr 10 im. Henryka Sienkiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 10 IM. HENRYKA SIENKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1219053",
+"dz": "",
+"m": "Wieliczka",
+"ul": "ul. Ogrodowa",
+"nr": "100",
+"kod": "60-048",
+"tel": [
+{
+"tel": "+48228740740",
+"pokaz": "22 555 80 70"
+}
+],
+"email": "sekretariat@sp112.przyklad.pl",
+"www": {
+"url": "https://sp112.przyklad.pl",
+"pokaz": "sp112.przyklad.pl"
+},
+"lat": 49.987972,
+"lon": 20.064253,
+"zal": "1937",
+"uczniowie": 436
+},
+{
+"rspo": 990113,
+"nazwa": "Szkoła Podstawowa nr 19 im. Jana Brzechwy",
+"rejestr": "SZKOŁA PODSTAWOWA NR 19 IM. JANA BRZECHWY",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1219053",
+"dz": "",
+"m": "Wieliczka",
+"ul": "ul. Zielona",
+"nr": "4",
+"kod": "44-468",
+"tel": [
+{
+"tel": "+48226418003",
+"pokaz": "22 417 86 83"
+}
+],
+"email": "sekretariat@sp113.przyklad.pl",
+"www": {
+"url": "https://sp113.przyklad.pl",
+"pokaz": "sp113.przyklad.pl"
+},
+"lat": 50.001815,
+"lon": 20.072934,
+"zal": "1985",
+"uczniowie": 232
+},
+{
+"rspo": 990114,
+"nazwa": "Szkoła Podstawowa nr 27 im. Mikołaja Kopernika",
+"rejestr": "SZKOŁA PODSTAWOWA NR 27 IM. MIKOŁAJA KOPERNIKA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1219053",
+"dz": "",
+"m": "Wieliczka",
+"ul": "ul. Zielona",
+"nr": "17",
+"kod": "05-318",
+"tel": [
+{
+"tel": "+48227281776",
+"pokaz": "22 817 11 37"
+}
+],
+"email": "sekretariat@sp114.przyklad.pl",
+"www": {
+"url": "https://sp114.przyklad.pl",
+"pokaz": "sp114.przyklad.pl"
+},
+"lat": 49.981823,
+"lon": 20.050211,
+"zal": "1985",
+"uczniowie": 616
+},
+{
+"rspo": 990115,
+"nazwa": "Szkoła Podstawowa nr 30 im. Orła Białego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 30 IM. ORŁA BIAŁEGO",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1219053",
+"dz": "",
+"m": "Wieliczka",
+"ul": "ul. Leśna",
+"nr": "12",
+"kod": "63-686",
+"tel": [
+{
+"tel": "+48220435568",
+"pokaz": "22 341 75 26"
+}
+],
+"email": "sekretariat@sp115.przyklad.pl",
+"www": {
+"url": "https://sp115.przyklad.pl",
+"pokaz": "sp115.przyklad.pl"
+},
+"lat": 49.999915,
+"lon": 20.078235,
+"zal": "1905",
+"uczniowie": 570
+},
+{
+"rspo": 990116,
+"nazwa": "Szkoła Podstawowa nr 36 im. Tadeusza Kościuszki",
+"rejestr": "SZKOŁA PODSTAWOWA NR 36 IM. TADEUSZA KOŚCIUSZKI",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1219053",
+"dz": "",
+"m": "Wieliczka",
+"ul": "ul. Sportowa",
+"nr": "35",
+"kod": "07-485",
+"tel": [
+{
+"tel": "+48223742061",
+"pokaz": "22 548 63 63"
+}
+],
+"email": "sekretariat@sp116.przyklad.pl",
+"www": {
+"url": "https://sp116.przyklad.pl",
+"pokaz": "sp116.przyklad.pl"
+},
+"lat": 49.984818,
+"lon": 20.06282,
+"zal": "1985",
+"uczniowie": 460
+},
+{
+"rspo": 990117,
+"nazwa": "Szkoła Podstawowa nr 39 im. Jana Brzechwy",
+"rejestr": "SZKOŁA PODSTAWOWA NR 39 IM. JANA BRZECHWY",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1219053",
+"dz": "",
+"m": "Wieliczka",
+"ul": "ul. Krótka",
+"nr": "78",
+"kod": "44-134",
+"tel": [
+{
+"tel": "+48222907777",
+"pokaz": "22 230 81 75"
+}
+],
+"email": "sekretariat@sp117.przyklad.pl",
+"www": {
+"url": "https://sp117.przyklad.pl",
+"pokaz": "sp117.przyklad.pl"
+},
+"lat": 49.987613,
+"lon": 20.050336,
+"zal": "1958",
+"uczniowie": 242
+},
+{
+"rspo": 990118,
+"nazwa": "Szkoła Podstawowa nr 5 im. Janusza Korczaka",
+"rejestr": "SZKOŁA PODSTAWOWA NR 5 IM. JANUSZA KORCZAKA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1206172",
+"dz": "",
+"m": "Zielonki",
+"ul": "ul. Leśna",
+"nr": "31",
+"kod": "16-238",
+"tel": [
+{
+"tel": "+48221967074",
+"pokaz": "22 976 43 15"
+}
+],
+"email": "sekretariat@sp118.przyklad.pl",
+"www": {
+"url": "https://sp118.przyklad.pl",
+"pokaz": "sp118.przyklad.pl"
+},
+"lat": 50.116887,
+"lon": 19.920096,
+"zal": "2004",
+"uczniowie": 336
+},
+{
+"rspo": 990119,
+"nazwa": "Szkoła Podstawowa nr 13 im. Orła Białego",
+"rejestr": "SZKOŁA PODSTAWOWA NR 13 IM. ORŁA BIAŁEGO",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1206172",
+"dz": "",
+"m": "Bibice",
+"ul": "ul. Wiosenna",
+"nr": "97",
+"kod": "08-400",
+"tel": [
+{
+"tel": "+48224872879",
+"pokaz": "22 120 16 55"
+}
+],
+"email": "sekretariat@sp119.przyklad.pl",
+"www": {
+"url": "https://sp119.przyklad.pl",
+"pokaz": "sp119.przyklad.pl"
+},
+"lat": 50.121267,
+"lon": 19.936347,
+"zal": "1905",
+"uczniowie": 244
+},
+{
+"rspo": 990120,
+"nazwa": "Szkoła Podstawowa nr 17 im. Adama Mickiewicza",
+"rejestr": "SZKOŁA PODSTAWOWA NR 17 IM. ADAMA MICKIEWICZA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "zespol",
+"nadrz": "",
+"t7": "1206172",
+"dz": "",
+"m": "Węgrzce",
+"ul": "ul. Polna",
+"nr": "64",
+"kod": "15-839",
+"tel": [
+{
+"tel": "+48221664472",
+"pokaz": "22 539 65 13"
+}
+],
+"email": "sekretariat@sp120.przyklad.pl",
+"www": {
+"url": "https://sp120.przyklad.pl",
+"pokaz": "sp120.przyklad.pl"
+},
+"lat": 50.119879,
+"lon": 19.914902,
+"zal": "1958",
+"uczniowie": 371
+},
+{
+"rspo": 990121,
+"nazwa": "Szkoła Podstawowa nr 21 im. Juliana Tuwima",
+"rejestr": "SZKOŁA PODSTAWOWA NR 21 IM. JULIANA TUWIMA",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1206172",
+"dz": "",
+"m": "Garlica Murowana",
+"ul": "ul. Spacerowa",
+"nr": "57",
+"kod": "48-587",
+"tel": [
+{
+"tel": "+48225935035",
+"pokaz": "22 824 18 61"
+}
+],
+"email": "sekretariat@sp121.przyklad.pl",
+"www": {
+"url": "https://sp121.przyklad.pl",
+"pokaz": "sp121.przyklad.pl"
+},
+"lat": 50.1182,
+"lon": 19.9249,
+"zal": "2017",
+"uczniowie": 631
+},
+{
+"rspo": 990122,
+"nazwa": "Szkoła Podstawowa nr 29 im. Jana Brzechwy",
+"rejestr": "SZKOŁA PODSTAWOWA NR 29 IM. JANA BRZECHWY",
+"typ": "sp",
+"pub": true,
+"organ": "gmina",
+"spec": false,
+"dorosli": false,
+"zespol": "",
+"nadrz": "",
+"t7": "1206172",
+"dz": "",
+"m": "Trojanowice",
+"ul": "ul. Wiosenna",
+"nr": "85",
+"kod": "92-840",
+"tel": [
+{
+"tel": "+48224495414",
+"pokaz": "22 816 84 55"
+}
+],
+"email": "sekretariat@sp122.przyklad.pl",
+"www": {
+"url": "https://sp122.przyklad.pl",
+"pokaz": "sp122.przyklad.pl"
+},
+"lat": 50.1387,
+"lon": 19.918093,
+"zal": "1937",
+"uczniowie": 264
+}
+],
+"wyniki": {
+"990001": {
+"2024": {
+"pol": [
+104,
+58.4
+],
+"mat": [
+104,
+48.3
+],
+"ang": [
+104,
+68.2
+]
+},
+"2025": {
+"pol": [
+128,
+51.5
+],
+"mat": [
+128,
+35.1
+],
+"ang": [
+128,
+59.4
+]
+},
+"2026": {
+"pol": [
+106,
+54.1
+],
+"mat": [
+106,
+47.1
+],
+"ang": [
+106,
+68.7
+]
+}
+},
+"990002": {
+"2024": {
+"pol": [
+85,
+61.4
+],
+"mat": [
+85,
+43.3
+],
+"ang": [
+85,
+62.0
+]
+},
+"2025": {
+"pol": [
+82,
+53.8
+],
+"mat": [
+82,
+37.9
+],
+"ang": [
+82,
+65.1
+]
+},
+"2026": {
+"pol": [
+102,
+54.9
+],
+"mat": [
+102,
+39.2
+],
+"ang": [
+102,
+69.1
+]
+}
+},
+"990003": {
+"2024": {
+"pol": [
+96,
+62.5
+],
+"mat": [
+96,
+51.6
+],
+"ang": [
+94,
+75.6
+],
+"nie": [
+2,
+53.9
+]
+},
+"2025": {
+"pol": [
+98,
+70.0
+],
+"mat": [
+98,
+54.4
+],
+"ang": [
+96,
+74.8
+],
+"nie": [
+2,
+41.2
+]
+},
+"2026": {
+"pol": [
+100,
+68.9
+],
+"mat": [
+100,
+54.9
+],
+"ang": [
+98,
+81.1
+],
+"nie": [
+2,
+64.5
+]
+}
+},
+"990004": {
+"2024": {
+"pol": [
+5,
+55.6
+],
+"mat": [
+5,
+47.0
+],
+"ang": [
+5,
+77.9
+]
+},
+"2025": {
+"pol": [
+5,
+56.1
+],
+"mat": [
+5,
+46.2
+],
+"ang": [
+5,
+76.2
+]
+},
+"2026": {
+"pol": [
+5,
+67.7
+],
+"mat": [
+5,
+64.4
+],
+"ang": [
+5,
+82.6
+]
+}
+},
+"990005": {
+"2024": {
+"pol": [
+64,
+68.8
+],
+"mat": [
+64,
+57.9
+],
+"ang": [
+64,
+79.0
+]
+},
+"2025": {
+"pol": [
+59,
+65.9
+],
+"mat": [
+59,
+56.4
+],
+"ang": [
+59,
+82.7
+]
+},
+"2026": {
+"pol": [
+65,
+76.2
+],
+"mat": [
+65,
+69.3
+],
+"ang": [
+65,
+91.6
+]
+}
+},
+"990006": {
+"2024": {
+"pol": [
+56,
+70.8
+],
+"mat": [
+56,
+58.4
+],
+"ang": [
+56,
+73.7
+]
+},
+"2025": {
+"pol": [
+60,
+65.9
+],
+"mat": [
+60,
+53.5
+],
+"ang": [
+60,
+76.3
+]
+},
+"2026": {
+"pol": [
+53,
+64.0
+],
+"mat": [
+53,
+57.0
+],
+"ang": [
+53,
+73.7
+]
+}
+},
+"990007": {
+"2024": {
+"pol": [
+48,
+70.8
+],
+"mat": [
+48,
+53.4
+],
+"ang": [
+48,
+70.4
+]
+},
+"2025": {
+"pol": [
+39,
+58.7
+],
+"mat": [
+39,
+45.8
+],
+"ang": [
+39,
+75.4
+]
+},
+"2026": {
+"pol": [
+40,
+65.2
+],
+"mat": [
+40,
+55.5
+],
+"ang": [
+40,
+76.3
+]
+}
+},
+"990008": {
+"2024": {
+"pol": [
+123,
+58.7
+],
+"mat": [
+123,
+40.9
+],
+"ang": [
+123,
+63.0
+]
+},
+"2025": {
+"pol": [
+107,
+65.3
+],
+"mat": [
+107,
+47.8
+],
+"ang": [
+107,
+78.9
+]
+},
+"2026": {
+"pol": [
+105,
+66.9
+],
+"mat": [
+105,
+50.3
+],
+"ang": [
+105,
+77.2
+]
+}
+},
+"990009": {
+"2024": {
+"pol": [
+29,
+76.9
+],
+"mat": [
+29,
+64.1
+],
+"ang": [
+29,
+85.2
+]
+},
+"2025": {
+"pol": [
+27,
+70.1
+],
+"mat": [
+27,
+64.5
+],
+"ang": [
+27,
+81.2
+]
+},
+"2026": {
+"pol": [
+29,
+77.7
+],
+"mat": [
+29,
+72.2
+],
+"ang": [
+29,
+90.3
+]
+}
+},
+"990010": {
+"2024": {
+"pol": [
+79,
+56.8
+],
+"mat": [
+79,
+47.5
+],
+"ang": [
+77,
+62.2
+],
+"nie": [
+3,
+66.3
+]
+},
+"2025": {
+"pol": [
+76,
+58.5
+],
+"mat": [
+76,
+47.4
+],
+"ang": [
+74,
+71.0
+],
+"nie": [
+3,
+65.5
+]
+},
+"2026": {
+"pol": [
+77,
+66.9
+],
+"mat": [
+77,
+53.6
+],
+"ang": [
+75,
+79.1
+],
+"nie": [
+3,
+59.3
+]
+}
+},
+"990011": {
+"2024": {
+"pol": [
+38,
+52.8
+],
+"mat": [
+38,
+37.3
+],
+"ang": [
+38,
+55.2
+]
+},
+"2025": {
+"pol": [
+36,
+53.7
+],
+"mat": [
+36,
+41.3
+],
+"ang": [
+36,
+59.4
+]
+},
+"2026": {
+"pol": [
+36,
+64.7
+],
+"mat": [
+36,
+52.1
+],
+"ang": [
+36,
+73.5
+]
+}
+},
+"990012": {
+"2024": {
+"pol": [
+57,
+64.6
+],
+"mat": [
+57,
+50.2
+],
+"ang": [
+57,
+76.5
+]
+},
+"2025": {
+"pol": [
+60,
+62.7
+],
+"mat": [
+60,
+45.8
+],
+"ang": [
+60,
+70.1
+]
+},
+"2026": {
+"pol": [
+63,
+59.2
+],
+"mat": [
+63,
+50.1
+],
+"ang": [
+63,
+72.9
+]
+}
+},
+"990013": {
+"2024": {
+"pol": [
+99,
+62.9
+],
+"mat": [
+99,
+52.1
+],
+"ang": [
+99,
+72.1
+]
+},
+"2025": {
+"pol": [
+90,
+68.0
+],
+"mat": [
+90,
+60.7
+],
+"ang": [
+90,
+78.7
+]
+},
+"2026": {
+"pol": [
+95,
+71.4
+],
+"mat": [
+95,
+64.5
+],
+"ang": [
+95,
+84.9
+]
+}
+},
+"990014": {
+"2024": {
+"pol": [
+25,
+58.3
+],
+"mat": [
+25,
+47.3
+],
+"ang": [
+25,
+62.6
+]
+},
+"2025": {
+"pol": [
+31,
+61.1
+],
+"mat": [
+31,
+46.4
+],
+"ang": [
+31,
+67.1
+]
+},
+"2026": {
+"pol": [
+29,
+64.2
+],
+"mat": [
+29,
+55.0
+],
+"ang": [
+29,
+72.3
+]
+}
+},
+"990016": {
+"2024": {
+"pol": [
+21,
+82.0
+],
+"mat": [
+21,
+79.0
+],
+"ang": [
+21,
+90.7
+]
+},
+"2025": {
+"pol": [
+20,
+79.6
+],
+"mat": [
+20,
+73.7
+],
+"ang": [
+20,
+92.2
+]
+},
+"2026": {
+"pol": [
+24,
+76.8
+],
+"mat": [
+24,
+70.0
+],
+"ang": [
+24,
+89.9
+]
+}
+},
+"990017": {
+"2024": {
+"pol": [
+47,
+75.6
+],
+"mat": [
+47,
+58.6
+],
+"ang": [
+45,
+74.4
+],
+"nie": [
+4,
+67.9
+]
+},
+"2025": {
+"pol": [
+58,
+68.4
+],
+"mat": [
+58,
+60.7
+],
+"ang": [
+56,
+77.3
+],
+"nie": [
+4,
+58.4
+]
+},
+"2026": {
+"pol": [
+48,
+62.2
+],
+"mat": [
+48,
+56.6
+],
+"ang": [
+46,
+78.3
+],
+"nie": [
+4,
+66.2
+]
+}
+},
+"990018": {
+"2024": {
+"pol": [
+83,
+50.3
+],
+"mat": [
+83,
+36.8
+],
+"ang": [
+83,
+58.5
+]
+},
+"2025": {
+"pol": [
+86,
+55.5
+],
+"mat": [
+86,
+36.4
+],
+"ang": [
+86,
+64.9
+]
+},
+"2026": {
+"pol": [
+77,
+56.4
+],
+"mat": [
+77,
+37.9
+],
+"ang": [
+77,
+58.8
+]
+}
+},
+"990019": {
+"2024": {
+"pol": [
+73,
+69.4
+],
+"mat": [
+73,
+60.5
+],
+"ang": [
+73,
+81.8
+]
+},
+"2025": {
+"pol": [
+60,
+72.4
+],
+"mat": [
+60,
+59.4
+],
+"ang": [
+60,
+82.2
+]
+},
+"2026": {
+"pol": [
+59,
+71.4
+],
+"mat": [
+59,
+66.6
+],
+"ang": [
+59,
+89.3
+]
+}
+},
+"990020": {
+"2024": {
+"pol": [
+31,
+67.6
+],
+"mat": [
+31,
+47.0
+],
+"ang": [
+31,
+71.5
+]
+},
+"2025": {
+"pol": [
+30,
+64.9
+],
+"mat": [
+30,
+51.2
+],
+"ang": [
+30,
+77.0
+]
+},
+"2026": {
+"pol": [
+24,
+58.5
+],
+"mat": [
+24,
+51.5
+],
+"ang": [
+24,
+73.4
+]
+}
+},
+"990021": {
+"2024": {
+"pol": [
+66,
+64.6
+],
+"mat": [
+66,
+55.1
+],
+"ang": [
+66,
+73.9
+]
+},
+"2025": {
+"pol": [
+69,
+62.0
+],
+"mat": [
+69,
+53.6
+],
+"ang": [
+69,
+73.1
+]
+},
+"2026": {
+"pol": [
+67,
+69.1
+],
+"mat": [
+67,
+53.8
+],
+"ang": [
+67,
+74.7
+]
+}
+},
+"990022": {
+"2024": {
+"pol": [
+35,
+72.1
+],
+"mat": [
+35,
+61.3
+],
+"ang": [
+35,
+78.8
+]
+},
+"2025": {
+"pol": [
+31,
+70.8
+],
+"mat": [
+31,
+57.4
+],
+"ang": [
+31,
+76.7
+]
+},
+"2026": {
+"pol": [
+40,
+71.6
+],
+"mat": [
+40,
+63.8
+],
+"ang": [
+40,
+82.5
+]
+}
+},
+"990023": {
+"2024": {
+"pol": [
+18,
+68.7
+],
+"mat": [
+18,
+58.3
+],
+"ang": [
+18,
+82.5
+]
+},
+"2025": {
+"pol": [
+16,
+65.4
+],
+"mat": [
+16,
+56.7
+],
+"ang": [
+16,
+83.1
+]
+},
+"2026": {
+"pol": [
+18,
+65.6
+],
+"mat": [
+18,
+66.8
+],
+"ang": [
+18,
+86.5
+]
+}
+},
+"990024": {
+"2024": {
+"pol": [
+36,
+68.0
+],
+"mat": [
+36,
+58.6
+],
+"ang": [
+34,
+77.3
+],
+"nie": [
+2,
+63.1
+]
+},
+"2025": {
+"pol": [
+43,
+72.1
+],
+"mat": [
+43,
+58.9
+],
+"ang": [
+41,
+85.1
+],
+"nie": [
+2,
+71.9
+]
+},
+"2026": {
+"pol": [
+46,
+66.6
+],
+"mat": [
+46,
+62.4
+],
+"ang": [
+44,
+81.4
+],
+"nie": [
+2,
+62.0
+]
+}
+},
+"990025": {
+"2024": {
+"pol": [
+77,
+68.9
+],
+"mat": [
+77,
+54.0
+],
+"ang": [
+77,
+74.6
+]
+},
+"2025": {
+"pol": [
+80,
+73.3
+],
+"mat": [
+80,
+56.5
+],
+"ang": [
+80,
+81.3
+]
+},
+"2026": {
+"pol": [
+76,
+70.5
+],
+"mat": [
+76,
+56.3
+],
+"ang": [
+76,
+73.9
+]
+}
+},
+"990026": {
+"2024": {
+"pol": [
+59,
+65.4
+],
+"mat": [
+59,
+52.7
+],
+"ang": [
+59,
+74.1
+]
+},
+"2025": {
+"pol": [
+52,
+69.5
+],
+"mat": [
+52,
+56.0
+],
+"ang": [
+52,
+77.9
+]
+},
+"2026": {
+"pol": [
+50,
+60.1
+],
+"mat": [
+50,
+44.5
+],
+"ang": [
+50,
+75.0
+]
+}
+},
+"990027": {
+"2024": {
+"pol": [
+11,
+83.2
+],
+"mat": [
+11,
+82.7
+],
+"ang": [
+11,
+92.1
+]
+},
+"2025": {
+"pol": [
+10,
+77.9
+],
+"mat": [
+10,
+81.2
+],
+"ang": [
+10,
+97
+]
+},
+"2026": {
+"pol": [
+9,
+76.2
+],
+"mat": [
+9,
+78.3
+],
+"ang": [
+9,
+89.8
+]
+}
+},
+"990028": {
+"2024": {
+"pol": [
+43,
+75.5
+],
+"mat": [
+43,
+66.3
+],
+"ang": [
+43,
+85.4
+]
+},
+"2025": {
+"pol": [
+37,
+73.5
+],
+"mat": [
+37,
+63.2
+],
+"ang": [
+37,
+83.9
+]
+},
+"2026": {
+"pol": [
+44,
+73.4
+],
+"mat": [
+44,
+63.2
+],
+"ang": [
+44,
+87.0
+]
+}
+},
+"990029": {
+"2024": {
+"pol": [
+29,
+70.2
+],
+"mat": [
+29,
+51.8
+],
+"ang": [
+29,
+73.9
+]
+},
+"2025": {
+"pol": [
+26,
+66.7
+],
+"mat": [
+26,
+54.5
+],
+"ang": [
+26,
+76.7
+]
+},
+"2026": {
+"pol": [
+30,
+69.3
+],
+"mat": [
+30,
+55.0
+],
+"ang": [
+30,
+76.9
+]
+}
+},
+"990030": {
+"2024": {
+"pol": [
+106,
+72.9
+],
+"mat": [
+106,
+65.0
+],
+"ang": [
+106,
+85.5
+]
+},
+"2025": {
+"pol": [
+107,
+68.6
+],
+"mat": [
+107,
+61.3
+],
+"ang": [
+107,
+79.7
+]
+},
+"2026": {
+"pol": [
+92,
+71.2
+],
+"mat": [
+92,
+70.9
+],
+"ang": [
+92,
+84.4
+]
+}
+},
+"990031": {
+"2024": {
+"pol": [
+65,
+73.6
+],
+"mat": [
+65,
+66.9
+],
+"ang": [
+63,
+84.7
+],
+"nie": [
+3,
+64.4
+]
+},
+"2025": {
+"pol": [
+72,
+78.2
+],
+"mat": [
+72,
+58.4
+],
+"ang": [
+70,
+82.3
+],
+"nie": [
+3,
+60.1
+]
+},
+"2026": {
+"pol": [
+71,
+68.0
+],
+"mat": [
+71,
+60.6
+],
+"ang": [
+69,
+82.6
+],
+"nie": [
+3,
+58.5
+]
+}
+},
+"990032": {
+"2024": {
+"pol": [
+42,
+70.4
+],
+"mat": [
+42,
+54.5
+],
+"ang": [
+42,
+78.6
+]
+},
+"2025": {
+"pol": [
+50,
+66.0
+],
+"mat": [
+50,
+52.8
+],
+"ang": [
+50,
+73.4
+]
+},
+"2026": {
+"pol": [
+49,
+68.1
+],
+"mat": [
+49,
+61.8
+],
+"ang": [
+49,
+87.4
+]
+}
+},
+"990033": {
+"2024": {
+"pol": [
+60,
+64.4
+],
+"mat": [
+60,
+48.7
+],
+"ang": [
+60,
+71.3
+]
+},
+"2025": {
+"pol": [
+63,
+67.5
+],
+"mat": [
+63,
+50.8
+],
+"ang": [
+63,
+76.9
+]
+},
+"2026": {
+"pol": [
+52,
+65.8
+],
+"mat": [
+52,
+58.9
+],
+"ang": [
+52,
+76.5
+]
+}
+},
+"990034": {
+"2024": {
+"pol": [
+70,
+82.6
+],
+"mat": [
+70,
+66.7
+],
+"ang": [
+70,
+85.1
+]
+},
+"2025": {
+"pol": [
+72,
+74.4
+],
+"mat": [
+72,
+54.9
+],
+"ang": [
+72,
+74.5
+]
+},
+"2026": {
+"pol": [
+85,
+73.2
+],
+"mat": [
+85,
+65.4
+],
+"ang": [
+85,
+81.0
+]
+}
+},
+"990035": {
+"2024": {
+"pol": [
+30,
+66.7
+],
+"mat": [
+30,
+56.6
+],
+"ang": [
+30,
+72.5
+]
+},
+"2025": {
+"pol": [
+33,
+70.3
+],
+"mat": [
+33,
+55.1
+],
+"ang": [
+33,
+77.3
+]
+},
+"2026": {
+"pol": [
+30,
+63.5
+],
+"mat": [
+30,
+51.9
+],
+"ang": [
+30,
+78.4
+]
+}
+},
+"990036": {
+"2024": {
+"pol": [
+40,
+71.3
+],
+"mat": [
+40,
+53.9
+],
+"ang": [
+40,
+77.7
+]
+},
+"2025": {
+"pol": [
+42,
+71.7
+],
+"mat": [
+42,
+56.6
+],
+"ang": [
+42,
+82.3
+]
+},
+"2026": {
+"pol": [
+43,
+62.3
+],
+"mat": [
+43,
+58.0
+],
+"ang": [
+43,
+76.8
+]
+}
+},
+"990037": {
+"2024": {
+"pol": [
+65,
+68.0
+],
+"mat": [
+65,
+55.4
+],
+"ang": [
+65,
+79.1
+]
+},
+"2025": {
+"pol": [
+65,
+68.2
+],
+"mat": [
+65,
+54.4
+],
+"ang": [
+65,
+74.0
+]
+},
+"2026": {
+"pol": [
+58,
+71.9
+],
+"mat": [
+58,
+62.2
+],
+"ang": [
+58,
+80.5
+]
+}
+},
+"990038": {
+"2024": {
+"pol": [
+37,
+79.4
+],
+"mat": [
+37,
+66.7
+],
+"ang": [
+35,
+90.8
+],
+"nie": [
+4,
+55.2
+]
+},
+"2025": {
+"pol": [
+37,
+73.6
+],
+"mat": [
+37,
+64.1
+],
+"ang": [
+35,
+84.5
+],
+"nie": [
+4,
+50.0
+]
+},
+"2026": {
+"pol": [
+44,
+82.5
+],
+"mat": [
+44,
+77.4
+],
+"ang": [
+42,
+92.9
+],
+"nie": [
+4,
+72.6
+]
+}
+},
+"990039": {
+"2024": {
+"pol": [
+38,
+79.0
+],
+"mat": [
+38,
+67.9
+],
+"ang": [
+38,
+88.6
+]
+},
+"2025": {
+"pol": [
+35,
+74.5
+],
+"mat": [
+35,
+66.1
+],
+"ang": [
+35,
+92.2
+]
+},
+"2026": {
+"pol": [
+38,
+74.3
+],
+"mat": [
+38,
+70.3
+],
+"ang": [
+38,
+84.1
+]
+}
+},
+"990040": {
+"2024": {
+"pol": [
+41,
+69.8
+],
+"mat": [
+41,
+55.7
+],
+"ang": [
+41,
+77.6
+]
+},
+"2025": {
+"pol": [
+39,
+72.9
+],
+"mat": [
+39,
+56.9
+],
+"ang": [
+39,
+84.2
+]
+},
+"2026": {
+"pol": [
+35,
+76.0
+],
+"mat": [
+35,
+61.7
+],
+"ang": [
+35,
+86.0
+]
+}
+},
+"990041": {
+"2024": {
+"pol": [
+62,
+65.5
+],
+"mat": [
+62,
+57.2
+],
+"ang": [
+62,
+77.7
+]
+},
+"2025": {
+"pol": [
+74,
+69.6
+],
+"mat": [
+74,
+55.0
+],
+"ang": [
+74,
+81.3
+]
+},
+"2026": {
+"pol": [
+75,
+69.1
+],
+"mat": [
+75,
+62.2
+],
+"ang": [
+75,
+85.0
+]
+}
+},
+"990042": {
+"2024": {
+"pol": [
+80,
+66.0
+],
+"mat": [
+80,
+53.4
+],
+"ang": [
+80,
+72.0
+]
+},
+"2025": {
+"pol": [
+71,
+68.7
+],
+"mat": [
+71,
+59.5
+],
+"ang": [
+71,
+77.2
+]
+},
+"2026": {
+"pol": [
+79,
+72.2
+],
+"mat": [
+79,
+68.0
+],
+"ang": [
+79,
+87.8
+]
+}
+},
+"990043": {
+"2024": {
+"pol": [
+55,
+78.9
+],
+"mat": [
+55,
+69.5
+],
+"ang": [
+55,
+86.6
+]
+},
+"2025": {
+"pol": [
+49,
+82.5
+],
+"mat": [
+49,
+69.3
+],
+"ang": [
+49,
+97
+]
+},
+"2026": {
+"pol": [
+45,
+82.5
+],
+"mat": [
+45,
+75.3
+],
+"ang": [
+45,
+88.7
+]
+}
+},
+"990044": {
+"2026": {
+"pol": [
+29,
+81.4
+],
+"mat": [
+29,
+75.9
+],
+"ang": [
+29,
+94.7
+]
+}
+},
+"990045": {
+"2024": {
+"pol": [
+47,
+64.5
+],
+"mat": [
+47,
+55.6
+],
+"ang": [
+45,
+72.9
+],
+"nie": [
+2,
+50.2
+]
+},
+"2025": {
+"pol": [
+52,
+65.3
+],
+"mat": [
+52,
+53.1
+],
+"ang": [
+50,
+74.9
+],
+"nie": [
+2,
+56.0
+]
+},
+"2026": {
+"pol": [
+60,
+63.8
+],
+"mat": [
+60,
+62.7
+],
+"ang": [
+58,
+78.3
+],
+"nie": [
+2,
+66.0
+]
+}
+},
+"990046": {
+"2024": {
+"pol": [
+44,
+77.9
+],
+"mat": [
+44,
+70.2
+],
+"ang": [
+44,
+91.0
+]
+},
+"2025": {
+"pol": [
+53,
+77.8
+],
+"mat": [
+53,
+68.3
+],
+"ang": [
+53,
+89.5
+]
+},
+"2026": {
+"pol": [
+41,
+79.9
+],
+"mat": [
+41,
+72.6
+],
+"ang": [
+41,
+92.7
+]
+}
+},
+"990047": {
+"2024": {
+"pol": [
+20,
+72.9
+],
+"mat": [
+20,
+69.4
+],
+"ang": [
+20,
+88.1
+]
+},
+"2025": {
+"pol": [
+24,
+61.9
+],
+"mat": [
+24,
+55.6
+],
+"ang": [
+24,
+78.1
+]
+},
+"2026": {
+"pol": [
+22,
+74.1
+],
+"mat": [
+22,
+63.5
+],
+"ang": [
+22,
+83.2
+]
+}
+},
+"990048": {
+"2024": {
+"pol": [
+41,
+66.5
+],
+"mat": [
+41,
+54.7
+],
+"ang": [
+41,
+75.2
+]
+},
+"2025": {
+"pol": [
+35,
+68.6
+],
+"mat": [
+35,
+59.8
+],
+"ang": [
+35,
+75.7
+]
+},
+"2026": {
+"pol": [
+33,
+79.9
+],
+"mat": [
+33,
+66.1
+],
+"ang": [
+33,
+91.5
+]
+}
+},
+"990049": {
+"2024": {
+"pol": [
+45,
+74.1
+],
+"mat": [
+45,
+63.9
+],
+"ang": [
+45,
+82.5
+]
+},
+"2025": {
+"pol": [
+45,
+75.7
+],
+"mat": [
+45,
+69.8
+],
+"ang": [
+45,
+86.9
+]
+},
+"2026": {
+"pol": [
+42,
+67.5
+],
+"mat": [
+42,
+60.0
+],
+"ang": [
+42,
+79.9
+]
+}
+},
+"990050": {
+"2024": {
+"pol": [
+37,
+86.4
+],
+"mat": [
+37,
+78.3
+],
+"ang": [
+37,
+97
+]
+},
+"2025": {
+"pol": [
+39,
+78.1
+],
+"mat": [
+39,
+65.4
+],
+"ang": [
+39,
+88.7
+]
+},
+"2026": {
+"pol": [
+37,
+78.0
+],
+"mat": [
+37,
+69.6
+],
+"ang": [
+37,
+89.9
+]
+}
+},
+"990051": {
+"2024": {
+"pol": [
+82,
+77.8
+],
+"mat": [
+82,
+69.1
+],
+"ang": [
+82,
+87.4
+]
+},
+"2025": {
+"pol": [
+95,
+87.0
+],
+"mat": [
+95,
+77.1
+],
+"ang": [
+95,
+97
+]
+},
+"2026": {
+"pol": [
+101,
+78.2
+],
+"mat": [
+101,
+76.3
+],
+"ang": [
+101,
+93.0
+]
+}
+},
+"990052": {
+"2024": {
+"pol": [
+43,
+64.5
+],
+"mat": [
+43,
+45.8
+],
+"ang": [
+41,
+67.9
+],
+"nie": [
+3,
+56.4
+]
+},
+"2025": {
+"pol": [
+41,
+56.3
+],
+"mat": [
+41,
+35.8
+],
+"ang": [
+39,
+62.0
+],
+"nie": [
+3,
+51.3
+]
+},
+"2026": {
+"pol": [
+45,
+59.3
+],
+"mat": [
+45,
+45.5
+],
+"ang": [
+43,
+73.1
+],
+"nie": [
+3,
+61.5
+]
+}
+},
+"990053": {
+"2024": {
+"pol": [
+74,
+52.2
+],
+"mat": [
+74,
+36.8
+],
+"ang": [
+74,
+62.3
+]
+},
+"2025": {
+"pol": [
+82,
+58.2
+],
+"mat": [
+82,
+39.4
+],
+"ang": [
+82,
+69.9
+]
+},
+"2026": {
+"pol": [
+77,
+63.3
+],
+"mat": [
+77,
+47.7
+],
+"ang": [
+77,
+76.0
+]
+}
+},
+"990054": {
+"2024": {
+"pol": [
+100,
+52.5
+],
+"mat": [
+100,
+44.3
+],
+"ang": [
+100,
+66.6
+]
+},
+"2025": {
+"pol": [
+114,
+58.0
+],
+"mat": [
+114,
+45.4
+],
+"ang": [
+114,
+68.6
+]
+},
+"2026": {
+"pol": [
+119,
+57.9
+],
+"mat": [
+119,
+48.5
+],
+"ang": [
+119,
+72.1
+]
+}
+},
+"990055": {
+"2024": {
+"pol": [
+82,
+68.2
+],
+"mat": [
+82,
+49.9
+],
+"ang": [
+82,
+76.1
+]
+},
+"2025": {
+"pol": [
+70,
+57.1
+],
+"mat": [
+70,
+46.8
+],
+"ang": [
+70,
+71.3
+]
+},
+"2026": {
+"pol": [
+76,
+65.4
+],
+"mat": [
+76,
+60.4
+],
+"ang": [
+76,
+71.0
+]
+}
+},
+"990056": {
+"2024": {
+"pol": [
+15,
+54.2
+],
+"mat": [
+15,
+47.5
+],
+"ang": [
+15,
+68.2
+]
+},
+"2025": {
+"pol": [
+14,
+70.6
+],
+"mat": [
+14,
+51.8
+],
+"ang": [
+14,
+79.7
+]
+},
+"2026": {
+"pol": [
+14,
+70.2
+],
+"mat": [
+14,
+48.8
+],
+"ang": [
+14,
+71.3
+]
+}
+},
+"990057": {
+"2024": {
+"pol": [
+53,
+56.3
+],
+"mat": [
+53,
+37.2
+],
+"ang": [
+53,
+59.6
+]
+},
+"2025": {
+"pol": [
+49,
+58.4
+],
+"mat": [
+49,
+44.8
+],
+"ang": [
+49,
+66.8
+]
+},
+"2026": {
+"pol": [
+51,
+63.6
+],
+"mat": [
+51,
+51.3
+],
+"ang": [
+51,
+73.2
+]
+}
+},
+"990058": {
+"2024": {
+"pol": [
+34,
+82.4
+],
+"mat": [
+34,
+63.2
+],
+"ang": [
+34,
+87.1
+]
+},
+"2025": {
+"pol": [
+32,
+75.6
+],
+"mat": [
+32,
+65.4
+],
+"ang": [
+32,
+88.4
+]
+},
+"2026": {
+"pol": [
+29,
+79.4
+],
+"mat": [
+29,
+68.4
+],
+"ang": [
+29,
+83.5
+]
+}
+},
+"990059": {
+"2024": {
+"pol": [
+43,
+72.4
+],
+"mat": [
+43,
+56.7
+],
+"ang": [
+41,
+77.2
+],
+"nie": [
+4,
+44.0
+]
+},
+"2025": {
+"pol": [
+43,
+72.1
+],
+"mat": [
+43,
+57.2
+],
+"ang": [
+41,
+81.0
+],
+"nie": [
+4,
+58.2
+]
+},
+"2026": {
+"pol": [
+35,
+66.7
+],
+"mat": [
+35,
+61.2
+],
+"ang": [
+33,
+82.9
+],
+"nie": [
+4,
+70.5
+]
+}
+},
+"990060": {
+"2024": {
+"pol": [
+69,
+75.2
+],
+"mat": [
+69,
+66.6
+],
+"ang": [
+69,
+86.4
+]
+},
+"2025": {
+"pol": [
+79,
+76.2
+],
+"mat": [
+79,
+70.4
+],
+"ang": [
+79,
+87.8
+]
+},
+"2026": {
+"pol": [
+71,
+79.4
+],
+"mat": [
+71,
+76.1
+],
+"ang": [
+71,
+86.4
+]
+}
+},
+"990061": {
+"2024": {
+"pol": [
+10,
+66.6
+],
+"mat": [
+10,
+45.2
+],
+"ang": [
+10,
+69.6
+]
+},
+"2025": {
+"pol": [
+10,
+54.1
+],
+"mat": [
+10,
+43.0
+],
+"ang": [
+10,
+62.6
+]
+},
+"2026": {
+"pol": [
+9,
+61.3
+],
+"mat": [
+9,
+55.4
+],
+"ang": [
+9,
+71.2
+]
+}
+},
+"990062": {
+"2024": {
+"pol": [
+63,
+74.9
+],
+"mat": [
+63,
+59.7
+],
+"ang": [
+63,
+83.3
+]
+},
+"2025": {
+"pol": [
+50,
+71.7
+],
+"mat": [
+50,
+60.6
+],
+"ang": [
+50,
+81.0
+]
+},
+"2026": {
+"pol": [
+53,
+70.4
+],
+"mat": [
+53,
+66.1
+],
+"ang": [
+53,
+88.2
+]
+}
+},
+"990063": {
+"2024": {
+"pol": [
+58,
+73.7
+],
+"mat": [
+58,
+64.1
+],
+"ang": [
+58,
+81.1
+]
+},
+"2025": {
+"pol": [
+55,
+64.8
+],
+"mat": [
+55,
+56.9
+],
+"ang": [
+55,
+73.8
+]
+},
+"2026": {
+"pol": [
+58,
+68.6
+],
+"mat": [
+58,
+59.3
+],
+"ang": [
+58,
+83.0
+]
+}
+},
+"990064": {
+"2024": {
+"pol": [
+22,
+65.6
+],
+"mat": [
+22,
+60.1
+],
+"ang": [
+22,
+80.5
+]
+},
+"2025": {
+"pol": [
+19,
+72.4
+],
+"mat": [
+19,
+50.7
+],
+"ang": [
+19,
+85.3
+]
+},
+"2026": {
+"pol": [
+23,
+75.6
+],
+"mat": [
+23,
+65.3
+],
+"ang": [
+23,
+89.9
+]
+}
+},
+"990065": {
+"2024": {
+"pol": [
+72,
+68.2
+],
+"mat": [
+72,
+52.9
+],
+"ang": [
+72,
+74.0
+]
+},
+"2025": {
+"pol": [
+78,
+69.8
+],
+"mat": [
+78,
+53.7
+],
+"ang": [
+78,
+69.7
+]
+},
+"2026": {
+"pol": [
+73,
+64.7
+],
+"mat": [
+73,
+55.4
+],
+"ang": [
+73,
+74.8
+]
+}
+},
+"990066": {
+"2024": {
+"pol": [
+26,
+67.3
+],
+"mat": [
+26,
+54.6
+],
+"ang": [
+24,
+75.2
+],
+"nie": [
+2,
+51.1
+]
+},
+"2025": {
+"pol": [
+29,
+62.1
+],
+"mat": [
+29,
+52.2
+],
+"ang": [
+27,
+68.9
+],
+"nie": [
+2,
+41.1
+]
+},
+"2026": {
+"pol": [
+28,
+66.4
+],
+"mat": [
+28,
+55.0
+],
+"ang": [
+26,
+74.9
+],
+"nie": [
+2,
+67.1
+]
+}
+},
+"990067": {
+"2024": {
+"pol": [
+77,
+58.6
+],
+"mat": [
+77,
+33.3
+],
+"ang": [
+77,
+63.7
+]
+},
+"2025": {
+"pol": [
+78,
+56.8
+],
+"mat": [
+78,
+35.6
+],
+"ang": [
+78,
+60.6
+]
+},
+"2026": {
+"pol": [
+66,
+56.8
+],
+"mat": [
+66,
+42.2
+],
+"ang": [
+66,
+65.7
+]
+}
+},
+"990068": {
+"2024": {
+"pol": [
+84,
+55.2
+],
+"mat": [
+84,
+34.4
+],
+"ang": [
+84,
+60.4
+]
+},
+"2025": {
+"pol": [
+108,
+48.2
+],
+"mat": [
+108,
+26.8
+],
+"ang": [
+108,
+49.7
+]
+},
+"2026": {
+"pol": [
+109,
+48.8
+],
+"mat": [
+109,
+31.0
+],
+"ang": [
+109,
+59.6
+]
+}
+},
+"990069": {
+"2024": {
+"pol": [
+98,
+62.2
+],
+"mat": [
+98,
+49.3
+],
+"ang": [
+98,
+68.1
+]
+},
+"2025": {
+"pol": [
+85,
+66.4
+],
+"mat": [
+85,
+52.0
+],
+"ang": [
+85,
+78.0
+]
+},
+"2026": {
+"pol": [
+89,
+70.5
+],
+"mat": [
+89,
+57.5
+],
+"ang": [
+89,
+78.7
+]
+}
+},
+"990070": {
+"2024": {
+"pol": [
+93,
+67.0
+],
+"mat": [
+93,
+57.9
+],
+"ang": [
+93,
+75.8
+]
+},
+"2025": {
+"pol": [
+88,
+66.7
+],
+"mat": [
+88,
+51.5
+],
+"ang": [
+88,
+74.2
+]
+},
+"2026": {
+"pol": [
+99,
+69.3
+],
+"mat": [
+99,
+54.5
+],
+"ang": [
+99,
+85.2
+]
+}
+},
+"990071": {
+"2024": {
+"pol": [
+47,
+65.2
+],
+"mat": [
+47,
+54.1
+],
+"ang": [
+47,
+69.7
+]
+},
+"2025": {
+"pol": [
+41,
+65.5
+],
+"mat": [
+41,
+48.8
+],
+"ang": [
+41,
+69.2
+]
+},
+"2026": {
+"pol": [
+41,
+64.9
+],
+"mat": [
+41,
+58.1
+],
+"ang": [
+41,
+69.3
+]
+}
+},
+"990072": {
+"2024": {
+"pol": [
+34,
+78.3
+],
+"mat": [
+34,
+57.9
+],
+"ang": [
+34,
+75.0
+]
+},
+"2025": {
+"pol": [
+35,
+65.6
+],
+"mat": [
+35,
+50.1
+],
+"ang": [
+35,
+70.3
+]
+},
+"2026": {
+"pol": [
+34,
+59.5
+],
+"mat": [
+34,
+48.0
+],
+"ang": [
+34,
+75.2
+]
+}
+},
+"990073": {
+"2024": {
+"pol": [
+53,
+57.3
+],
+"mat": [
+53,
+43.1
+],
+"ang": [
+51,
+59.4
+],
+"nie": [
+3,
+62.5
+]
+},
+"2025": {
+"pol": [
+64,
+60.0
+],
+"mat": [
+64,
+49.5
+],
+"ang": [
+62,
+64.2
+],
+"nie": [
+3,
+60.6
+]
+},
+"2026": {
+"pol": [
+62,
+58.6
+],
+"mat": [
+62,
+48.0
+],
+"ang": [
+60,
+61.1
+],
+"nie": [
+3,
+65.0
+]
+}
+},
+"990074": {
+"2024": {
+"pol": [
+21,
+73.9
+],
+"mat": [
+21,
+66.1
+],
+"ang": [
+21,
+76.8
+]
+},
+"2025": {
+"pol": [
+20,
+72.9
+],
+"mat": [
+20,
+58.3
+],
+"ang": [
+20,
+77.3
+]
+},
+"2026": {
+"pol": [
+18,
+70.0
+],
+"mat": [
+18,
+67.6
+],
+"ang": [
+18,
+84.0
+]
+}
+},
+"990075": {
+"2024": {
+"pol": [
+70,
+78.1
+],
+"mat": [
+70,
+72.3
+],
+"ang": [
+70,
+89.3
+]
+},
+"2025": {
+"pol": [
+78,
+70.4
+],
+"mat": [
+78,
+60.3
+],
+"ang": [
+78,
+78.5
+]
+},
+"2026": {
+"pol": [
+82,
+74.3
+],
+"mat": [
+82,
+68.2
+],
+"ang": [
+82,
+89.5
+]
+}
+},
+"990076": {
+"2024": {
+"pol": [
+57,
+56.7
+],
+"mat": [
+57,
+42.5
+],
+"ang": [
+57,
+57.5
+]
+},
+"2025": {
+"pol": [
+69,
+59.5
+],
+"mat": [
+69,
+40.7
+],
+"ang": [
+69,
+62.8
+]
+},
+"2026": {
+"pol": [
+58,
+63.8
+],
+"mat": [
+58,
+49.1
+],
+"ang": [
+58,
+71.1
+]
+}
+},
+"990077": {
+"2024": {
+"pol": [
+28,
+65.3
+],
+"mat": [
+28,
+54.1
+],
+"ang": [
+28,
+68.9
+]
+},
+"2025": {
+"pol": [
+26,
+72.2
+],
+"mat": [
+26,
+52.1
+],
+"ang": [
+26,
+74.2
+]
+},
+"2026": {
+"pol": [
+25,
+72.6
+],
+"mat": [
+25,
+55.7
+],
+"ang": [
+25,
+80.1
+]
+}
+},
+"990078": {
+"2024": {
+"pol": [
+58,
+64.4
+],
+"mat": [
+58,
+53.5
+],
+"ang": [
+58,
+69.6
+]
+},
+"2025": {
+"pol": [
+56,
+61.1
+],
+"mat": [
+56,
+46.5
+],
+"ang": [
+56,
+66.0
+]
+},
+"2026": {
+"pol": [
+61,
+66.6
+],
+"mat": [
+61,
+61.6
+],
+"ang": [
+61,
+79.2
+]
+}
+},
+"990079": {
+"2024": {
+"pol": [
+59,
+64.9
+],
+"mat": [
+59,
+59.3
+],
+"ang": [
+59,
+71.2
+]
+},
+"2025": {
+"pol": [
+67,
+72.3
+],
+"mat": [
+67,
+67.0
+],
+"ang": [
+67,
+79.0
+]
+},
+"2026": {
+"pol": [
+58,
+79.1
+],
+"mat": [
+58,
+73.3
+],
+"ang": [
+58,
+83.1
+]
+}
+},
+"990080": {
+"2024": {
+"pol": [
+36,
+69.8
+],
+"mat": [
+36,
+57.1
+],
+"ang": [
+34,
+75.3
+],
+"nie": [
+4,
+67.2
+]
+},
+"2025": {
+"pol": [
+41,
+68.4
+],
+"mat": [
+41,
+52.8
+],
+"ang": [
+39,
+71.6
+],
+"nie": [
+4,
+56.0
+]
+},
+"2026": {
+"pol": [
+38,
+67.1
+],
+"mat": [
+38,
+52.3
+],
+"ang": [
+36,
+78.3
+],
+"nie": [
+4,
+51.2
+]
+}
+},
+"990081": {
+"2024": {
+"pol": [
+48,
+82.6
+],
+"mat": [
+48,
+71.5
+],
+"ang": [
+48,
+87.0
+]
+},
+"2025": {
+"pol": [
+45,
+79.1
+],
+"mat": [
+45,
+65.0
+],
+"ang": [
+45,
+85.2
+]
+},
+"2026": {
+"pol": [
+43,
+86.0
+],
+"mat": [
+43,
+80.2
+],
+"ang": [
+43,
+92.0
+]
+}
+},
+"990082": {
+"2024": {
+"pol": [
+26,
+49.8
+],
+"mat": [
+26,
+33.6
+],
+"ang": [
+26,
+51.1
+]
+},
+"2025": {
+"pol": [
+32,
+57.1
+],
+"mat": [
+32,
+32.9
+],
+"ang": [
+32,
+56.9
+]
+},
+"2026": {
+"pol": [
+28,
+46.8
+],
+"mat": [
+28,
+33.2
+],
+"ang": [
+28,
+58.7
+]
+}
+},
+"990083": {
+"2024": {
+"pol": [
+68,
+65.4
+],
+"mat": [
+68,
+55.2
+],
+"ang": [
+68,
+72.0
+]
+},
+"2025": {
+"pol": [
+85,
+57.3
+],
+"mat": [
+85,
+44.7
+],
+"ang": [
+85,
+62.7
+]
+},
+"2026": {
+"pol": [
+81,
+56.1
+],
+"mat": [
+81,
+46.4
+],
+"ang": [
+81,
+69.0
+]
+}
+},
+"990084": {
+"2024": {
+"pol": [
+61,
+62.7
+],
+"mat": [
+61,
+44.9
+],
+"ang": [
+61,
+66.7
+]
+},
+"2025": {
+"pol": [
+61,
+56.2
+],
+"mat": [
+61,
+40.0
+],
+"ang": [
+61,
+62.3
+]
+},
+"2026": {
+"pol": [
+56,
+72.9
+],
+"mat": [
+56,
+66.9
+],
+"ang": [
+56,
+78.6
+]
+}
+},
+"990085": {
+"2024": {
+"pol": [
+28,
+75.3
+],
+"mat": [
+28,
+62.0
+],
+"ang": [
+28,
+76.6
+]
+},
+"2025": {
+"pol": [
+23,
+61.6
+],
+"mat": [
+23,
+54.4
+],
+"ang": [
+23,
+74.0
+]
+},
+"2026": {
+"pol": [
+27,
+68.3
+],
+"mat": [
+27,
+64.7
+],
+"ang": [
+27,
+77.0
+]
+}
+},
+"990086": {
+"2024": {
+"pol": [
+68,
+69.0
+],
+"mat": [
+68,
+57.2
+],
+"ang": [
+68,
+71.0
+]
+},
+"2025": {
+"pol": [
+63,
+59.8
+],
+"mat": [
+63,
+46.1
+],
+"ang": [
+63,
+64.6
+]
+},
+"2026": {
+"pol": [
+70,
+68.2
+],
+"mat": [
+70,
+57.8
+],
+"ang": [
+70,
+73.9
+]
+}
+},
+"990087": {
+"2024": {
+"pol": [
+48,
+58.1
+],
+"mat": [
+48,
+45.7
+],
+"ang": [
+46,
+66.0
+],
+"nie": [
+2,
+59.7
+]
+},
+"2025": {
+"pol": [
+47,
+65.7
+],
+"mat": [
+47,
+50.1
+],
+"ang": [
+45,
+74.2
+],
+"nie": [
+2,
+46.7
+]
+},
+"2026": {
+"pol": [
+45,
+65.8
+],
+"mat": [
+45,
+48.4
+],
+"ang": [
+43,
+71.3
+],
+"nie": [
+2,
+53.7
+]
+}
+},
+"990088": {
+"2024": {
+"pol": [
+34,
+61.5
+],
+"mat": [
+34,
+44.5
+],
+"ang": [
+34,
+63.6
+]
+},
+"2025": {
+"pol": [
+34,
+56.3
+],
+"mat": [
+34,
+36.4
+],
+"ang": [
+34,
+60.4
+]
+},
+"2026": {
+"pol": [
+39,
+61.1
+],
+"mat": [
+39,
+47.7
+],
+"ang": [
+39,
+71.5
+]
+}
+},
+"990089": {
+"2024": {
+"pol": [
+23,
+71.5
+],
+"mat": [
+23,
+61.1
+],
+"ang": [
+23,
+78.5
+]
+},
+"2025": {
+"pol": [
+24,
+70.2
+],
+"mat": [
+24,
+60.7
+],
+"ang": [
+24,
+81.9
+]
+},
+"2026": {
+"pol": [
+20,
+67.6
+],
+"mat": [
+20,
+57.5
+],
+"ang": [
+20,
+92.6
+]
+}
+},
+"990091": {
+"2024": {
+"pol": [
+56,
+69.1
+],
+"mat": [
+56,
+51.3
+],
+"ang": [
+56,
+68.5
+]
+},
+"2025": {
+"pol": [
+68,
+68.8
+],
+"mat": [
+68,
+51.5
+],
+"ang": [
+68,
+70.7
+]
+},
+"2026": {
+"pol": [
+53,
+65.4
+],
+"mat": [
+53,
+50.8
+],
+"ang": [
+53,
+73.7
+]
+}
+},
+"990092": {
+"2024": {
+"pol": [
+55,
+51.6
+],
+"mat": [
+55,
+33.2
+],
+"ang": [
+55,
+56.7
+]
+},
+"2025": {
+"pol": [
+54,
+61.8
+],
+"mat": [
+54,
+45.0
+],
+"ang": [
+54,
+68.5
+]
+},
+"2026": {
+"pol": [
+57,
+63.2
+],
+"mat": [
+57,
+50.0
+],
+"ang": [
+57,
+73.0
+]
+}
+},
+"990093": {
+"2024": {
+"pol": [
+49,
+71.9
+],
+"mat": [
+49,
+54.8
+],
+"ang": [
+49,
+76.0
+]
+},
+"2025": {
+"pol": [
+62,
+69.3
+],
+"mat": [
+62,
+51.0
+],
+"ang": [
+62,
+75.0
+]
+},
+"2026": {
+"pol": [
+50,
+69.9
+],
+"mat": [
+50,
+58.3
+],
+"ang": [
+50,
+83.3
+]
+}
+},
+"990094": {
+"2024": {
+"pol": [
+49,
+76.4
+],
+"mat": [
+49,
+61.3
+],
+"ang": [
+47,
+80.4
+],
+"nie": [
+3,
+66.0
+]
+},
+"2025": {
+"pol": [
+47,
+66.5
+],
+"mat": [
+47,
+51.6
+],
+"ang": [
+45,
+76.3
+],
+"nie": [
+3,
+60.3
+]
+},
+"2026": {
+"pol": [
+48,
+69.2
+],
+"mat": [
+48,
+63.5
+],
+"ang": [
+46,
+79.1
+],
+"nie": [
+3,
+54.7
+]
+}
+},
+"990095": {
+"2024": {
+"pol": [
+77,
+60.6
+],
+"mat": [
+77,
+42.8
+],
+"ang": [
+77,
+73.1
+]
+},
+"2025": {
+"pol": [
+71,
+66.2
+],
+"mat": [
+71,
+49.3
+],
+"ang": [
+71,
+82.2
+]
+},
+"2026": {
+"pol": [
+74,
+70.1
+],
+"mat": [
+74,
+56.4
+],
+"ang": [
+74,
+81.7
+]
+}
+},
+"990096": {
+"2024": {
+"pol": [
+28,
+76.7
+],
+"mat": [
+28,
+72.2
+],
+"ang": [
+28,
+90.1
+]
+},
+"2025": {
+"pol": [
+25,
+80.2
+],
+"mat": [
+25,
+72.3
+],
+"ang": [
+25,
+90.2
+]
+},
+"2026": {
+"pol": [
+29,
+83.7
+],
+"mat": [
+29,
+73.6
+],
+"ang": [
+29,
+94.5
+]
+}
+},
+"990097": {
+"2024": {
+"pol": [
+96,
+83.4
+],
+"mat": [
+96,
+81.2
+],
+"ang": [
+96,
+97
+]
+},
+"2025": {
+"pol": [
+97,
+78.2
+],
+"mat": [
+97,
+67.7
+],
+"ang": [
+97,
+87.9
+]
+},
+"2026": {
+"pol": [
+92,
+86.1
+],
+"mat": [
+92,
+76.2
+],
+"ang": [
+92,
+97
+]
+}
+},
+"990098": {
+"2024": {
+"pol": [
+64,
+59.2
+],
+"mat": [
+64,
+41.4
+],
+"ang": [
+64,
+69.5
+]
+},
+"2025": {
+"pol": [
+62,
+62.7
+],
+"mat": [
+62,
+47.7
+],
+"ang": [
+62,
+75.4
+]
+},
+"2026": {
+"pol": [
+59,
+59.9
+],
+"mat": [
+59,
+43.9
+],
+"ang": [
+59,
+70.8
+]
+}
+},
+"990099": {
+"2024": {
+"pol": [
+76,
+74.7
+],
+"mat": [
+76,
+62.6
+],
+"ang": [
+76,
+81.8
+]
+},
+"2025": {
+"pol": [
+100,
+66.0
+],
+"mat": [
+100,
+53.3
+],
+"ang": [
+100,
+76.7
+]
+},
+"2026": {
+"pol": [
+98,
+64.1
+],
+"mat": [
+98,
+65.7
+],
+"ang": [
+98,
+85.7
+]
+}
+},
+"990100": {
+"2024": {
+"pol": [
+52,
+71.4
+],
+"mat": [
+52,
+63.1
+],
+"ang": [
+52,
+81.5
+]
+},
+"2025": {
+"pol": [
+50,
+69.2
+],
+"mat": [
+50,
+61.3
+],
+"ang": [
+50,
+82.0
+]
+},
+"2026": {
+"pol": [
+54,
+80.5
+],
+"mat": [
+54,
+72.8
+],
+"ang": [
+54,
+88.3
+]
+}
+},
+"990101": {
+"2024": {
+"pol": [
+41,
+70.8
+],
+"mat": [
+41,
+51.1
+],
+"ang": [
+39,
+77.4
+],
+"nie": [
+4,
+70.0
+]
+},
+"2025": {
+"pol": [
+48,
+60.9
+],
+"mat": [
+48,
+46.8
+],
+"ang": [
+46,
+76.2
+],
+"nie": [
+4,
+56.3
+]
+},
+"2026": {
+"pol": [
+46,
+62.7
+],
+"mat": [
+46,
+56.7
+],
+"ang": [
+44,
+79.6
+],
+"nie": [
+4,
+56.8
+]
+}
+},
+"990102": {
+"2024": {
+"pol": [
+39,
+74.5
+],
+"mat": [
+39,
+58.6
+],
+"ang": [
+39,
+77.7
+]
+},
+"2025": {
+"pol": [
+40,
+73.2
+],
+"mat": [
+40,
+58.0
+],
+"ang": [
+40,
+80.6
+]
+},
+"2026": {
+"pol": [
+34,
+70.5
+],
+"mat": [
+34,
+64.4
+],
+"ang": [
+34,
+85.0
+]
+}
+},
+"990103": {
+"2024": {
+"pol": [
+55,
+78.5
+],
+"mat": [
+55,
+70.7
+],
+"ang": [
+55,
+90.4
+]
+},
+"2025": {
+"pol": [
+57,
+81.4
+],
+"mat": [
+57,
+68.7
+],
+"ang": [
+57,
+90.6
+]
+},
+"2026": {
+"pol": [
+57,
+78.3
+],
+"mat": [
+57,
+67.3
+],
+"ang": [
+57,
+92.3
+]
+}
+},
+"990104": {
+"2024": {
+"pol": [
+11,
+66.2
+],
+"mat": [
+11,
+42.0
+],
+"ang": [
+11,
+66.1
+]
+},
+"2025": {
+"pol": [
+11,
+67.8
+],
+"mat": [
+11,
+50.8
+],
+"ang": [
+11,
+69.8
+]
+},
+"2026": {
+"pol": [
+9,
+64.8
+],
+"mat": [
+9,
+51.3
+],
+"ang": [
+9,
+73.6
+]
+}
+},
+"990105": {
+"2024": {
+"pol": [
+7,
+57.2
+],
+"mat": [
+7,
+46.5
+],
+"ang": [
+7,
+60.7
+]
+},
+"2025": {
+"pol": [
+8,
+57.2
+],
+"mat": [
+8,
+43.6
+],
+"ang": [
+8,
+50.7
+]
+},
+"2026": {
+"pol": [
+7,
+50.6
+],
+"mat": [
+7,
+38.1
+],
+"ang": [
+7,
+49.3
+]
+}
+},
+"990106": {
+"2024": {
+"pol": [
+17,
+68.5
+],
+"mat": [
+17,
+52.6
+],
+"ang": [
+17,
+71.0
+]
+},
+"2025": {
+"pol": [
+20,
+71.2
+],
+"mat": [
+20,
+65.9
+],
+"ang": [
+20,
+78.9
+]
+},
+"2026": {
+"pol": [
+19,
+76.2
+],
+"mat": [
+19,
+57.2
+],
+"ang": [
+19,
+68.8
+]
+}
+},
+"990107": {
+"2024": {
+"pol": [
+17,
+57.6
+],
+"mat": [
+17,
+34.4
+],
+"ang": [
+17,
+56.0
+]
+},
+"2025": {
+"pol": [
+16,
+43.4
+],
+"mat": [
+16,
+29.3
+],
+"ang": [
+16,
+49.2
+]
+},
+"2026": {
+"pol": [
+15,
+56.6
+],
+"mat": [
+15,
+36.7
+],
+"ang": [
+15,
+50.8
+]
+}
+},
+"990108": {
+"2024": {
+"pol": [
+9,
+56.2
+],
+"mat": [
+9,
+46.3
+],
+"ang": [
+7,
+61.0
+],
+"nie": [
+2,
+52.2
+]
+},
+"2025": {
+"pol": [
+10,
+68.3
+],
+"mat": [
+10,
+40.5
+],
+"ang": [
+8,
+67.3
+],
+"nie": [
+2,
+67.6
+]
+},
+"2026": {
+"pol": [
+9,
+52.5
+],
+"mat": [
+9,
+44.5
+],
+"ang": [
+7,
+64.8
+],
+"nie": [
+2,
+53.5
+]
+}
+},
+"990109": {
+"2024": {
+"pol": [
+12,
+65.4
+],
+"mat": [
+12,
+37.4
+],
+"ang": [
+12,
+66.5
+]
+},
+"2025": {
+"pol": [
+10,
+59.2
+],
+"mat": [
+10,
+46.2
+],
+"ang": [
+10,
+65.9
+]
+},
+"2026": {
+"pol": [
+12,
+62.1
+],
+"mat": [
+12,
+46.8
+],
+"ang": [
+12,
+71.4
+]
+}
+},
+"990110": {
+"2024": {
+"pol": [
+10,
+74.2
+],
+"mat": [
+10,
+60.3
+],
+"ang": [
+10,
+75.1
+]
+},
+"2025": {
+"pol": [
+12,
+76.2
+],
+"mat": [
+12,
+58.6
+],
+"ang": [
+12,
+84.6
+]
+},
+"2026": {
+"pol": [
+10,
+64.7
+],
+"mat": [
+10,
+53.2
+],
+"ang": [
+10,
+79.9
+]
+}
+},
+"990111": {
+"2024": {
+"pol": [
+22,
+74.5
+],
+"mat": [
+22,
+60.1
+],
+"ang": [
+22,
+75.0
+]
+},
+"2025": {
+"pol": [
+27,
+66.5
+],
+"mat": [
+27,
+55.0
+],
+"ang": [
+27,
+76.3
+]
+},
+"2026": {
+"pol": [
+28,
+69.7
+],
+"mat": [
+28,
+64.0
+],
+"ang": [
+28,
+76.3
+]
+}
+},
+"990112": {
+"2024": {
+"pol": [
+55,
+69.4
+],
+"mat": [
+55,
+56.4
+],
+"ang": [
+55,
+73.2
+]
+},
+"2025": {
+"pol": [
+45,
+71.4
+],
+"mat": [
+45,
+59.2
+],
+"ang": [
+45,
+77.1
+]
+},
+"2026": {
+"pol": [
+44,
+69.4
+],
+"mat": [
+44,
+59.9
+],
+"ang": [
+44,
+80.9
+]
+}
+},
+"990113": {
+"2024": {
+"pol": [
+26,
+59.6
+],
+"mat": [
+26,
+43.8
+],
+"ang": [
+26,
+61.1
+]
+},
+"2025": {
+"pol": [
+26,
+59.0
+],
+"mat": [
+26,
+37.2
+],
+"ang": [
+26,
+64.5
+]
+},
+"2026": {
+"pol": [
+29,
+60.7
+],
+"mat": [
+29,
+46.2
+],
+"ang": [
+29,
+63.0
+]
+}
+},
+"990114": {
+"2024": {
+"pol": [
+66,
+69.1
+],
+"mat": [
+66,
+56.8
+],
+"ang": [
+66,
+75.7
+]
+},
+"2025": {
+"pol": [
+73,
+66.0
+],
+"mat": [
+73,
+49.0
+],
+"ang": [
+73,
+66.9
+]
+},
+"2026": {
+"pol": [
+68,
+73.3
+],
+"mat": [
+68,
+63.4
+],
+"ang": [
+68,
+80.9
+]
+}
+},
+"990115": {
+"2024": {
+"pol": [
+68,
+71.8
+],
+"mat": [
+68,
+51.5
+],
+"ang": [
+66,
+69.3
+],
+"nie": [
+3,
+62.9
+]
+},
+"2025": {
+"pol": [
+74,
+67.1
+],
+"mat": [
+74,
+57.3
+],
+"ang": [
+72,
+74.1
+],
+"nie": [
+3,
+59.8
+]
+},
+"2026": {
+"pol": [
+80,
+70.1
+],
+"mat": [
+80,
+61.4
+],
+"ang": [
+78,
+77.2
+],
+"nie": [
+3,
+74.4
+]
+}
+},
+"990116": {
+"2024": {
+"pol": [
+49,
+59.9
+],
+"mat": [
+49,
+43.4
+],
+"ang": [
+49,
+67.1
+]
+},
+"2025": {
+"pol": [
+54,
+63.1
+],
+"mat": [
+54,
+40.3
+],
+"ang": [
+54,
+65.4
+]
+},
+"2026": {
+"pol": [
+49,
+55.7
+],
+"mat": [
+49,
+49.0
+],
+"ang": [
+49,
+67.6
+]
+}
+},
+"990117": {
+"2024": {
+"pol": [
+25,
+76.3
+],
+"mat": [
+25,
+65.9
+],
+"ang": [
+25,
+77.0
+]
+},
+"2025": {
+"pol": [
+29,
+75.4
+],
+"mat": [
+29,
+62.6
+],
+"ang": [
+29,
+84.4
+]
+},
+"2026": {
+"pol": [
+31,
+79.7
+],
+"mat": [
+31,
+74.2
+],
+"ang": [
+31,
+87.0
+]
+}
+},
+"990118": {
+"2024": {
+"pol": [
+34,
+77.4
+],
+"mat": [
+34,
+68.2
+],
+"ang": [
+34,
+78.9
+]
+},
+"2025": {
+"pol": [
+34,
+67.4
+],
+"mat": [
+34,
+57.0
+],
+"ang": [
+34,
+79.2
+]
+},
+"2026": {
+"pol": [
+43,
+72.4
+],
+"mat": [
+43,
+62.2
+],
+"ang": [
+43,
+80.2
+]
+}
+},
+"990119": {
+"2024": {
+"pol": [
+27,
+64.3
+],
+"mat": [
+27,
+44.4
+],
+"ang": [
+27,
+63.9
+]
+},
+"2025": {
+"pol": [
+27,
+54.6
+],
+"mat": [
+27,
+42.2
+],
+"ang": [
+27,
+61.6
+]
+},
+"2026": {
+"pol": [
+31,
+59.3
+],
+"mat": [
+31,
+43.9
+],
+"ang": [
+31,
+65.3
+]
+}
+},
+"990120": {
+"2024": {
+"pol": [
+48,
+74.3
+],
+"mat": [
+48,
+67.4
+],
+"ang": [
+48,
+81.4
+]
+},
+"2025": {
+"pol": [
+40,
+69.7
+],
+"mat": [
+40,
+64.8
+],
+"ang": [
+40,
+82.3
+]
+},
+"2026": {
+"pol": [
+46,
+83.2
+],
+"mat": [
+46,
+75.4
+],
+"ang": [
+46,
+84.1
+]
+}
+},
+"990121": {
+"2024": {
+"pol": [
+83,
+65.3
+],
+"mat": [
+83,
+50.5
+],
+"ang": [
+83,
+71.8
+]
+},
+"2025": {
+"pol": [
+74,
+63.6
+],
+"mat": [
+74,
+52.7
+],
+"ang": [
+74,
+71.8
+]
+},
+"2026": {
+"pol": [
+75,
+67.4
+],
+"mat": [
+75,
+59.3
+],
+"ang": [
+75,
+73.3
+]
+}
+},
+"990122": {
+"2024": {
+"pol": [
+29,
+72.9
+],
+"mat": [
+29,
+58.5
+],
+"ang": [
+27,
+74.1
+],
+"nie": [
+4,
+42.1
+]
+},
+"2025": {
+"pol": [
+29,
+69.2
+],
+"mat": [
+29,
+54.4
+],
+"ang": [
+27,
+77.9
+],
+"nie": [
+4,
+58.4
+]
+},
+"2026": {
+"pol": [
+31,
+66.3
+],
+"mat": [
+31,
+59.8
+],
+"ang": [
+29,
+74.6
+],
+"nie": [
+4,
+65.5
+]
+}
+}
+},
+"jednostki": {
+"kraj": {
+"2024": {
+"pol": [
+380000,
+66.0
+],
+"mat": [
+380000,
+52.0
+],
+"ang": [
+380000,
+69.0
+],
+"nie": [
+380000,
+60.0
+]
+},
+"2025": {
+"pol": [
+380000,
+64.0
+],
+"mat": [
+380000,
+50.0
+],
+"ang": [
+380000,
+70.0
+],
+"nie": [
+380000,
+61.0
+]
+},
+"2026": {
+"pol": [
+380000,
+65.0
+],
+"mat": [
+380000,
+55.0
+],
+"ang": [
+380000,
+73.0
+],
+"nie": [
+380000,
+62.0
+]
+}
+}
+},
+"staniny_przyklad": {
+"2024": {
+"pol": [
+[
+1,
+50,
+52
+],
+[
+2,
+53,
+56
+],
+[
+3,
+57,
+61
+],
+[
+4,
+62,
+65
+],
+[
+5,
+66,
+69
+],
+[
+6,
+70,
+74
+],
+[
+7,
+75,
+77
+],
+[
+8,
+78,
+82
+],
+[
+9,
+83,
+86
+]
+],
+"ang": [
+[
+1,
+51,
+57
+],
+[
+2,
+58,
+61
+],
+[
+3,
+62,
+67
+],
+[
+4,
+68,
+72
+],
+[
+5,
+73,
+76
+],
+[
+6,
+77,
+80
+],
+[
+7,
+81,
+86
+],
+[
+8,
+87,
+90
+],
+[
+9,
+91,
+97
+]
+]
+},
+"2025": {
+"ang": [
+[
+1,
+49,
+58
+],
+[
+2,
+59,
+62
+],
+[
+3,
+63,
+68
+],
+[
+4,
+69,
+73
+],
+[
+5,
+74,
+77
+],
+[
+6,
+78,
+81
+],
+[
+7,
+82,
+84
+],
+[
+8,
+85,
+91
+],
+[
+9,
+92,
+97
+]
+]
+},
+"2026": {
+"pol": [
+[
+1,
+47,
+53
+],
+[
+2,
+54,
+58
+],
+[
+3,
+59,
+62
+],
+[
+4,
+63,
+65
+],
+[
+5,
+66,
+69
+],
+[
+6,
+70,
+72
+],
+[
+7,
+73,
+78
+],
+[
+8,
+79,
+82
+],
+[
+9,
+83,
+86
+]
+],
+"mat": [
+[
+1,
+31,
+37
+],
+[
+2,
+38,
+45
+],
+[
+3,
+46,
+49
+],
+[
+4,
+50,
+55
+],
+[
+5,
+56,
+61
+],
+[
+6,
+62,
+66
+],
+[
+7,
+67,
+72
+],
+[
+8,
+73,
+75
+],
+[
+9,
+76,
+80
+]
+],
+"ang": [
+[
+1,
+49,
+59
+],
+[
+2,
+60,
+68
+],
+[
+3,
+69,
+72
+],
+[
+4,
+73,
+76
+],
+[
+5,
+77,
+80
+],
+[
+6,
+81,
+85
+],
+[
+7,
+86,
+89
+],
+[
+8,
+90,
+92
+],
+[
+9,
+93,
+97
+]
+]
+}
+}
+}

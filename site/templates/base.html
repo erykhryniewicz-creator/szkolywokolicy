@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$canonical">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="szkolywokolicy.pl">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$canonical">
+<meta property="og:image" content="$site/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="preload" href="/static/fonts/dm-sans.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/static/style.css?v=$css_v">
+$head_extra
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+$baner
+<header class="top">
+<div class="wrap top-in">
+<a class="logo" href="/" aria-label="szkolywokolicy.pl, strona główna">$logo</a>
+<nav class="nav" aria-label="Główne menu">$nav</nav>
+<div class="top-akcje">
+<a class="ikb" href="/szukaj/" aria-label="Szukaj szkoły albo gminy"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-lupa"/></svg></a>
+<details class="menu" data-menu>
+<summary class="ikb"><span class="m-otw"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-menu"/></svg>Menu</span><span class="m-zam"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-x"/></svg>Zamknij</span></summary>
+<div class="menu-p"><nav class="wrap" aria-label="Menu">$nav
+<p class="menu-d"><a href="/szkoly/">Województwa i gminy</a><a href="/szukaj/">Szukaj po nazwie</a><a href="/zrodla-danych/">Źródła danych</a></p>
+</nav></div>
+</details>
+</div>
+</div>
+</header>
+<main id="tresc">
+$content
+</main>
+<footer class="foot">
+<div class="wrap foot-in">
+<div class="foot-brand">
+<p class="foot-logo">$logo_stopka</p>
+<p>Szkoły podstawowe z rejestru RSPO z wynikami egzaminu ósmoklasisty, rankingami gmin i wyszukiwaniem po adresie. Bez płatnych miejsc w rankingach.</p>
+<p class="foot-zr">Źródła: <a href="https://rspo.gov.pl/">Rejestr Szkół i Placówek Oświatowych</a> (stan na $stan_rspo), wyniki egzaminu: Centralna Komisja Egzaminacyjna i okręgowe komisje egzaminacyjne. <a href="/zrodla-danych/">Więcej o danych</a></p>
+<div class="foot-siec">
+<p>Nasze serwisy:</p>
+<ul>
+<li><a href="https://mapaprzedszkoli.pl/">mapaprzedszkoli.pl</a> – przedszkola gmina po gminie</li>
+<li><a href="https://mapazlobkow.pl/">mapazlobkow.pl</a> – żłobki i kluby dziecięce</li>
+<li><a href="https://indekscenmieszkan.pl/">indekscenmieszkan.pl</a> – ceny mieszkań z aktów notarialnych</li>
+<li><a href="https://ilekredytu.pl/">ilekredytu.pl</a> – kalkulator zdolności kredytowej</li>
+<li><a href="https://czydzialkabudowlana.pl/">czydzialkabudowlana.pl</a> – sprawdzenie działki i plan ogólny gminy</li>
+<li><a href="https://licytacjewokolicy.pl/">licytacjewokolicy.pl</a> – licytacje komornicze</li>
+</ul>
+</div>
+</div>
+<div>
+<p class="foot-h">Znajdź szkołę</p>
+<ul>
+<li><a href="/szukaj-najblizej/">Szukaj najbliżej adresu</a></li>
+<li><a href="/szukaj/">Szukaj po nazwie</a></li>
+<li><a href="/szkoly/">Województwa i gminy</a></li>
+<li><a href="/porownaj/">Porównaj szkoły</a></li>
+</ul>
+</div>
+<div>
+<p class="foot-h">Rankingi i wyniki</p>
+<ul>
+<li><a href="/ranking/">Ranking szkół w Polsce</a></li>
+<li><a href="/wyniki-egzaminu-osmoklasisty/">Wyniki egzaminu ósmoklasisty</a></li>
+<li><a href="/jak-liczymy-ocene/">Jak liczymy ocenę</a></li>
+<li><a href="/zrodla-danych/">Źródła danych</a></li>
+<li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li>
+</ul>
+</div>
+</div>
+<div class="foot-dol"><div class="wrap"><p>© $year szkolywokolicy.pl. Serwis nie jest stroną szkoły, kuratorium ani CKE.</p></div></div>
+</footer>
+<a class="gora" href="#tresc" data-gora hidden aria-label="Wróć na górę"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-strzalka"/></svg></a>
+<script src="/static/nav.js?v=$nav_v" defer></script>
+$scripts
+</body>
+</html>

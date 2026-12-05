@@ -1,0 +1,4 @@
+{
+ "url": "https://szkolywokolicy.pl",
+ "_opis": "Adres docelowy (domena w trakcie zakupu). Do canonical, mapy strony i JSON-LD. Zmienna SITE_URL w Cloudflare Pages ma pierwszeństwo; na *.pages.dev nagłówek X-Robots-Tag: noindex z pliku _headers chroni kopię przed wyszukiwarkami."
+}

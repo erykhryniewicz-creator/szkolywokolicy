@@ -1,0 +1,51 @@
+<!--meta {"path": "/", "title": "Szkoły podstawowe w okolicy – wyniki egzaminu i ranking", "description": "Wpisz adres i znajdź szkoły podstawowe w okolicy z wynikami egzaminu ósmoklasisty {{LATA}}. Rankingi gmin i miast, staniny CKE, porównywarka szkół.", "scripts": ["najblizej-pole.js"], "dzial": ""} -->
+<section class="hero">
+<div class="wrap hero-in">
+<div class="hero-t">
+<h1>Dobra szkoła podstawowa blisko domu</h1>
+<p class="lead">Wpisz adres, a pokażemy szkoły w okolicy i pięć z najlepszymi wynikami egzaminu ósmoklasisty z lat {{LATA}}. Dane z Centralnej Komisji Egzaminacyjnej i rejestru szkół, bez płatnych miejsc w rankingu.</p>
+<form class="najb-f" action="/szukaj-najblizej/" method="get" data-najb-pole>
+<label for="adres-h">Adres domu</label>
+<div class="pole"><input id="adres-h" type="text" autocomplete="street-address" spellcheck="false" enterkeyhint="search" placeholder="np. Piaseczno, Kościuszki 5"><button type="submit" class="btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-lupa"/></svg>Pokaż szkoły</button></div>
+<p class="najb-gps"><button type="button" class="lnk" data-najb-gps hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-cel"/></svg>Użyj mojej lokalizacji</button><span data-najb-info aria-live="polite"></span></p>
+<p class="pryw"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-klodka"/></svg>Adres zostaje w Twojej przeglądarce.</p>
+</form>
+</div>
+{{KARTA}}
+</div>
+</section>
+<div class="wrap">
+<section class="sec" aria-labelledby="miasta-h">
+<h2 id="miasta-h">Rankingi miast</h2>
+{{MIASTA}}
+<p class="dalej"><a href="/szkoly/">Wszystkie województwa i gminy ({{N_GMIN}})</a><a href="/szukaj/">Szukaj szkoły po nazwie</a></p>
+</section>
+<section class="sec jak" aria-labelledby="jak-h">
+<h2 id="jak-h">Jak czytać wyniki</h2>
+<div class="jak-g">
+<div class="jak-k">
+<h3>Wynik w procentach</h3>
+<p>Średni wynik uczniów szkoły na egzaminie ósmoklasisty. W {{ROK}} roku średnia w Polsce: polski {{KRAJ_POL}}, matematyka {{KRAJ_MAT}}, angielski {{KRAJ_ANG}}.</p>
+</div>
+<div class="jak-k">
+<h3>Stanin od 1 do 9</h3>
+<p>Miejsce średniego wyniku szkoły wśród szkół w Polsce w danym roku, według przedziałów CKE. Pozwala porównać lata, gdy egzamin był łatwiejszy albo trudniejszy.</p>
+<ol class="sk sk-d">{{STANINY}}</ol>
+</div>
+<div class="jak-k">
+<h3>Ocena od 1 do 10</h3>
+<p>Wyniki z lat {{LATA}} na tle średniej krajowej, nowszy rok liczy się mocniej. Przy małej liczbie zdających ostrożnie. 10,0 ma szkoła z najlepszym wskaźnikiem w Polsce.</p>
+<p><a href="/jak-liczymy-ocene/">Jak dokładnie liczymy</a></p>
+</div>
+</div>
+</section>
+<section class="sec" aria-labelledby="woj-h">
+<h2 id="woj-h">Wyniki egzaminu ósmoklasisty {{ROK}} w województwach</h2>
+{{TABELA_WOJ}}
+<p class="dalej"><a href="/wyniki-egzaminu-osmoklasisty/">Wyniki egzaminu: Polska, lata, skale staninowe</a><a href="/ranking/">Ranking szkół w Polsce</a></p>
+</section>
+<section class="sec zr" aria-labelledby="zr-h">
+<h2 id="zr-h">Skąd są dane</h2>
+<p>Wykaz {{N_SZKOL}} szkół pochodzi z Rejestru Szkół i Placówek Oświatowych (stan na {{STAN_RSPO}}), a wyniki egzaminu ósmoklasisty z oficjalnych danych komisji egzaminacyjnych (pobrane {{STAN_WYNIKOW}}). Nie zbieramy opinii i nie sprzedajemy miejsc w rankingach. <a href="/zrodla-danych/">Źródła danych</a></p>
+</section>
+</div>

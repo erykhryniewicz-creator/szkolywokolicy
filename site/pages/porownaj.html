@@ -1,0 +1,14 @@
+<!--meta {"path": "/porownaj/", "title": "Porównaj szkoły podstawowe – wyniki egzaminu obok siebie", "description": "Porównaj do czterech szkół podstawowych: ocena, miejsce w rankingu, wyniki egzaminu ósmoklasisty z polskiego, matematyki i angielskiego, staniny i dane z RSPO.", "crumbs": [["Porównaj", "/porownaj/"]], "scripts": ["porownaj.js"], "dzial": "por"} -->
+<div class="wrap">
+<header class="ph">
+<h1>Porównaj szkoły</h1>
+<p class="lead">Wybierz do czterech szkół przyciskiem „+ Porównaj” w rankingu gminy, na stronie szkoły albo w wynikach „Szukaj najbliżej”. Zobaczysz je tu obok siebie.</p>
+</header>
+<section class="por" data-porownaj data-woj="{{DANE_WOJ}}" data-idx="{{POROWNAJ_IDX}}" aria-label="Porównanie">
+<div class="uwaga por-pusto" data-por-pusto hidden>
+<p><b>Nie wybrano jeszcze żadnej szkoły.</b> Zacznij od <a href="/szukaj-najblizej/">wyszukiwania po adresie</a> albo od <a href="/szkoly/">rankingu swojej gminy</a>.</p>
+</div>
+<div data-por-wynik></div>
+<noscript><p class="uwaga">Porównywarka działa po włączeniu JavaScriptu.</p></noscript>
+</section>
+</div>

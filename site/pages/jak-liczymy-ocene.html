@@ -1,0 +1,59 @@
+<!--meta {"path": "/jak-liczymy-ocene/", "title": "Jak liczymy ocenę szkoły – metodologia rankingu", "description": "Ocena szkoły podstawowej 1–10 z wyników egzaminu ósmoklasisty {{LATA}}: porównanie ze średnią krajową, staniny CKE, ostrożność przy małej liczbie zdających.", "crumbs": [["Jak liczymy ocenę", "/jak-liczymy-ocene/"]], "dzial": "jak"} -->
+<div class="wrap art">
+<header class="ph">
+<h1>Jak liczymy ocenę szkoły</h1>
+<p class="lead">Ocena od 1 do 10 opiera się tylko na oficjalnych wynikach egzaminu ósmoklasisty z lat {{LATA}}. Nie bierzemy pod uwagę opinii, reklam ani pieniędzy: szkoła nie może kupić miejsca w rankingu.</p>
+</header>
+<div class="prose">
+<h2 id="krok">Krok po kroku</h2>
+<ol class="kroki">
+<li><b>Wyniki szkoły.</b> Bierzemy średni wynik uczniów szkoły w procentach z języka polskiego, matematyki i angielskiego, osobno dla każdego roku z ostatnich trzech. Przedmiot w danym roku liczymy, gdy zdawało go co najmniej {{PROG_PRZEDMIOT}} uczniów. Tyle wymaga CKE, żeby mówić o wyniku szkoły.</li>
+<li><b>Porównanie z Polską.</b> Od wyniku szkoły odejmujemy średni wynik w Polsce z tego samego roku i przedmiotu. Egzamin bywa raz łatwiejszy, raz trudniejszy, więc porównujemy z krajem, a nie same procenty.</li>
+<li><b>Ostrożność przy małych szkołach.</b> Różnicę mnożymy przez n / (n + {{K}}), gdzie n to liczba zdających. To tak, jakby do szkoły dopisać {{K}} uczniów z wynikiem równym średniej krajowej.</li>
+<li><b>Wynik roku.</b> Średnia różnic z przedmiotów. Polski i matematyka muszą być, angielski liczymy, gdy zdawało go co najmniej {{PROG_PRZEDMIOT}} uczniów.</li>
+<li><b>Wskaźnik szkoły.</b> Średnia lat z wagami 1, 2 i 3: najnowszy rok liczy się trzy razy mocniej niż najstarszy, bo lepiej opisuje szkołę dziś.</li>
+<li><b>Ocena 1–10.</b> Pozycja wskaźnika wśród {{N_OCEN}} ocenianych szkół w Polsce: 1 + 9 × odsetek szkół z niższym wskaźnikiem. Szkoła z najlepszym wskaźnikiem w Polsce ma 10,0, z najsłabszym 1,0, a szkoła w połowie stawki około 5,5.</li>
+</ol>
+<p>Na stronie każdej szkoły w rozwijanej części „Jak policzyliśmy ocenę tej szkoły” jest pełne wyliczenie: wyniki, średnie krajowe, różnice, liczba zdających i wynik każdego roku.</p>
+
+<h2 id="male">Mała liczba zdających</h2>
+<p>W szkole, w której egzamin pisze kilku uczniów, jeden bardzo dobry albo bardzo słaby wynik mocno zmienia średnią. Dlatego:</p>
+<ul>
+<li>przedmiot w danym roku liczymy dopiero od {{PROG_PRZEDMIOT}} zdających,</li>
+<li>ocenę dajemy, gdy łącznie w ocenianych latach zdawało co najmniej {{PROG_OCENA}} uczniów,</li>
+<li>różnicę od średniej krajowej zmniejszamy tym mocniej, im mniej było zdających. Przykład: szkoła 15 punktów procentowych powyżej średniej. Przy 8 zdających liczymy 6,7 punktu (15 × 8 / 18), przy 80 zdających 13,3 punktu (15 × 80 / 90),</li>
+<li>szkoły, w których średnio zdawało mniej niż {{MALO}} uczniów na rok, oznaczamy plakietką <span class="bd bd-uw">mało zdających</span>. Takich szkół jest teraz {{N_MALO}}.</li>
+</ul>
+
+<h2 id="staniny">Staniny</h2>
+<p>Stanin to miejsce średniego wyniku szkoły na dziewięciostopniowej skali. Centralna Komisja Egzaminacyjna co roku publikuje w sprawozdaniach z egzaminu przedziały wyników szkół dla każdego przedmiotu (tabele „Wyniki szkół na skali staninowej”). Przy każdym wyniku szkoły pokazujemy stanin z tabeli dla tego roku i przedmiotu. Wynik szkoły zaokrąglamy do całego procenta, tak jak w tabelach CKE.</p>
+<ol class="sk sk-d">{{STANINY}}</ol>
+<p>Przykład linijki: {{LINIJKA_PRZYKLAD}}</p>
+<p>Stanin nie wchodzi do oceny wprost: ocenę liczymy z dokładniejszej różnicy od średniej krajowej. Staniny pomagają szybko porównać wyniki z różnych lat.</p>
+<p>Źródła tabel staninowych:</p>
+<ul class="zr-l">{{STANINY_ZRODLA}}</ul>
+
+<h2 id="bez-oceny">Szkoły bez oceny</h2>
+<ul>
+<li><b>Szkoły specjalne.</b> Uczą się w nich uczniowie z orzeczeniem o potrzebie kształcenia specjalnego, więc porównanie z innymi szkołami nie byłoby uczciwe.</li>
+<li><b>Szkoły dla dorosłych.</b> Nie porównujemy ich ze szkołami dla dzieci.</li>
+<li><b>Szkoły bez wyników.</b> Na przykład nowe szkoły, które nie miały jeszcze klasy VIII, albo szkoły, w których zdawało mniej niż {{PROG_PRZEDMIOT}} uczniów.</li>
+<li><b>Za mało zdających łącznie.</b> Mniej niż {{PROG_OCENA}} zdających z polskiego w ocenianych latach.</li>
+</ul>
+<p>Te szkoły mają swoje strony z danymi z rejestru i z wynikami, jeśli są, ale nie biorą udziału w rankingach.</p>
+
+<h2 id="ranking">Ranking bez remisów</h2>
+<p>Miejsca numerujemy kolejno: 1, 2, 3… Kolejność wyznacza wskaźnik szkoły, a gdy jest taki sam: większa liczba zdających łącznie (pewniejszy wynik), potem wyższa suma wyników z polskiego i matematyki w ostatnim roku, potem nazwa i numer RSPO. Dwie szkoły mogą mieć tę samą ocenę po zaokrągleniu, ale nie to samo miejsce.</p>
+
+<h2 id="rozklad">Rozkład ocen</h2>
+<p>Ocena to pozycja szkoły, więc w każdym przedziale jest podobnie wiele szkół:</p>
+<ul class="rz">{{ROZKLAD}}</ul>
+
+<h2 id="czego-nie">Czego ocena nie mówi</h2>
+<ul>
+<li>Wynik egzaminu zależy także od tego, kim są uczniowie: od domu, wykształcenia rodziców, korepetycji, a w szkołach niepublicznych często od rekrutacji. Wysoka ocena nie musi oznaczać, że szkoła uczy lepiej niż sąsiednia.</li>
+<li>Nie liczymy edukacyjnej wartości dodanej: nie mamy wyników tych samych uczniów z wcześniejszego egzaminu.</li>
+<li>Ocena nie mówi nic o atmosferze, zajęciach dodatkowych, opiece świetlicowej, liczebności klas ani o tym, jak szkoła wspiera uczniów z trudnościami. O to warto zapytać na dniu otwartym.</li>
+</ul>
+</div>
+</div>

@@ -1,0 +1,14 @@
+<!--meta {"path": "/szukaj/", "title": "Szukaj szkoły podstawowej po nazwie, gminie albo mieście", "description": "Wyszukiwarka szkół podstawowych: wpisz nazwę szkoły, numer, miejscowość, gminę albo dzielnicę i przejdź do wyników egzaminu ósmoklasisty i rankingu.", "crumbs": [["Szukaj", "/szukaj/"]], "scripts": ["szukaj.js"], "dzial": ""} -->
+<div class="wrap">
+<header class="ph">
+<h1>Szukaj szkoły</h1>
+<p class="lead">Wpisz nazwę szkoły albo jej fragment (np. „nr 12 Koszalin”), miejscowość, gminę albo dzielnicę. Szukasz szkoły blisko domu? Użyj <a href="/szukaj-najblizej/">wyszukiwania po adresie</a>.</p>
+</header>
+<form class="szukaj" action="/szukaj/" method="get" role="search" data-szukaj="{{INDEKS}}">
+<label for="q">Szkoła, miejscowość, gmina albo dzielnica</label>
+<div class="pole"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="np. Szkoła Podstawowa nr 3 Piaseczno" role="combobox" aria-expanded="false" aria-controls="wyniki" aria-autocomplete="list"><button type="submit" class="btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-lupa"/></svg>Szukaj</button></div>
+<ul class="wyniki" id="wyniki" role="listbox" aria-label="Podpowiedzi" hidden></ul>
+</form>
+<div class="sz-lista" data-szukaj-lista aria-live="polite"></div>
+<p class="dalej"><a href="/szkoly/">Przeglądaj województwa i gminy</a><a href="/ranking/">Ranking szkół w Polsce</a></p>
+</div>

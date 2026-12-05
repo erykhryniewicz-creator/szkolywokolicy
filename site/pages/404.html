@@ -1,0 +1,11 @@
+<!--meta {"path": "/404.html", "title": "Nie ma takiej strony – szkolywokolicy.pl", "description": "Nie znaleźliśmy tej strony. Wpisz nazwę szkoły, miejscowość albo gminę, żeby znaleźć szkoły podstawowe i wyniki egzaminu ósmoklasisty.", "noindex": true, "nositemap": true, "scripts": ["szukaj.js"], "dzial": ""} -->
+<div class="wrap e404">
+<h1>Nie ma takiej strony</h1>
+<p class="lead">Ten adres nie istnieje albo się zmienił. Wpisz nazwę szkoły, miejscowość albo gminę.</p>
+<form class="szukaj" action="/szukaj/" method="get" role="search" data-szukaj="{{INDEKS}}">
+<label for="q">Szkoła, miejscowość albo gmina</label>
+<div class="pole"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="np. Koszalin" role="combobox" aria-expanded="false" aria-controls="wyniki" aria-autocomplete="list"><button type="submit" class="btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="{{SPRITE}}#i-lupa"/></svg>Szukaj</button></div>
+<ul class="wyniki" id="wyniki" role="listbox" aria-label="Podpowiedzi" hidden></ul>
+</form>
+<p class="dalej"><a href="/">Strona główna</a><a href="/szkoly/">Województwa i gminy</a><a href="/szukaj-najblizej/">Szukaj najbliżej adresu</a></p>
+</div>
