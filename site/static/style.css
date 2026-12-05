@@ -455,10 +455,11 @@ li:nth-child(3)>.wy-lin .lin-k.on,li:nth-child(3)>.lin .lin-k.on{animation-delay
 .nj-dodaj ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .nj-chip{font:600 .88rem/1.2 var(--font);padding:5px 10px;border:1.5px solid var(--linia);border-radius:999px;background:var(--papier);color:var(--atrament);cursor:pointer}
 .nj-niepel{margin-top:12px}
-.nj-uklad{display:grid;gap:28px}
-@media (min-width:980px){.nj-uklad{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"top mapa" "lista lista"}
-  .nj-top-s{grid-area:top}.nj-mapa-s{grid-area:mapa}.nj-lista-s{grid-area:lista}
-  .nj-mapa-s{position:sticky;top:16px;align-self:start}}
+/* top 5 i mapa obok siebie w osobnym kontenerze (.nj-gora): przyklejona mapa jedzie tylko wzdłuż top 5 i kończy się
+   razem z nim, pełna lista pod spodem ma całą szerokość i mapa nigdy na nią nie wchodzi */
+.nj-uklad,.nj-gora{display:grid;gap:28px}
+@media (min-width:980px){.nj-gora{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+  .nj-mapa-s{position:sticky;top:84px}}
 .nj-top{list-style:none;margin:0;padding:0;border-top:2px solid var(--tusz)}
 .nj-k{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--linia-j)}
 .nj-nr{font:700 1.8rem/1 var(--liczby);color:var(--atrament)}
