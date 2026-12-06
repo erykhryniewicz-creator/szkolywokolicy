@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import dane as D  # noqa: E402
+import foto as FOTO  # noqa: E402
 import geo as G  # noqa: E402
 import ocena as O  # noqa: E402
 import rejestr as R  # noqa: E402
@@ -45,7 +46,7 @@ KAFLE_HOST = "{0.scheme}://{0.netloc}".format(urlsplit(KAFLE))
 GUGIK = "https://services.gugik.gov.pl https://uldk.gugik.gov.pl"
 CSP = (
     "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; "
-    f"img-src 'self' data: {KAFLE_HOST}; font-src 'self'; connect-src 'self' https://cloudflareinsights.com {GUGIK}; "
+    f"img-src 'self' data: {KAFLE_HOST} https://images.unsplash.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com {GUGIK}; "
     "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 )
 
@@ -188,6 +189,7 @@ class Budowniczy:
             raise SystemExit(f"Niewypełniony token w {path}: {TOKEN_RE.search(out).group(0)}")
         target = DIST / path.lstrip("/") if path.endswith(".html") else DIST / path.lstrip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
+        out = FOTO.wstaw(path, out)
         target.write_text(out, encoding="utf-8")
         if meta["title"] in self.titles and not meta.get("noindex"):
             raise SystemExit(f"Powtórzony tytuł „{meta['title']}”: {path} i {self.titles[meta['title']]}")
