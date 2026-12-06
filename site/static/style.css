@@ -817,3 +817,14 @@ body.z-paskiem .gora{bottom:76px}
 .fx-btn:hover{filter:brightness(.92)}
 @media (min-width:900px){.fx-ban{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;padding:16px 36px 16px 16px}}
 .fx-mini{width:72px;height:72px;border-radius:14px;object-fit:cover;flex:none;background:#eef1f5}
+
+/* ---------- raport dla mediów */
+.rap-liczby{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:0 0 1.6em;padding:0;list-style:none}
+.rap-liczby li{border-radius:14px;padding:14px 16px;background:var(--atrament-j)}
+.rap-liczby b{display:block;font-size:1.75rem;line-height:1.15;margin-bottom:.15em;color:var(--atrament-c)}
+.rap-liczby span{font-size:.94rem;color:var(--tusz-2)}
+.rap-wn{padding-left:1.2em}
+.rap-wn li{margin:.5em 0}
+.rap-media{background:var(--tlo);border:1px solid var(--linia);border-radius:14px;padding:16px 20px 8px}
+.rap-media ul{padding-left:1.2em}
+.rap-media li{margin:.45em 0}

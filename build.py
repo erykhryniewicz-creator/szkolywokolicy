@@ -28,6 +28,7 @@ import geo as G  # noqa: E402
 import ocena as O  # noqa: E402
 import rejestr as R  # noqa: E402
 import strony as S  # noqa: E402
+import raport as RAP  # noqa: E402
 
 CFG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 SITE_URL = (os.environ.get("SITE_URL") or CFG["url"]).rstrip("/")
@@ -304,6 +305,9 @@ def build():
 
     for p in m.wszystkie_strony():
         b.zapisz(p, p["content"])
+    p_rap, p_dane = RAP.strona(m)
+    b.zapisz(p_rap, p_rap["content"])
+    (DIST / RAP.CSV_URL.lstrip("/")).write_bytes(RAP.raport_csv(m, p_dane).encode("utf-8"))
 
     maps = sitemapy(b)
     if b.przyklad:
