@@ -119,7 +119,6 @@ ZDJ = {
     "s2": ("1509062522246-3755977927d7", "Uczniowie w klasie słuchają nauczyciela"),
     "s3": ("1503676260728-1c00da094a0b", "Jabłko na stosie książek"),
     "s4": ("1577896851231-70ef18881754", "Nauczycielka prowadzi lekcję w klasie"),
-    "s5": ("1635424239131-32dc44986b56", "Klasa z drewnianymi ławkami przy oknach"),
     "s6": ("1588072432836-e10032774350", "Uczniowie piszą przy ławkach"),
     "s7": ("1780844824650-4ba9b0b46c3a", "Klasa udekorowana balonami, dzieci w ławkach"),
     "s8": ("1780844824578-d0b1a5b4b329", "Dwoje uczniów rysuje razem w klasie"),
@@ -129,10 +128,10 @@ ZDJ = {
 }
 POR = {
     "egzamin-osmoklasisty-2027": "s6", "jak-wybrac-szkole-podstawowa": "s4", "stanin-wynik-szkoly": "s9",
-    "szkola-publiczna-czy-niepubliczna": "s5", "szkola-rejonowa-obwodowa": "p9", "wyniki-egzaminu-osmoklasisty-2026": "s10",
+    "szkola-publiczna-czy-niepubliczna": "s1", "szkola-rejonowa-obwodowa": "p9", "wyniki-egzaminu-osmoklasisty-2026": "s10",
 }
-GMINA = ["s2", "s4", "s7", "s8", "s5"]
-SZKOLA = ["p9", "s1", "s5", "s9", "s3"]
+GMINA = ["s2", "s4", "s7", "s8", "s6"]
+SZKOLA = ["p9", "s1", "s2", "s9", "s3"]
 
 
 def wstaw(path, html):
