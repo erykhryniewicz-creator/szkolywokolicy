@@ -46,8 +46,8 @@ KAFLE = CFG.get("kafle", "https://tile.openstreetmap.org/{z}/{x}/{y}.png")
 KAFLE_HOST = "{0.scheme}://{0.netloc}".format(urlsplit(KAFLE))
 GUGIK = "https://services.gugik.gov.pl https://uldk.gugik.gov.pl"
 CSP = (
-    "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; "
-    f"img-src 'self' data: {KAFLE_HOST} https://images.unsplash.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com {GUGIK}; "
+    "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://jobvita.pl; style-src 'self'; "
+    f"img-src 'self' data: {KAFLE_HOST} https://images.unsplash.com; font-src 'self'; connect-src 'self' https://jobvita.pl https://cloudflareinsights.com {GUGIK}; "
     "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 )
 
