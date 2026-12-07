@@ -118,6 +118,13 @@ def tokeny(m):
     k = kraj.get(rok, {})
     for p in D.GLOWNE:
         out[f"P26_KRAJ_{p.upper()}"] = _proc(k.get(p, {}).get("sr"))
+    # punkty rekrutacyjne za egzamin przy wynikach równych średnim krajowym: polski i matematyka × 0,35, język obcy × 0,3
+    # (§ 3 rozporządzenia MEN z 3.04.2025, Dz.U. poz. 464); ze średnich zaokrąglonych tak jak w tekście (do 0,1)
+    if all(k.get(p, {}).get("sr") is not None for p in D.GLOWNE):
+        pkt = sum(w * round(k[p]["sr"], 1) for p, w in (("pol", 0.35), ("mat", 0.35), ("ang", 0.3)))
+        out["P26_PKT_KRAJ"] = f"{pkt:.1f}".replace(".", ",")
+    else:
+        out["P26_PKT_KRAJ"] = "–"
     out["P26_N_POL"] = S.liczba(k.get("pol", {}).get("n", 0))
     out["P26_N_ANG"] = S.liczba(k.get("ang", {}).get("n", 0))
     woj = {w: {p: (m.jedn_w("w" + w, rok, p) or {}).get("sr") for p in D.GLOWNE} for w in m.by_woj}
