@@ -716,11 +716,14 @@ class Model:
         n = s["nazwa"]
         rdzen = n.split(" im. ")[0].split(" imienia ")[0].strip()
         m = s["m"]
-        z_m = R.fold(m) in R.fold(n) or (s.get("dz") and R.fold(s["dz"]) in R.fold(n))
-        miejsce = "" if z_m else f", {m}"
+        # miejscowość sprawdzamy w tej wersji nazwy, która trafia do tytułu: „Szkoła Podstawowa nr 9 im. … w Kaliszu”
+        # skrócona do „Szkoła Podstawowa nr 9” gubi Kalisz, więc wtedy dopisujemy „, Kalisz” (ludzie szukają „sp 9 kalisz”)
+        def miejsce(txt):
+            z_m = R.fold(m) in R.fold(txt) or (s.get("dz") and R.fold(s["dz"]) in R.fold(txt))
+            return "" if z_m else f", {m}"
         krot = rdzen.replace("Szkoła Podstawowa", "SP").replace("Publiczna SP", "PSP")
-        kand = [f"{n}{miejsce} – wyniki egzaminu", f"{n}{miejsce}", f"{rdzen}{miejsce} – wyniki egzaminu",
-                f"{rdzen}{miejsce} – wyniki", f"{rdzen}{miejsce}", f"{krot}{miejsce} – wyniki egzaminu", f"{krot}{miejsce}"]
+        kand = [f"{n}{miejsce(n)} – wyniki egzaminu", f"{n}{miejsce(n)}", f"{rdzen}{miejsce(rdzen)} – wyniki egzaminu",
+                f"{rdzen}{miejsce(rdzen)} – wyniki", f"{rdzen}{miejsce(rdzen)}", f"{krot}{miejsce(krot)} – wyniki egzaminu", f"{krot}{miejsce(krot)}"]
         for t in kand:
             if len(t) <= 60 and t not in self._tytuly:
                 self._tytuly.add(t)
@@ -730,7 +733,8 @@ class Model:
             if len(t2) <= 60 and t2 not in self._tytuly:
                 self._tytuly.add(t2)
                 return t2
-        t = f"{krot[:60 - len(miejsce) - 14].rstrip()}…{miejsce} RSPO {s['rspo']}"
+        cut = krot[:60 - len(f", {m}") - 14].rstrip()
+        t = f"{cut}…{miejsce(cut)} RSPO {s['rspo']}"
         self._tytuly.add(t)
         return t
 
