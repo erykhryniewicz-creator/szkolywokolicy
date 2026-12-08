@@ -795,6 +795,7 @@ class Model:
                 for n, l in sorted(dz.items(), key=lambda x: R.pl_key(x[0]))) + "</ul></nav>")
         h.append(f'<p class="najb-cta"><a class="btn" href="/szukaj-najblizej/">{ic("cel")}Szukaj najbliżej adresu</a>'
                  '<span>Pięć szkół z najlepszymi wynikami w promieniu od Twojego domu.</span></p>')
+        h.append(self.chipy_kategorii(t7))
         h.append('<section class="sec" aria-labelledby="rk-h"><h2 id="rk-h">Ranking szkół</h2>'
                  + self.tabela_tla(self.tla_jednostki(t7), self.rok,
                                    f"Średnie wyniki egzaminu {self.rok}") + self.lista_rankingu(szkoly, self.m_g[t7]) + "</section>")
@@ -876,6 +877,7 @@ class Model:
             for n in inne) + "</ul></nav>")
         h.append(f'<p class="najb-cta"><a class="btn" href="/szukaj-najblizej/">{ic("cel")}Szukaj najbliżej adresu</a>'
                  '<span>Pięć szkół z najlepszymi wynikami w promieniu od Twojego domu.</span></p>')
+        h.append(self.chipy_kategorii(t7, dz))
         h.append('<section class="sec" aria-labelledby="rk-h"><h2 id="rk-h">Ranking szkół w dzielnicy</h2>'
                  + self.tabela_tla(self.tla_jednostki(t7, dz), self.rok, f"Średnie wyniki egzaminu {self.rok}")
                  + self.lista_rankingu(szkoly, self.m_dz[(t7, dz)], kontekst_dz=True) + "</section>")
@@ -1028,7 +1030,114 @@ class Model:
                 "content": "\n".join(h), "dzial": "wyniki"}
 
     # ------------------------------------------------------------- wszystkie
+    # ------------------------------------------------------------- kategorie: niepubliczne, katolickie i wyznaniowe
+    KAT_SZK = [
+        {"slug": "szkoly-niepubliczne", "test": lambda s: not s["pub"], "h1": "Niepubliczne szkoły podstawowe",
+         "tyt": "Prywatne szkoły podstawowe", "krotko": "niepubliczne", "min_dz": 25,
+         "opis": "Szkoły prowadzone przez fundacje, stowarzyszenia, spółki, parafie i osoby prywatne. Szkoła niepubliczna może pobierać czesne; "
+                 "jeśli ma uprawnienia szkoły publicznej, realizuje podstawę programową, a jej uczniowie zdają egzamin ósmoklasisty."},
+        {"slug": "szkoly-katolickie", "test": lambda s: s["organ"] in ("organizacja wyznaniowa", "kościół lub związek wyznaniowy") or "katolick" in s["nazwa"].lower(), "h1": "Katolickie i wyznaniowe szkoły podstawowe",
+         "tyt": "Szkoły katolickie i wyznaniowe", "krotko": "katolickie i wyznaniowe", "min_dz": 10**6,
+         "opis": "Szkoły, których organem prowadzącym według RSPO jest organizacja wyznaniowa (parafia, zakon, diecezja), oraz szkoły z „katolicka” w nazwie, np. prowadzone przez stowarzyszenia katolickie. "
+                 "Mogą być publiczne (bezpłatne) albo niepubliczne z czesnym."},
+    ]
+
+    def kat_miasta(self, kat, n=30):
+        cnt = {t: sum(1 for s in self.by_g[t] if kat["test"](s)) for t in self.by_g if self.gm.g[t]["typ"] == "gmina miejska"}
+        return [t for t in sorted(cnt, key=lambda t: -cnt[t]) if cnt[t] >= 3][:n]
+
+    def kat_dzielnice(self, kat, t7):
+        szk_ = [s for s in self.by_g[t7] if kat["test"](s)]
+        if t7 not in self.dz_g or len(szk_) < kat["min_dz"]:
+            return {}
+        out = defaultdict(list)
+        for s in szk_:
+            if s.get("dz") and s["dz"] in self.dz_g[t7]:
+                out[s["dz"]].append(s)
+        return {d: l for d, l in out.items() if len(l) >= 3}
+
+    def chipy_kategorii(self, t7, dz=None):
+        """Odnośniki ze strony gminy (dzielnicy) do stron kategorii, które istnieją."""
+        if not hasattr(self, "_kat_m"):
+            self._kat_m = {k["slug"]: set(self.kat_miasta(k)) for k in self.KAT_SZK}
+        li = []
+        for k in self.KAT_SZK:
+            if t7 not in self._kat_m[k["slug"]]:
+                continue
+            if dz:
+                dzk = self.kat_dzielnice(k, t7)
+                if dz not in dzk:
+                    continue
+                n = len(dzk[dz])
+            else:
+                n = sum(1 for s in self.by_g[t7] if k["test"](s))
+            li.append(f'<li><a href="{self.kat_url(k, t7, dz)}">{esc(k["tyt"])} <span>{n}</span></a></li>')
+        return ('<nav class="chipy" aria-label="Rodzaje szkół"><p>Rodzaje szkół:</p><ul>' + "".join(li) + "</ul></nav>") if li else ""
+
+    def kat_url(self, kat, t7=None, dz=None):
+        u = f"/{kat['slug']}/"
+        if t7:
+            u += f"{self.gm.g[t7]['slug']}/"
+        if dz:
+            u += f"{R.ascii_slug(dz)}/"
+        return u
+
+    def strona_kategorii(self, kat):
+        szk_ = [s for s in self.d.szkoly if kat["test"](s)]
+        miasta = self.kat_miasta(kat)
+        h = ['<div class="wrap">', '<header class="ph">', f"<h1>{esc(kat['h1'])} w Polsce</h1>",
+             f'<p class="lead">{szk(len(szk_))} według RSPO. {esc(kat["opis"])}</p></header>']
+        h.append('<section class="sec" aria-labelledby="mk-h"><h2 id="mk-h">W miastach</h2><ul class="miasta">' + "".join(
+            f'<li><a href="{self.kat_url(kat, t)}"><b>{esc(self.g_nazwa(t))}</b><span>{szk(sum(1 for s in self.by_g[t] if kat["test"](s)))}</span></a></li>'
+            for t in miasta) + "</ul></section>")
+        h.append(f'<section class="sec" aria-labelledby="rk-h"><h2 id="rk-h">Najwyższe oceny w Polsce</h2>{self.lista_rankingu(szk_, None, limit=20)}</section>')
+        h.append("</div>")
+        return {"path": self.kat_url(kat), "title": tytul(f"{kat['tyt']} w Polsce – ranking {self.rok}", f"{kat['tyt']} w Polsce"),
+                "description": opis(f"{kat['h1']} w Polsce: {szk(len(szk_))} według RSPO, ranking według wyników egzaminu ósmoklasisty {self.lata_txt()} i lista w miastach."),
+                "kind": "kraj", "crumbs": [["Szkoły podstawowe", "/szkoly/"], [kat["h1"], self.kat_url(kat)]],
+                "content": "\n".join(h), "scripts": ["porownaj.js"], "dzial": ""}
+
+    def strona_kategorii_miasta(self, kat, t7, dz=None):
+        miasto = self.g_nazwa(t7)
+        szk_ = [s for s in (self.dz_g[t7][dz] if dz else self.by_g[t7]) if kat["test"](s)]
+        gdzie = f"{dz}, {miasto}" if dz else miasto
+        npub = sum(1 for s in szk_ if not s["pub"])
+        lead = (f'{szk(len(szk_))} {"w dzielnicy " + esc(dz) if dz else "w mieście " + esc(miasto)}'
+                + (f", w tym {liczba(npub)} niepublicznych" if kat["slug"] != "szkoly-niepubliczne" else "")
+                + f". Ranking według wyników egzaminu ósmoklasisty z lat {self.lata_txt()}. {esc(kat['opis'])}")
+        h = ['<div class="wrap">', '<header class="ph">', f"<h1>{esc(kat['h1'])} – {esc(gdzie)}</h1>", f'<p class="lead">{lead}</p></header>']
+        dzk = self.kat_dzielnice(kat, t7) if not dz else {}
+        if dzk:
+            h.append('<nav class="chipy" aria-label="Dzielnice"><p>Dzielnice:</p><ul>' + "".join(
+                f'<li><a href="{self.kat_url(kat, t7, n)}">{esc(n)} <span>{len(l)}</span></a></li>' for n, l in sorted(dzk.items(), key=lambda x: R.pl_key(x[0])))
+                + "</ul></nav>")
+        h.append(f'<section class="sec" aria-labelledby="rk-h"><h2 id="rk-h">Ranking</h2>{self.lista_rankingu(szk_, None, kontekst_dz=bool(dz))}</section>')
+        h.append(self.lista_bez_oceny(szk_, kontekst_dz=bool(dz)))
+        mp = self.mapa_listy(szk_, gdzie)
+        h.append(mp)
+        h.append(self.faq_gminy(szk_, f"({kat['krotko']}) – {gdzie}"))
+        linki = [(self.dz_url(t7, dz) if dz else self.g_url(t7), f"Wszystkie szkoły podstawowe – {gdzie}")]
+        if dz:
+            linki.append((self.kat_url(kat, t7), f"{kat['h1']} – {miasto}"))
+        linki.append((self.kat_url(kat), f"{kat['h1']} w Polsce"))
+        h.append('<nav class="chipy" aria-label="Zobacz też"><ul>' + "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for u, t in linki) + "</ul></nav>")
+        h.append("</div>")
+        kand = [f"{kat['tyt']} {gdzie} – ranking {self.rok}", f"{kat['tyt']} {gdzie} – ranking", f"{kat['tyt']} {gdzie}"]
+        crumbs = [["Szkoły podstawowe", "/szkoly/"], [kat["h1"], self.kat_url(kat)], [miasto, self.kat_url(kat, t7)]]
+        if dz:
+            crumbs.append([dz, self.kat_url(kat, t7, dz)])
+        return {"path": self.kat_url(kat, t7, dz), "title": tytul(*kand),
+                "description": opis(f"{kat['h1']} – {gdzie}: {szk(len(szk_))} według RSPO. Ranking według wyników egzaminu ósmoklasisty {self.lata_txt()}, adresy i mapa."),
+                "kind": "dzielnica" if dz else "gmina", "faq": True, "crumbs": crumbs,
+                "content": "\n".join(x for x in h if x), "scripts": ["porownaj.js"] + (["mapa.js"] if mp else []), "dzial": ""}
+
     def wszystkie_strony(self):
+        for kat in self.KAT_SZK:
+            yield self.strona_kategorii(kat)
+            for t7 in self.kat_miasta(kat):
+                yield self.strona_kategorii_miasta(kat, t7)
+                for dz in self.kat_dzielnice(kat, t7):
+                    yield self.strona_kategorii_miasta(kat, t7, dz)
         yield self.strona_kraj()
         yield self.strona_ranking()
         yield self.strona_wyniki()
