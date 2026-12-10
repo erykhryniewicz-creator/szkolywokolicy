@@ -722,8 +722,17 @@ class Model:
             z_m = R.fold(m) in R.fold(txt) or (s.get("dz") and R.fold(s["dz"]) in R.fold(txt))
             return "" if z_m else f", {m}"
         krot = rdzen.replace("Szkoła Podstawowa", "SP").replace("Publiczna SP", "PSP")
-        kand = [f"{n}{miejsce(n)} – wyniki egzaminu", f"{n}{miejsce(n)}", f"{rdzen}{miejsce(rdzen)} – wyniki egzaminu",
-                f"{rdzen}{miejsce(rdzen)} – wyniki", f"{rdzen}{miejsce(rdzen)}", f"{krot}{miejsce(krot)} – wyniki egzaminu", f"{krot}{miejsce(krot)}"]
+        # dopiski jak w żłobkach: to, czego szuka rodzic (ranking, wyniki z bieżącego roku) – tylko gdy strona to pokazuje
+        ma_oc = s["oc"].get("t") is not None
+        ma_rok = bool((self.d.wyniki.get(s["rspo"]) or {}).get(self.rok))
+        r = self.rok
+        ogony = ([f" – ranking i wyniki egzaminu {r}", f" – wyniki egzaminu {r}, ranking", f" – ranking, wyniki E8 {r}"] if ma_oc and ma_rok else
+                 [" – ranking i wyniki egzaminu", " – ranking, wyniki egzaminu"] if ma_oc else [])
+        ogony += [f" – wyniki egzaminu {r}"] if ma_rok else []
+        ogony += [" – wyniki egzaminu", " – wyniki"]
+        kand = [f"{x}{miejsce(x)}{o}" for x in (n, rdzen) for o in ogony[:3]]
+        kand += [f"{n}{miejsce(n)} – wyniki egzaminu", f"{n}{miejsce(n)}", f"{rdzen}{miejsce(rdzen)} – wyniki egzaminu",
+                 f"{rdzen}{miejsce(rdzen)} – wyniki", f"{rdzen}{miejsce(rdzen)}", f"{krot}{miejsce(krot)} – wyniki egzaminu", f"{krot}{miejsce(krot)}"]
         for t in kand:
             if len(t) <= 60 and t not in self._tytuly:
                 self._tytuly.add(t)
@@ -817,7 +826,13 @@ class Model:
             kand = [f"Ranking szkół podstawowych {name} {rok} – wyniki E8", f"Ranking szkół podstawowych {name} {rok}",
                     f"Szkoły podstawowe {name}: ranking {rok}", f"Szkoły podstawowe {name}"]
         else:
-            kand = [f"Szkoły podstawowe – {forma}: ranking {rok}", f"Szkoły podstawowe – {forma}", f"Szkoły podst. – {forma}"]
+            gg = self.gm.g[t7]
+            pw = self.gm.pow.get(t7[:4], "")
+            w_g = f"w gminie {gg['name']}" if gg["typ"] != "gmina miejska" else f"w mieście {gg['name']}"
+            dop = f" (pow. {pw})" if gg["dup"] else ""
+            kand = [f"Szkoły podstawowe {w_g}{dop} – ranking {rok}, wyniki E8", f"Szkoły podstawowe {w_g}{dop} – ranking {rok}",
+                    f"Szkoły podstawowe {'gm.' if gg['typ'] != 'gmina miejska' else 'w mieście'} {gg['name']}{f' ({pw})' if gg['dup'] else ''} – ranking {rok}",
+                    f"Szkoły podstawowe – {forma}: ranking {rok}", f"Szkoły podstawowe – {forma}", f"Szkoły podst. – {forma}"]
         rk = O.ranking(szkoly)
         best = f"Najwyższa ocena: {rk[0][1]['nazwa']}." if rk else ""
         o = opis(f"Szkoły podstawowe – {forma}: ranking według wyników egzaminu ósmoklasisty {self.lata_txt()}.",
