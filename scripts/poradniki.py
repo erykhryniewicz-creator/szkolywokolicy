@@ -7,6 +7,7 @@ aktualizacji danych tekst nie rozjechał się z tabelami. Rok podsumowania jest 
 from collections import Counter
 
 import dane as D
+import ocena as O
 import rejestr as R
 import strony as S
 
@@ -202,4 +203,90 @@ def tokeny(m):
     male = [s for s in z_wyn if (d.wyniki[s["rspo"]][rok].get("pol") or (0,))[0] < 15]
     out["P26_MALE"] = S.liczba(len(male))
     out["P_BEZ_OCENY"] = S.liczba(len(d.szkoly) - m.n_ocen)
+    out.update(najlepsze_w_miastach(m))
+    out.update(z_paskiem(m))
+    out.update(miasto_wies(m, rok, k))
+    return out
+
+
+def _miasta_20(m):
+    """20 gmin miejskich z największą liczbą szkół z oceną (duże miasta)."""
+    miasta = [(sum(1 for s in m.by_g[t] if s["oc"]["t"] is not None), t) for t in m.by_g if m.gm.g[t]["typ"] == "gmina miejska"]
+    return [t for _, t in sorted(miasta, reverse=True)[:20]]
+
+
+def najlepsze_w_miastach(m):
+    """Najlepsza szkoła (1. miejsce w rankingu miasta), liczba szkół „z paskiem” i link do rankingu miasta."""
+    rows, n_pasek = [], 0
+    for t in _miasta_20(m):
+        szk = m.by_g[t]
+        rk = O.ranking(szk)
+        if not rk:
+            continue
+        _, best = rk[0]
+        pasek = sum(1 for s in szk if (s["oc"]["t"] or 0) >= 90)
+        n_pasek += pasek
+        rows.append(f'<tr><th scope="row"><a href="{m.g_url(t)}">Ranking szkół {S.esc(m.g_nazwa(t))}</a></th>'
+                    f'<td data-l="Szkoły z oceną">{S.liczba(len(rk))}</td>'
+                    f'<td data-l="1. miejsce"><a href="{m.sciezka[best["rspo"]]}">{S.esc(best["nazwa"])}</a> <b>{O.fmt(best["oc"]["t"])}</b></td>'
+                    f'<td data-l="Z paskiem (9,0+)">{S.liczba(pasek)}</td></tr>')
+    tab = (f'<div class="tt-w"><table class="tt"><caption>Najlepsze szkoły podstawowe w 20 dużych miastach: 1. miejsce w rankingu miasta '
+           f'(ocena wyników egzaminu ósmoklasisty z lat {m.lata_txt()}) i liczba szkół z oceną 9,0 lub wyższą</caption>'
+           '<thead><tr><th scope="col">Miasto</th><th scope="col">Szkoły z oceną</th><th scope="col">1. miejsce i ocena</th>'
+           f'<th scope="col">Z paskiem</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    return {"P_TAB_NAJLEPSZE_MIASTA": tab, "P_MIASTA20_PASEK": S.liczba(n_pasek), "P_MIASTA20_N": str(len(rows))}
+
+
+def z_paskiem(m):
+    """Szkoły z oceną 9,0+ w województwach: ile i jaki to odsetek ocenianych szkół."""
+    rows, wsz_p, wsz_o = [], 0, 0
+    dane = []
+    for w, szk in m.by_woj.items():
+        oc = [s for s in szk if s["oc"]["t"] is not None]
+        p = sum(1 for s in oc if s["oc"]["t"] >= 90)
+        wsz_p += p
+        wsz_o += len(oc)
+        dane.append((w, len(oc), p))
+    dane.sort(key=lambda x: -(x[2] / x[1] if x[1] else 0))
+    for w, n, p in dane:
+        rows.append(f'<tr><th scope="row"><a href="/ranking/{m.woj_slug[w]}/">Ranking – woj. {S.esc(m.woj_nazwa(w))}</a></th>'
+                    f'<td data-l="Szkoły z oceną">{S.liczba(n)}</td><td data-l="Z paskiem">{S.liczba(p)}</td>'
+                    f'<td data-l="Odsetek">{f"{100 * p / n:.1f}".replace(".", ",")}%</td></tr>' if n else "")
+    tab = ('<div class="tt-w"><table class="tt"><caption>Szkoły podstawowe „z paskiem” (ocena 9,0 i wyżej) w województwach, '
+           'od największego odsetka</caption><thead><tr><th scope="col">Województwo</th><th scope="col">Szkoły z oceną</th>'
+           f'<th scope="col">Z paskiem</th><th scope="col">Odsetek</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    naj = dane[0] if dane else None
+    return {"P_TAB_PASEK_WOJ": tab, "P_PASEK_N": S.liczba(wsz_p), "P_PASEK_OC": S.liczba(wsz_o),
+            "P_PASEK_PROC": f"{100 * wsz_p / max(1, wsz_o):.1f}%".replace(".", ","),
+            "P_PASEK_NAJ_WOJ": S.esc(m.woj_nazwa(naj[0])) if naj else "",
+            "P_PASEK_NAJ_PROC": f"{100 * naj[2] / max(1, naj[1]):.1f}%".replace(".", ",") if naj else ""}
+
+
+def miasto_wies(m, rok, kraj):
+    """Średnie wyniki egzaminu ósmoklasisty (ważone liczbą zdających) w szkołach z gmin miejskich, miejsko-wiejskich i wiejskich."""
+    d = m.d
+    grupy = {"gmina miejska": [], "gmina miejsko-wiejska": [], "gmina wiejska": []}
+    for t, szk in m.by_g.items():
+        typ = m.gm.g[t]["typ"]
+        if typ in grupy:
+            grupy[typ] += szk
+    nazwy = {"gmina miejska": "miasta (gminy miejskie)", "gmina miejsko-wiejska": "gminy miejsko-wiejskie", "gmina wiejska": "wsie (gminy wiejskie)"}
+    rows, out = [], {}
+    for typ, szk in grupy.items():
+        cells = []
+        for p in D.GLOWNE:
+            sr, _ = _wazona(szk, d, rok, p)
+            cells.append(f"<td>{_proc(sr)}</td>")
+            out[f"P_MW_{typ.split()[-1].replace('-', '_').upper()}_{p.upper()}"] = _proc(sr)
+        n = _wazona(szk, d, rok, "pol")[1]
+        out[f"P_MW_{typ.split()[-1].replace('-', '_').upper()}_N"] = S.liczba(n)
+        out[f"P_MW_{typ.split()[-1].replace('-', '_').upper()}_SZK"] = S.liczba(sum(1 for s in szk if rok in (d.wyniki.get(s["rspo"]) or {})))
+        rows.append(f'<tr><th scope="row">{nazwy[typ]}</th>{"".join(cells)}<td>{S.liczba(n)}</td></tr>')
+    kr = "".join(f'<td>{_proc(kraj.get(p, {}).get("sr"))}</td>' for p in D.GLOWNE)
+    tab = (f'<div class="tt-w"><table class="tt"><caption>Średnie wyniki egzaminu ósmoklasisty {rok} według rodzaju gminy, w której leży szkoła '
+           '(średnia ważona liczbą zdających)</caption><thead><tr><th scope="col">Szkoły w</th>'
+           + "".join(f'<th scope="col">{D.PRZEDMIOTY[p][1]}</th>' for p in D.GLOWNE)
+           + f'<th scope="col">zdający polski</th></tr></thead><tbody>{"".join(rows)}'
+           f'<tr class="tt-wyr"><th scope="row">Polska</th>{kr}<td></td></tr></tbody></table></div>')
+    out["P_TAB_MIASTO_WIES"] = tab
     return out
