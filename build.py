@@ -313,7 +313,7 @@ def build():
     if b.przyklad:
         robots = "User-agent: *\nDisallow: /\n"
     else:
-        robots = f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n"
+        robots = f"User-agent: *\nAllow: /\n# adresy z parametrami (porownywarka, kalkulator, utm) maja tag kanoniczny - nie skanujemy ich\nDisallow: /*?\nSitemap: {SITE_URL}/sitemap.xml\n"
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")
     (DIST / "_headers").write_text(
         "/*\n"
