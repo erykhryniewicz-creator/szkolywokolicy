@@ -828,3 +828,9 @@ body.z-paskiem .gora{bottom:76px}
 .rap-media{background:var(--tlo);border:1px solid var(--linia);border-radius:14px;padding:16px 20px 8px}
 .rap-media ul{padding-left:1.2em}
 .rap-media li{margin:.45em 0}
+/* odznaka do wklejenia na stronę szkoły */
+.odz{border:2px dashed #c6cfdf;border-radius:14px;padding:10px 14px;background:#fff}
+.odz summary{cursor:pointer;font-weight:700}
+.odz-pod{margin:12px 0}
+.odz-b{display:inline-block;padding:8px 14px;border:2px solid #1d3b6a;border-radius:12px;font:600 14px/1.3 Arial,sans-serif;color:#1d3b6a;background:#fff}
+.odz-k{width:100%;box-sizing:border-box;font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:8px;border:1px solid #c6cfdf;border-radius:8px;resize:vertical}

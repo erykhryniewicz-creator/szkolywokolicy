@@ -663,6 +663,7 @@ class Model:
                "Szkoły najbliżej", "Szkoły w promieniu od adresu z oceną i mapą"),
               ("ksiazka", "/poradniki/jak-wybrac-szkole-podstawowa/", "Jak wybrać szkołę podstawową", "Na co patrzeć w wynikach egzaminu")]
         h.append(kafle_dalej(zt))
+        h.append(self.odznaka(s))
         h.append("</div>")
         # meta
         tytul_s = self.tytul_szkoly(s)
@@ -711,6 +712,21 @@ class Model:
                 f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                 f'<p>Wskaźnik szkoły: <b>{O.pp(oc["W"])} pkt proc.</b> Ocena {O.fmt(oc["t"])}/10 to miejsce tego wskaźnika wśród '
                 f'{liczba(self.n_ocen)} ocenianych szkół w Polsce (1 + 9 × odsetek szkół z niższym wskaźnikiem).</p></details>')
+
+    def odznaka(self, s):
+        """Odznaka do wklejenia na stronę szkoły: ocena wyników egzaminu + link do tej strony (zwykły link, bez obrazków i skryptów)."""
+        t = (s.get("oc") or {}).get("t")
+        sciezka = self.sciezka.get(s["rspo"])
+        if t is None or not sciezka:
+            return ""
+        oc = O.fmt(t)
+        napis = f"Ocena wyników egzaminu {oc}/10" + (" – z paskiem" if t >= 90 else "") + " · szkolywokolicy.pl"
+        kod = (f'<a href="{SITE}{sciezka}" style="display:inline-block;padding:8px 14px;border:2px solid #1d3b6a;border-radius:12px;'
+               f'font:600 14px/1.3 Arial,sans-serif;color:#1d3b6a;background:#fff;text-decoration:none">{napis}</a>')
+        return ('<section class="sec"><details class="odz"><summary>Odznaka na stronę szkoły</summary>'
+                '<p>Wklej ten kod na stronę szkoły: pokaże ocenę wyników egzaminu ósmoklasisty na tle Polski i link do tej strony z wynikami.</p>'
+                f'<p class="odz-pod"><span class="odz-b">{esc(napis)}</span></p>'
+                f'<textarea class="odz-k" readonly rows="4" aria-label="Kod odznaki do wklejenia">{esc(kod)}</textarea></details></section>')
 
     def tytul_szkoly(self, s):
         n = s["nazwa"]
