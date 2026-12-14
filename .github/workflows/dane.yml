@@ -1,0 +1,49 @@
+name: dane
+# Codziennie: rejestr RSPO (szkoły podstawowe działające) + wyniki E8 CIE z zrodla/ -> data/szkoly.json.gz,
+# położenie nowych szkół z usługi adresowej GUGiK -> data/geo.json. Zapis tylko po udanej budowie i kontroli;
+# commit uruchamia wdrożenie w Cloudflare Pages. Wyniki E8 zmieniają się raz w roku (nowy plik w zrodla/).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'dane/uruchom'
+  schedule:
+    - cron: '47 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: dane
+  cancel-in-progress: false
+jobs:
+  rspo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobierz RSPO
+        run: python3 tools/rspo_auto.py szkoly /tmp/rspo_sp.tsv
+      - name: Przygotuj dane szkół
+        run: |
+          gunzip -c zrodla/e8_2024_2026_09.tsv.gz > /tmp/e8.tsv
+          python3 scripts/przygotuj_dane.py --rspo /tmp/rspo_sp.tsv --stan-rspo "$(date +%F)" --e8 /tmp/e8.tsv --stan-wynikow 2026-12-05 \
+            --zrodlo-rspo "Rejestr Szkół i Placówek Oświatowych (rspo.gov.pl), eksport CSV wyszukiwarki, szkoły podstawowe działające" \
+            --zrodlo-wyniki "Mapa wyników egzaminów CIE (mapa.wyniki.edu.pl), pliki XLSX E8 2024–2026, wersja wrześniowa (09)"
+      - name: Współrzędne (kontrola jak przy imporcie)
+        run: python3 tools/geo_import.py /tmp/geo_wynik.txt
+      - name: Czy są zmiany
+        id: zm
+        run: python3 tools/czy_zmiany.py data/szkoly.json.gz:szkoly data/geo.json:wsp >> "$GITHUB_OUTPUT"
+      - name: Kontrola budowy
+        if: steps.zm.outputs.jest == '1'
+        run: |
+          python3 build.py
+          python3 tools/sprawdz.py
+      - name: Zapisz dane
+        if: steps.zm.outputs.jest == '1'
+        run: |
+          git config user.name "dane-bot"
+          git config user.email "noreply@github.com"
+          git add data/szkoly.json.gz data/geo.json data/geo_brak.json
+          git commit -m "Dane: RSPO szkoły $(date +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
