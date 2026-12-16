@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEN = "szkolywokolicy"
-CELE = ("mapaprzedszkoli", "mapazlobkow", "indekscenmieszkan", "czydzialkabudowlana")
+CELE = ("mapaprzedszkoli", "mapazlobkow")   # tylko serwisy o tym samym temacie (dzieci), plan 16.12.2026
 SERWISY = {  # adres, ścieżka strony gminy, mapa TERYT7 -> slug w repozytorium
     "ilekredytu": ("https://ilekredytu.pl", "/ceny-mieszkan/{slug}/", "data/slugi_miast.json"),
     "indekscenmieszkan": ("https://indekscenmieszkan.pl", "/{slug}/", "data/slugi_miast.json"),

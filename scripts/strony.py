@@ -10,6 +10,9 @@ import ocena as O
 import rejestr as R
 from pathlib import Path as _Path
 
+MIN_SZKOL_IDX = 3   # strona gminy w indeksie Google od tylu szkół (plan 16.12.2026)
+MIN_KAT_IDX = 5     # kategoria w mieście/dzielnicy w indeksie od tylu szkół
+
 _SIEC_P = _Path(__file__).resolve().parent.parent / "data" / "siec.json"
 # strony gmin w naszych pozostałych serwisach (tylko istniejące i w mapie strony; odświeżanie: tools/siec.py)
 SIEC = {k: (v["url"] + v["wzor"], set(v["slugi"])) for k, v in
@@ -650,7 +653,8 @@ class Model:
         kl = (t7, s["dz"] if miejsce_g else None)
         if kl not in self._rk:
             self._rk[kl] = O.ranking(grupa)[:6]
-        inne = [(m_, x) for m_, x in self._rk[kl] if x["rspo"] != s["rspo"]][:5]
+        juz = {x["rspo"] for x, _ in (bl or [])[:5]}   # bez szkół z listy „Najbliższe szkoły” wyżej
+        inne = [(m_, x) for m_, x in self._rk[kl] if x["rspo"] != s["rspo"] and x["rspo"] not in juz][:3]
         if inne:
             gdzie = f"w dzielnicy {esc(s['dz'])}" if miejsce_g else f"– {esc(g_nazwa)}"
             url = self.dz_url(t7, s["dz"]) if miejsce_g else self.g_url(t7)
@@ -853,7 +857,8 @@ class Model:
         best = f"Najwyższa ocena: {rk[0][1]['nazwa']}." if rk else ""
         o = opis(f"Szkoły podstawowe – {forma}: ranking według wyników egzaminu ósmoklasisty {self.lata_txt()}.",
                  f"{szk(len(szkoly))}, wyniki z polskiego, matematyki i angielskiego, staniny." , best if len(best) < 70 else "")
-        return {"path": self.g_url(t7), "title": tytul(*kand), "description": o, "kind": "gmina", "faq": True,
+        # plan 16.12.2026: gmina z mniej niż MIN_SZKOL_IDX szkołami ma noindex (adres działa, strona jest poza mapą strony)
+        return {"path": self.g_url(t7), "title": tytul(*kand), "description": o, "kind": "gmina", "faq": True, "noindex": len(szkoly) < MIN_SZKOL_IDX,
                 "crumbs": [["Szkoły podstawowe", "/szkoly/"], [f"woj. {self.woj_nazwa(w)}", self.woj_url(w)], [name, self.g_url(t7)]],
                 "content": "\n".join(h), "scripts": ["porownaj.js"] + (["mapa.js"] if mapa_g else []), "dzial": ""}
 
@@ -1159,7 +1164,7 @@ class Model:
             crumbs.append([dz, self.kat_url(kat, t7, dz)])
         return {"path": self.kat_url(kat, t7, dz), "title": tytul(*kand),
                 "description": opis(f"{kat['h1']} – {gdzie}: {szk(len(szk_))} według RSPO. Ranking według wyników egzaminu ósmoklasisty {self.lata_txt()}, adresy i mapa."),
-                "kind": "dzielnica" if dz else "gmina", "faq": True, "crumbs": crumbs,
+                "kind": "dzielnica" if dz else "gmina", "faq": True, "crumbs": crumbs, "noindex": len(szk_) < MIN_KAT_IDX,
                 "content": "\n".join(x for x in h if x), "scripts": ["porownaj.js"] + (["mapa.js"] if mp else []), "dzial": ""}
 
     def wszystkie_strony(self):
