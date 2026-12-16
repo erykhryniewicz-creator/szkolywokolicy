@@ -133,6 +133,7 @@ POR = {
     "najlepsze-szkoly-podstawowe-w-miastach": "s1", "szkoly-z-paskiem": "s3", "szkola-w-miescie-czy-na-wsi-wyniki": "s1",
     "ferie-zimowe-2027": "s1",
     "zmiana-szkoly-w-trakcie-roku": "s10",
+    "swiadectwo-z-paskiem": "s7",
 }
 GMINA = ["s2", "s4", "s7", "s8", "s6"]
 SZKOLA = ["p9", "s1", "s2", "s9", "s3"]
