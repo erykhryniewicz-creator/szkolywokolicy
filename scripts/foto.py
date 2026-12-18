@@ -134,6 +134,7 @@ POR = {
     "ferie-zimowe-2027": "s1",
     "zmiana-szkoly-w-trakcie-roku": "s10",
     "swiadectwo-z-paskiem": "s7",
+    "zapisy-do-1-klasy-2027": "s2",
 }
 GMINA = ["s2", "s4", "s7", "s8", "s6"]
 SZKOLA = ["p9", "s1", "s2", "s9", "s3"]
