@@ -693,7 +693,10 @@ class Model:
             ld["sameAs"] = s["www"]["url"]
         if s.get("lat") is not None:
             ld["geo"] = {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lon"]}
+        # 18.12.2026 (po spadku w Google 14.12): szkoła bez wyników egzaminu ma na stronie tylko dane z RSPO,
+        # takie same jak w rejestrze i w innych katalogach – noindex (strona działa, jest w listach i na mapie)
         return {"path": self.sciezka[s["rspo"]], "title": tytul_s, "description": opis_s, "crumbs": crumbs, "kind": "szkola",
+                "noindex": not wy,
                 "content": "\n".join(h), "jsonld": [ld], "scripts": ["porownaj.js"] + (["mapa.js"] if mapa_ok else []), "dzial": ""}
 
     def wyliczenie(self, s):
