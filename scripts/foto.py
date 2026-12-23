@@ -136,6 +136,7 @@ POR = {
     "swiadectwo-z-paskiem": "s7",
     "zapisy-do-1-klasy-2027": "s2",
     "nieobecnosci-w-szkole": "s9",
+    "zwolnienie-z-wf": "s4",
 }
 GMINA = ["s2", "s4", "s7", "s8", "s6"]
 SZKOLA = ["p9", "s1", "s2", "s9", "s3"]
