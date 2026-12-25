@@ -206,6 +206,7 @@ def tokeny(m):
     out.update(najlepsze_w_miastach(m))
     out.update(z_paskiem(m))
     out.update(miasto_wies(m, rok, k))
+    out.update(ranking_gmin(m, rok, k))
     return out
 
 
@@ -289,4 +290,103 @@ def miasto_wies(m, rok, kraj):
            + f'<th scope="col">zdający polski</th></tr></thead><tbody>{"".join(rows)}'
            f'<tr class="tt-wyr"><th scope="row">Polska</th>{kr}<td></td></tr></tbody></table></div>')
     out["P_TAB_MIASTO_WIES"] = tab
+    return out
+
+
+GM_PROG = 100   # ranking gmin: co najmniej tylu zdających egzamin z polskiego w gminie
+GM_TOP = 20
+
+
+def _f1(x):
+    return f"{x:.1f}".replace(".", ",")
+
+
+def ranking_gmin(m, rok, kraj):
+    """Ranking gmin według średniej z trzech przedmiotów (polski, matematyka, angielski; wyniki gmin z CIE): pierwsza
+    dwudziestka w Polsce (gminy z co najmniej GM_PROG zdającymi), najlepsza gmina w każdym województwie i miasta na
+    prawach powiatu (TERYT: kod powiatu 61 i wyżej)."""
+    wiersze = []
+    for t in m.by_g:
+        v = {p: m.jedn_w("g" + t, rok, p) for p in D.GLOWNE}
+        if not all(v.values()):
+            continue
+        wiersze.append({"t": t, "v": v, "n": v["pol"]["n"], "sr": sum(v[p]["sr"] for p in D.GLOWNE) / len(D.GLOWNE)})
+    wiersze.sort(key=lambda r: (-r["sr"], -r["n"], R.pl_key(m.g_nazwa(r["t"]))))
+    duze = [r for r in wiersze if r["n"] >= GM_PROG]
+    kraj_sr = (sum(kraj[p]["sr"] for p in D.GLOWNE) / len(D.GLOWNE)) if all(p in kraj for p in D.GLOWNE) else None
+    typy = {"gmina miejska": "miejska", "gmina miejsko-wiejska": "miejsko-wiejska", "gmina wiejska": "wiejska"}
+
+    def link(t):
+        return f'<a href="{m.g_url(t)}">{S.esc(m.g_forma(t))}</a>'
+
+    def komorki(r):
+        return "".join(f'<td data-l="{D.PRZEDMIOTY[p][1]}">{_proc(r["v"][p]["sr"])}</td>' for p in D.GLOWNE)
+
+    glowa = "".join(f'<th scope="col">{D.PRZEDMIOTY[p][1]}</th>' for p in D.GLOWNE)
+    kr = "".join(f'<td>{_proc(kraj.get(p, {}).get("sr"))}</td>' for p in D.GLOWNE)
+    out = {"P_GM_PROG": str(GM_PROG), "P_GM_WSZ": S.liczba(len(wiersze)), "P_GM_N": S.liczba(len(duze)),
+           "P_GM_KRAJ_SR": _proc(kraj_sr) if kraj_sr is not None else "–"}
+
+    top = duze[:GM_TOP]
+    rows = []
+    for i, r in enumerate(top, 1):
+        rows.append(f'<tr><td data-l="Miejsce">{i}</td><th scope="row">{link(r["t"])}</th>'
+                    f'<td data-l="Województwo">{S.esc(m.woj_nazwa(r["t"][:2]))}</td><td data-l="Rodzaj">{typy.get(m.gm.g[r["t"]]["typ"], "")}</td>'
+                    f'{komorki(r)}<td data-l="Średnia z 3"><b>{_proc(r["sr"])}</b></td><td data-l="Zdający">{S.liczba(r["n"])}</td></tr>')
+    out["P_TAB_GM_TOP"] = (f'<div class="tt-w"><table class="tt"><caption>{len(top)} gmin z najwyższą średnią z trzech przedmiotów, egzamin ósmoklasisty {rok} '
+                           f'(gminy, w których egzamin z polskiego pisało co najmniej {GM_PROG} uczniów)</caption><thead><tr><th scope="col">Miejsce</th>'
+                           f'<th scope="col">Gmina</th><th scope="col">Województwo</th><th scope="col">Rodzaj gminy</th>{glowa}'
+                           f'<th scope="col">Średnia z 3</th><th scope="col">Zdający</th></tr></thead><tbody>{"".join(rows)}'
+                           f'<tr class="tt-wyr"><td></td><th scope="row">Polska</th><td></td><td></td>{kr}<td><b>{out["P_GM_KRAJ_SR"]}</b></td><td></td></tr>'
+                           '</tbody></table></div>')
+    for i, r in enumerate(top[:3], 1):
+        out[f"P_GM_{i}"] = link(r["t"])
+        out[f"P_GM_{i}_SR"] = _proc(r["sr"])
+        out[f"P_GM_{i}_WOJ"] = S.esc(m.woj_nazwa(r["t"][:2]))
+    if top:
+        for p in D.GLOWNE:
+            out[f"P_GM_1_{p.upper()}"] = _proc(top[0]["v"][p]["sr"])
+    woj = Counter(m.woj_nazwa(r["t"][:2]) for r in top)
+    (w1, n1), (w2, n2) = (woj.most_common(2) + [("", 0), ("", 0)])[:2]
+    out.update({"P_GM_TOP_WOJ1": S.esc(w1), "P_GM_TOP_WOJ1_N": str(n1), "P_GM_TOP_WOJ2": S.esc(w2), "P_GM_TOP_WOJ2_N": str(n2),
+                "P_GM_TOP_N": str(len(top)),
+                "P_GM_TOP_WIEJSKIE": str(sum(1 for r in top if m.gm.g[r["t"]]["typ"] == "gmina wiejska")),
+                "P_GM_TOP_MIEJSKIE": str(sum(1 for r in top if m.gm.g[r["t"]]["typ"] == "gmina miejska"))})
+    if duze:
+        out["P_GM_MIN_SR"] = _proc(duze[-1]["sr"])
+        out["P_GM_ROZPIETOSC"] = _f1(duze[0]["sr"] - duze[-1]["sr"])
+    else:
+        out["P_GM_MIN_SR"] = out["P_GM_ROZPIETOSC"] = "–"
+    out["P_GM_POW_KRAJ"] = S.liczba(sum(1 for r in duze if kraj_sr is not None and r["sr"] > kraj_sr))
+    pow3 = sum(1 for r in wiersze if all(r["v"][p]["sr"] > kraj.get(p, {}).get("sr", 100) for p in D.GLOWNE))
+    out["P_GM_POW3"] = S.liczba(pow3)
+    out["P_GM_POW3_PROC"] = f"{100 * pow3 / max(1, len(wiersze)):.0f}%"
+
+    rows = []
+    for w in sorted(m.by_woj, key=lambda w: R.pl_key(m.woj_nazwa(w))):
+        lw = [r for r in duze if r["t"][:2] == w]
+        if not lw:
+            continue
+        r = lw[0]
+        rows.append(f'<tr><th scope="row"><a href="{m.woj_url(w)}">{S.esc(m.woj_nazwa(w))}</a></th><td data-l="Najlepsza gmina">{link(r["t"])}</td>'
+                    f'{komorki(r)}<td data-l="Średnia z 3"><b>{_proc(r["sr"])}</b></td><td data-l="Gminy w zestawieniu">{S.liczba(len(lw))}</td></tr>')
+    out["P_TAB_GM_WOJ"] = (f'<div class="tt-w"><table class="tt"><caption>Gmina z najwyższą średnią z trzech przedmiotów w każdym województwie, egzamin ósmoklasisty {rok} '
+                           f'(gminy z co najmniej {GM_PROG} zdającymi)</caption><thead><tr><th scope="col">Województwo</th><th scope="col">Najlepsza gmina</th>'
+                           f'{glowa}<th scope="col">Średnia z 3</th><th scope="col">Gminy w zestawieniu</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+    npp = [r for r in wiersze if r["t"][2:4].isdigit() and int(r["t"][2:4]) >= 61]
+    rows = []
+    for i, r in enumerate(npp, 1):
+        rows.append(f'<tr><td data-l="Miejsce">{i}</td><th scope="row">{link(r["t"])}</th>{komorki(r)}'
+                    f'<td data-l="Średnia z 3"><b>{_proc(r["sr"])}</b></td><td data-l="Zdający">{S.liczba(r["n"])}</td></tr>')
+    out["P_TAB_GM_MIASTA"] = (f'<div class="tt-w"><table class="tt"><caption>Miasta na prawach powiatu według średniej z trzech przedmiotów, egzamin ósmoklasisty {rok}</caption>'
+                              f'<thead><tr><th scope="col">Miejsce</th><th scope="col">Miasto</th>{glowa}<th scope="col">Średnia z 3</th>'
+                              f'<th scope="col">Zdający</th></tr></thead><tbody>{"".join(rows)}'
+                              f'<tr class="tt-wyr"><td></td><th scope="row">Polska</th>{kr}<td><b>{out["P_GM_KRAJ_SR"]}</b></td><td></td></tr></tbody></table></div>')
+    out["P_GM_NPP_N"] = str(len(npp))
+    out["P_GM_NPP_MIN_N"] = S.liczba(min((r["n"] for r in npp), default=0))
+    for i, r in enumerate(npp[:3], 1):
+        out[f"P_GM_NPP_{i}"] = link(r["t"])
+        out[f"P_GM_NPP_{i}_SR"] = _proc(r["sr"])
+    out["P_GM_NPP_POW_KRAJ"] = str(sum(1 for r in npp if kraj_sr is not None and r["sr"] > kraj_sr))
     return out

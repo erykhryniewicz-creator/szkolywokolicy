@@ -137,6 +137,7 @@ POR = {
     "zapisy-do-1-klasy-2027": "s2",
     "nieobecnosci-w-szkole": "s9",
     "zwolnienie-z-wf": "s4",
+    "ranking-gmin-egzamin-osmoklasisty-2026": "s6",
 }
 GMINA = ["s2", "s4", "s7", "s8", "s6"]
 SZKOLA = ["p9", "s1", "s2", "s9", "s3"]
